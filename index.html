@@ -1408,7 +1408,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   });
 
   // ---- Quick add shop: products come from shop-products.json; price/composition come from the same catalog the search uses ----
-  const SHOP_CATS = [['Digestion','\uD83C\uDF4B'],['Fever & pain','\uD83C\uDF21\uFE0F'],['Cold & cough','\uD83E\uDD27'],['Baby care','\uD83D\uDC76'],['Skin & first aid','\uD83E\uDE79'],['Wellness','\u26A1']];
+  const SHOP_CATS = [['Fever','\uD83C\uDF21\uFE0F'],['Pain relief','\uD83D\uDCAA'],['Cold & cough','\uD83E\uDD27'],['Digestion','\uD83C\uDF4B'],['Vitamins & energy','\u26A1'],['First aid','\uD83E\uDE79'],['Skin care','\uD83E\uDDF4'],['Baby care','\uD83D\uDC76'],['Daily needs','\uD83D\uDED2']];
   let shopProducts = [], shopCat = '';
 
   fetch('shop-products.json')
@@ -1425,7 +1425,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       const byName = {};
       catalog.forEach(r => { if (!byName[r.n] || (!byName[r.n].p && r.p)) byName[r.n] = r; });
       shopProducts.forEach(p => {
-        const r = byName[p.ref];
+        const r = p.ref ? byName[p.ref] : null;   // no ref = no catalog details (some catalog rows have an empty name)
         if (!r) return;
         if (r.p > 0) p._p = r.p;
         if (r.c) p._c = r.c;
