@@ -325,6 +325,12 @@
   .ca-c{ flex:0 0 auto; background:none; border:none; color:var(--teal-deep); font-weight:700; font-size:calc(13px*var(--ts,1)); cursor:pointer; padding:10px; }
   .pprice{ font-size:calc(11.5px*var(--ts,1)); font-weight:600; color:var(--teal-deep); margin-top:3px; }
   .pctl{ margin-top:auto; padding-top:8px; }
+  .psz-l{ font-size:calc(10.5px*var(--ts,1)); color:#5F7878; margin-bottom:4px; }
+  .psz-l b{ color:var(--ink); font-weight:600; }
+  .psz{ display:flex; gap:5px; overflow-x:auto; margin:0 -8px 8px 0; padding:1px 8px 2px 1px; scrollbar-width:none; }
+  .psz::-webkit-scrollbar{ display:none; }
+  .psz button{ flex:0 0 auto; min-width:44px; padding:6px 8px; border-radius:8px; border:1px solid #9DB3B3; background:var(--white); color:var(--ink); font-family:'Inter',sans-serif; font-weight:600; font-size:calc(11px*var(--ts,1)); cursor:pointer; white-space:nowrap; }
+  .psz button.on{ border:2px solid var(--teal-deep); padding:5px 7px; background:#E6F3F2; color:var(--teal-deep); }
   .padd{
     width:100%; padding:8px; border-radius:10px; border:1.5px solid var(--teal-deep); background:var(--white);
     color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(12.5px*var(--ts,1)); cursor:pointer;
@@ -809,6 +815,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
   function fmt(n){ return '\u20b9' + Number(n).toLocaleString('en-IN'); }
+  // Prices are hidden everywhere until the owner has checked them all (Nov 29). Set true to show reference prices again.
+  const SHOW_PRICES = false;
 
   function readQty(){
     var n = parseInt(document.getElementById('qtyDisplay').value, 10);
@@ -1032,7 +1040,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       + opts.map(i => {
           const x = catalog[i];
           const meta = [x.m, x.u].filter(Boolean).map(escapeHTML);
-          meta.push('ref. ' + fmt(x.p));
+          if (SHOW_PRICES) meta.push('ref. ' + fmt(x.p));
           return '<div class="alt-row"><div class="alt-info"><div class="alt-name">' + escapeHTML(x.n) + (isRxRec(x) ? RX_MARK : '') + '</div>'
             + '<div class="alt-meta">' + meta.join(' \u00b7 ') + '</div></div>'
             + '<button type="button" class="alt-pick" onclick="selectSuggestion(' + i + ')">Choose</button></div>';
@@ -1069,7 +1077,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         const r = catalog[i];
         const form = r.f || extractForm(r.n, r.u);
         const meta = [r.m, r.u, r.g].filter(Boolean).map(escapeHTML);
-        if (r.p) meta.push('ref. ' + fmt(r.p));
+        if (r.p && SHOW_PRICES) meta.push('ref. ' + fmt(r.p));
         return `
         <div class="suggest-row" onclick="selectSuggestion(${i})">
           <div class="sname">${escapeHTML(r.n)}${isRxRec(r) ? RX_MARK : ''}${form ? `<span class="form-badge">${escapeHTML(form)}</span>` : ''}</div>
@@ -1297,7 +1305,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!el) return;
     let total = 0;
     items.forEach(function(it){ if (it.p > 0) total += it.p * (it.qty || 1); });
-    if (!(total > 0)) { el.style.display = 'none'; return; }
+    if (!(total > 0) || !SHOW_PRICES) { el.style.display = 'none'; return; }
     const note = '<small>Based on reference prices. We confirm the final bill on WhatsApp.</small>';
     el.innerHTML = total < OFFER_T1
       ? 'Add <b>' + fmt(Math.ceil(OFFER_T1 - total)) + '</b> more to get 15% off (now 12%).' + note
@@ -1444,7 +1452,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       + '<img src="images/shop/' + escapeHTML(p.id) + '.jpg" data-id="' + escapeHTML(p.id) + '" alt="' + escapeHTML(p.name) + '" loading="lazy" onerror="shopImgFail(this)"></div>'
       + '<div class="pname">' + escapeHTML(p.name) + ((p.rx || p._r) ? RX_MARK : '') + '</div>'
       + (p._c ? '<div class="pcomp">' + escapeHTML(p._c) + '</div>' : '')
-      + (p._p ? '<div class="pprice">ref. ' + fmt(p._p) + '</div>' : '')
+      + (p._p && SHOW_PRICES ? '<div class="pprice">ref. ' + fmt(p._p) + '</div>' : '')
       + '<div class="pctl" data-ctl="' + escapeHTML(p.id) + '"></div></div>';
   }
 
@@ -1489,28 +1497,57 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     shopSync();
   }
 
-  // Show "Add" or a - 1 + stepper on every card, matching what is on the request list
+  // Size boxes (from "sizes" in shop-products.json, "def" is chosen at first) sit above Add.
+  // Each size is its own line in the cart; the stepper on the card follows the size chosen on the card.
+  const shopSel = {};
+  function shopSize(p){ return (p && p.sizes && p.sizes.length) ? (shopSel[p.id] && p.sizes.indexOf(shopSel[p.id]) >= 0 ? shopSel[p.id] : (p.sizes.indexOf(p.def) >= 0 ? p.def : p.sizes[0])) : ''; }
+  function shopFind(id, size){
+    const p = shopProducts.find(x => x.id === id), d = (p && p.sizes && p.sizes.length) ? (p.def || p.sizes[0]) : '';
+    return items.findIndex(x => x.shopId === id && (x.size || d) === size);   // an item saved before sizes existed counts as the usual size
+  }
   function shopSync(){
     const els = document.querySelectorAll('[data-ctl]');
     for (let k = 0; k < els.length; k++) {
       const id = els[k].getAttribute('data-ctl');
-      const it = items.find(x => x.shopId === id);
-      els[k].innerHTML = it
-        ? '<div class="pstep"><button type="button" onclick="shopQty(\'' + id + '\',-1)" aria-label="One less">&minus;</button><span>' + (it.qty || 1) + '</span><button type="button" onclick="shopQty(\'' + id + '\',1)" aria-label="One more">+</button></div>'
-        : '<button type="button" class="padd" onclick="shopQty(\'' + id + '\',1)">Add</button>';
+      const p = shopProducts.find(x => x.id === id);
+      const sz = shopSize(p);
+      const j = shopFind(id, sz), it = j >= 0 ? items[j] : null;
+      const q = "'" + id + "'";
+      let h = '';
+      if (sz) {
+        h += '<div class="psz-l">Size: <b>' + escapeHTML(sz) + '</b></div><div class="psz" role="group" aria-label="Choose size">'
+          + p.sizes.map((v, n) => '<button type="button" class="' + (v === sz ? 'on' : '') + '" aria-pressed="' + (v === sz) + '" onclick="shopPick(' + q + ',' + n + ')">' + escapeHTML(v) + '</button>').join('')
+          + '</div>';
+      }
+      h += it
+        ? '<div class="pstep"><button type="button" onclick="shopQty(' + q + ',-1)" aria-label="One less">&minus;</button><span>' + (it.qty || 1) + '</span><button type="button" onclick="shopQty(' + q + ',1)" aria-label="One more">+</button></div>'
+        : '<button type="button" class="padd" onclick="shopQty(' + q + ',1)">Add</button>';
+      const sc = els[k].querySelector('.psz'), keep = sc ? sc.scrollLeft : 0;
+      els[k].innerHTML = h;
+      const sn = els[k].querySelector('.psz');
+      if (sn) { if (sc) sn.scrollLeft = keep; else { const on = sn.querySelector('.on'); if (on) { const L = on.getBoundingClientRect().left - sn.getBoundingClientRect().left; if (L + on.offsetWidth > sn.clientWidth) sn.scrollLeft = L - (sn.clientWidth - on.offsetWidth) / 2; } } }
     }
+  }
+  function shopPick(id, n){
+    const p = shopProducts.find(x => x.id === id);
+    if (!p || !p.sizes || !p.sizes[n]) return;
+    shopSel[id] = p.sizes[n];
+    shopSync();
   }
 
   function shopQty(id, d){
     const p = shopProducts.find(x => x.id === id);
     if (!p) return;
-    const i = items.findIndex(x => x.shopId === id);
+    const sz = shopSize(p);
+    const i = shopFind(id, sz);
     if (i < 0) {
       if (d < 0) return;
-      const it = { name: p.name, pack: '', qty: 1, shopId: id };
-      if (p._c) it.composition = p._c;
+      const it = { name: sz ? p.name + ' ' + sz : p.name, pack: '', qty: 1, shopId: id };
+      if (sz) it.size = sz;
+      const isDef = !sz || sz === p.def;    // catalog details (ref) belong to the usual size only
+      if (p._c && isDef) it.composition = p._c;
       if (p._m) it.manufacturer = p._m;
-      if (p._p) it.p = p._p;
+      if (p._p && isDef) it.p = p._p;
       items.push(it);
     } else {
       items[i].qty = Math.min(999, (items[i].qty || 1) + d);
@@ -1588,7 +1625,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // ---- Frequent tab: this customer's own earlier orders. Stored only in this phone's browser (localStorage); never sent anywhere. ----
   const HIST_KEY = 'huda_prev_orders_v1';
   let orderHist = [], histOK = true;
-  function itemKey(it){ return it.shopId ? 's:' + it.shopId : 'n:' + String(it.name).toLowerCase().trim() + '|' + String(it.pack || '').toLowerCase().trim(); }
+  function itemKey(it){ return it.shopId ? 's:' + it.shopId + (it.size ? '|' + it.size : '') : 'n:' + String(it.name).toLowerCase().trim() + '|' + String(it.pack || '').toLowerCase().trim(); }
   function loadHistory(){
     try {
       const raw = window.localStorage.getItem(HIST_KEY);
@@ -1609,6 +1646,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       if (!x) { x = { k: k, name: it.name, pack: it.pack || '', n: 0 }; orderHist.push(x); }
       x.n += 1; x.qty = it.qty || 1; x.t = now;
       if (it.shopId) x.shopId = it.shopId;
+      if (it.size) x.size = it.size;
       if (it.composition) x.composition = it.composition;
       if (it.manufacturer) x.manufacturer = it.manufacturer;
       if (isRxItem(it)) x.rx = true;
@@ -1626,6 +1664,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       if (d < 0) return;
       const it = { name: x.name, pack: x.pack || '', qty: x.qty || 1 };
       if (x.shopId) it.shopId = x.shopId;
+      if (x.size) it.size = x.size;
       if (x.composition) it.composition = x.composition;
       if (x.manufacturer) it.manufacturer = x.manufacturer;
       if (x.rx) it.rx = true;
