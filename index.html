@@ -144,6 +144,37 @@
   }
   .alt-box{ display:none; margin:10px 0 2px; padding:10px 12px; background:#F0F9F8; border:1px solid rgba(15,139,141,0.25); border-radius:12px; }
   .alt-box.show{ display:block; }
+  /* Special prices from the owner's bills + generic comparison (Nov 29) */
+  .sprice{ margin-top:4px; font-size:calc(11px*var(--ts,1)); color:#5F7878; line-height:1.35; }
+  .sprice s{ color:#5F7878; }
+  .sprice b{ font-family:'Poppins',sans-serif; font-size:calc(14px*var(--ts,1)); color:var(--ink); margin:0 3px; }
+  .soff{ display:inline-block; padding:1px 6px; border-radius:6px; background:#1B6B3A; color:#FFFFFF; font-weight:700; font-size:calc(10.5px*var(--ts,1)); }
+  .ppack{ font-size:calc(10.5px*var(--ts,1)); color:#5F7878; margin-top:2px; }
+  .cmp{ display:none; margin:10px 0 2px; border:1px solid rgba(27,107,58,0.35); border-radius:14px; background:#EEF8F1; overflow:hidden; }
+  .cmp.show{ display:block; }
+  .cmp .soff{ display:none; }
+  .cmp-h{ display:flex; align-items:center; gap:8px; padding:10px 12px 6px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(14px*var(--ts,1)); color:var(--ink); }
+  .cmp-c{ background:#1B6B3A; color:#FFFFFF; text-align:center; padding:7px 10px; font-weight:600; font-size:calc(12px*var(--ts,1)); line-height:1.35; }
+  .cmp-cols{ display:flex; gap:8px; padding:10px; align-items:stretch; }
+  .cmp-col{ flex:1 1 0; min-width:0; background:var(--white); border:1px solid rgba(11,35,35,0.12); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .cmp-col.gen{ border:2px solid #1B6B3A; }
+  .cmp-top{ padding:6px 8px; text-align:center; font-size:calc(11.5px*var(--ts,1)); color:#5F7878; background:#F2F5F5; }
+  .cmp-col.gen .cmp-top{ background:#1B6B3A; color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(13px*var(--ts,1)); }
+  .cmp-in{ padding:8px; display:flex; flex-direction:column; gap:3px; flex:1 1 auto; }
+  .cmp-n{ font-weight:700; font-size:calc(13px*var(--ts,1)); color:var(--ink); line-height:1.3; overflow-wrap:anywhere; }
+  .cmp-m{ font-size:calc(11px*var(--ts,1)); color:#5F7878; line-height:1.35; overflow-wrap:anywhere; }
+  .cmp-off{ margin-top:auto; padding-top:6px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(13px*var(--ts,1)); color:var(--teal-deep); }
+  .cmp-add{ margin-top:6px; width:100%; padding:8px; border-radius:10px; border:1.5px solid #1B6B3A; background:#1B6B3A; color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; }
+  .cmp-add[disabled]{ background:var(--white); color:#1B6B3A; cursor:default; }
+  .cmp-note{ padding:0 12px 10px; font-size:calc(11px*var(--ts,1)); color:#5F7878; line-height:1.4; }
+  .mk{ display:inline-block; vertical-align:2px; margin-left:6px; padding:1px 7px; border-radius:6px; font-size:calc(10.5px*var(--ts,1)); font-weight:700; letter-spacing:0.2px; }
+  .mk-g{ background:#1B6B3A; color:#FFFFFF; }
+  .mk-b{ background:#E3EEF9; color:#1D4E89; border:1px solid #9DBBDD; }
+  .mk-key{ margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--white); border:1px solid rgba(11,35,35,0.1); font-size:calc(12.5px*var(--ts,1)); line-height:1.5; color:var(--ink); }
+  .mk-key p{ margin:0 0 4px; }
+  .mk-key .mk{ margin:0 6px 0 0; }
+  .mk-key .mk-conf{ margin:6px 0 0; color:#5F7878; }
+  .po-fine{ margin:10px 0 0; font-size:calc(11.5px*var(--ts,1)); line-height:1.4; color:#D5D9EA; }
   .alt-h{ font-family:'Poppins',sans-serif; font-size:calc(12.5px*var(--ts,1)); font-weight:700; }
   .alt-sub{ font-size:calc(11.5px*var(--ts,1)); color:#4F6868; margin:1px 0 8px; line-height:1.45; }
   .alt-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid rgba(11,35,35,0.08); }
@@ -528,6 +559,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       <span>&#10003; <span id="selectedTagText"></span></span>
       <button onclick="clearSelection()">Change</button>
     </div>
+    <div class="cmp" id="cmpBox"></div>
     <div class="alt-box" id="altBox"></div>
     <label class="field-label">Quantity</label>
     <div class="qty-row">
@@ -668,6 +700,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       <div class="po-tier top"><span class="po-k">Orders</span><span class="po-r">₹2,000 and above</span><span class="po-pct">18<em>%</em></span><span class="po-off">OFF</span></div>
     </div>
     <div class="po-gen"><svg width="46" height="52" viewBox="0 0 46 52" fill="none" aria-hidden="true"><rect x="9" y="2" width="22" height="9" rx="2.5" fill="#F5A623"/><rect x="6" y="10" width="28" height="36" rx="6" fill="#16224D" stroke="#F5A623" stroke-width="1.5"/><rect x="10" y="20" width="20" height="18" rx="3" fill="#FBF1E1"/><path d="M20 23v12M14 29h12" stroke="#F5A623" stroke-width="3.5" stroke-linecap="round"/><rect x="26" y="38" width="18" height="9" rx="4.5" transform="rotate(-25 26 38)" fill="#F27B54"/></svg><div><div class="po-gen-t">Genuine generic alternatives</div><div class="po-gen-p"><small>UP TO</small><b>50%</b><small>OFF</small></div></div></div>
+    <p class="po-fine">The 12% to 18% offer is on branded medicines (OTC and prescription). Generics have their own special price, up to 50% off. Daily needs are not part of the offer.</p>
     <button type="button" class="po-cta" onclick="closeSub()">Start ordering</button>
     <p class="po-soon">Promotional offers coming soon</p>
   </div>
@@ -691,6 +724,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         <label class="fm-lbl" for="cartNote" style="margin-top:0">Anything else we should know? <span style="font-weight:500;">(optional)</span></label>
         <textarea class="fm-input" id="cartNote" rows="2" maxlength="200" placeholder="e.g. deliver after 6 PM, call before delivery" oninput="saveOrderNote()"></textarea>
       </div>
+      <div class="mk-key" id="mkKey" style="display:none"></div>
       <div class="cart-hint" id="cartHint" style="display:none"></div>
       <button type="button" class="cart-send" id="cartSend" onclick="sendRequest()" style="display:none"><svg width="17" height="17" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.32A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> Send via WhatsApp</button>
       <p class="cart-priv" id="cartPriv" style="display:none">Sending opens WhatsApp with your list and, if you added them, your name, phone and delivery address. Your lists, addresses and past orders stay only on this phone. <a href="privacy.html" style="color:#0B5B5D; font-weight:600;">Privacy policy</a></p>
@@ -793,6 +827,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         data.forEach(r => { r._n = normalize(r.n); r._c = r.c ? normalize(r.c) : ''; });
         catalog = data;
         catalogState = 'ready';
+        specialAttach();
         buildAltIndex();
         shopAttach();
         setTimeout(buildVocab, 50);   // word list for spelling correction
@@ -817,6 +852,136 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function fmt(n){ return '\u20b9' + Number(n).toLocaleString('en-IN'); }
   // Prices are hidden everywhere until the owner has checked them all (Nov 29). Set true to show reference prices again.
   const SHOW_PRICES = false;
+
+  // ---- Special prices (Nov 29): items from the owner's supplier bills, file special-items.json (final prices only).
+  // Fields: id, n name, bn name on the bill, m maker, pk pack, c composition, mrp, sp special price, k med|surg|fmcg|ayush,
+  // rx, cat (front-page chip) or shop + size (a size of an existing shop card). Generic medicines (k med) are marked "Generic".
+  let SPECIAL = [], SP_BY_ID = {}, GEN_IDX = new Map(), spCatDone = false, spShopDone = false;
+  fetch('special-items.json')
+    .then(r => r.ok ? r.json() : [])
+    .then(d => { SPECIAL = Array.isArray(d) ? d.filter(x => x && x.id && x.sp > 0) : []; SPECIAL.forEach(x => { SP_BY_ID[x.id] = x; }); buildGenIdx(); specialAttach(); if (catalog.length) buildAltIndex(); if (shopProducts.length) renderShop(); render(); })
+    .catch(() => {});
+  function fmtP(n){ n = Number(n); return '\u20b9' + (Number.isInteger(n) ? n.toLocaleString('en-IN') : n.toFixed(2)); }
+  function spOff(x){ return x && x.mrp > 0 && x.sp < x.mrp ? Math.floor((1 - x.sp / x.mrp) * 100) : 0; }
+  function spPriceHTML(x){
+    if (!x) return '';
+    const o = spOff(x);
+    return '<div class="sprice">' + (o ? 'MRP <s>' + fmtP(x.mrp) + '</s>' : '') + '<b>' + fmtP(x.sp) + '</b>' + (o ? '<span class="soff">' + o + '% off</span>' : '') + '</div>';
+  }
+  // composition fingerprint: same ingredients and strengths, any order and spacing ("Telmisartan (40 mg)" = "Telmisartan 40mg")
+  function compKey(c){
+    if (!c || !/\d/.test(c)) return '';
+    return String(c).toLowerCase().split('+').map(function(part){
+      let t = part.replace(/\b(ip|bp|usp|w\/w|w\/v|v\/v)\b/g, ' ').replace(/[()\[\],]/g, ' ');
+      t = t.replace(/(\d)\s+(?=[a-z%])/g, '$1').replace(/\bmicrograms?\b|\bμg\b/g, 'mcg').replace(/(\d)gm\b/g, '$1g').replace(/(\d)(?:millilitres?|mls?)\b/g, '$1ml');
+      return t.split(/\s+/).filter(Boolean).sort().join(' ');
+    }).filter(Boolean).sort().join('+');
+  }
+  function formClass(name, unit, form){
+    const h = (String(form || '') + ' ' + String(name || '') + ' ' + String(unit || '')).toUpperCase();
+    if (/\b(TABLETS?|TABS?)\b/.test(h)) return 'tab';
+    if (/\b(CAPSULES?|CAPS?)\b/.test(h)) return 'cap';
+    if (/\b(INJ|INJECTION)\b/.test(h)) return 'inj';
+    if (/\b(DROPS?)\b/.test(h)) return 'drop';
+    if (/\b(SYRUP|SYP|SUSPENSION|SUSP|LIQUID|SOLUTION|BOTS)\b|\d\s*ML\b/.test(h)) return 'liq';
+    if (/\b(GEL|CREAM|OINTMENT|OINT|LOTION|SPRAY)\b/.test(h)) return 'top';
+    return '';
+  }
+  function buildGenIdx(){
+    GEN_IDX = new Map();
+    SPECIAL.forEach(x => {
+      if (x.k !== 'med') return;
+      const k = compKey(x.c); if (!k) return;
+      x._fc = formClass(x.bn || x.n, x.pk, '');
+      if (!GEN_IDX.has(k)) GEN_IDX.set(k, []);
+      GEN_IDX.get(k).push(x);
+    });
+  }
+  // the best generic on the bills for a searched medicine (same contents and strength, same form when both are known)
+  function genericFor(r){
+    if (!r || r._bid || !r.c) return null;
+    const list = GEN_IDX.get(compKey(r.c)); if (!list) return null;
+    const fc = formClass(r.n, r.u, r.f);
+    // only when the generic beats the branded offer (more than 18% off), otherwise it would look worse than the brand
+    const ok = list.filter(x => (!fc || !x._fc || fc === x._fc) && spOff(x) > 18).sort((a, b) => spOff(b) - spOff(a));
+    return ok[0] || null;
+  }
+  // put the bill items into search (replacing the same product's plain row) and onto the front page
+  function specialAttach(){
+    if (!SPECIAL.length) return;
+    if (catalog.length && !spCatDone) {
+      spCatDone = true;
+      const names = new Set(SPECIAL.map(x => normalize(x.bn || x.n)));
+      const rows = SPECIAL.map(x => {
+        const r = { n: x.n, m: x.m || '', u: x.pk || '', _bid: x.id };
+        if (x.c) r.c = x.c;
+        if (x.rx) r.r = 1;
+        r._n = normalize(r.n + ' ' + (x.bn || '')); r._c = r.c ? normalize(r.c) : '';
+        return r;
+      });
+      catalog = rows.concat(catalog.filter(r => !names.has(r._n)));
+    }
+    if (shopProducts.length && !spShopDone) {
+      spShopDone = true;
+      SPECIAL.forEach(x => {
+        if (x.shop) {
+          const p = shopProducts.find(y => y.id === x.shop);
+          if (p) { p._spBy = p._spBy || {}; p._spBy[x.size || ''] = x.id; }
+        } else if (x.cat && !shopProducts.some(y => y.id === x.id)) {
+          const p = { id: x.id, name: x.n, cat: x.cat, _bill: x.id };
+          if (x.k !== 'med') p.fmcg = true;
+          if (x.rx) p.rx = 1;
+          shopProducts.push(p);
+        }
+      });
+    }
+  }
+  function shopSpecial(p, sz){
+    if (!p) return null;
+    if (p._bill) return SP_BY_ID[p._bill] || null;
+    return p._spBy && p._spBy[sz || ''] ? SP_BY_ID[p._spBy[sz || '']] || null : null;
+  }
+  function itemSpecial(it){ return it && it.bid ? SP_BY_ID[it.bid] || null : null; }
+  // Cart marks: 'g' generic (special price), 'b' branded medicine (12-18% offer), '' everything else (no mark)
+  function itemMark(it){
+    const x = itemSpecial(it);
+    if (x) return x.k === 'med' ? 'g' : '';
+    if (it.bid) return '';
+    if (it.shopId) { const p = shopProducts.find(y => y.id === it.shopId); return p && !p.fmcg ? 'b' : ''; }
+    return (it.composition || it.rx) ? 'b' : '';
+  }
+  const MARK_HTML = { g: '<span class="mk mk-g">Generic</span>', b: '<span class="mk mk-b">Branded</span>' };
+  function renderCmp(r){
+    const box = document.getElementById('cmpBox');
+    const g = genericFor(r);
+    if (!g) { box.classList.remove('show'); box.innerHTML = ''; return false; }
+    const inCart = items.some(y => y.bid === g.id);
+    const o = spOff(g);
+    box.innerHTML = '<div class="cmp-h"><span aria-hidden="true">₹↓</span> Cheaper generic available</div>'
+      + '<div class="cmp-c">Contains ' + escapeHTML(r.c) + '</div>'
+      + '<div class="cmp-cols">'
+      + '<div class="cmp-col"><div class="cmp-top">You searched</div><div class="cmp-in"><div class="cmp-n">' + escapeHTML(r.n) + (isRxRec(r) ? RX_MARK : '') + '</div>'
+      + (r.m ? '<div class="cmp-m">' + escapeHTML(r.m) + '</div>' : '') + '<div class="cmp-off">Up to 18% off</div><div class="cmp-m">on your bill (branded offer)</div></div></div>'
+      + '<div class="cmp-col gen"><div class="cmp-top">' + (o ? o + '% off' : 'Generic') + '</div><div class="cmp-in"><div class="cmp-n">' + escapeHTML(g.n) + (g.rx ? RX_MARK : '') + '</div>'
+      + '<div class="cmp-m">' + [g.pk, g.m].filter(Boolean).map(escapeHTML).join(' · ') + '</div>' + spPriceHTML(g)
+      + '<button type="button" class="cmp-add" onclick="addGeneric(\'' + g.id + '\')"' + (inCart ? ' disabled>In cart ✓' : '>Add') + '</button></div></div>'
+      + '</div><div class="cmp-note">Same contents and strength. Our pharmacist will confirm before billing.</div>';
+    box.classList.add('show');
+    return true;
+  }
+  function addGeneric(id){
+    const x = SP_BY_ID[id]; if (!x) return;
+    if (!items.some(y => y.bid === id)) {
+      const it = { name: x.n, pack: '', qty: readQty(), bid: id };
+      if (x.c) it.composition = x.c;
+      if (x.m) it.manufacturer = x.m;
+      if (x.rx) it.rx = true;
+      items.push(it);
+      render();
+      toast('Added ' + x.n + ' to your cart');
+    }
+    if (selectedProduct) renderCmp(selectedProduct);
+  }
 
   function readQty(){
     var n = parseInt(document.getElementById('qtyDisplay').value, 10);
@@ -1078,6 +1243,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         const form = r.f || extractForm(r.n, r.u);
         const meta = [r.m, r.u, r.g].filter(Boolean).map(escapeHTML);
         if (r.p && SHOW_PRICES) meta.push('ref. ' + fmt(r.p));
+        const spx = r._bid ? SP_BY_ID[r._bid] : null;
+        if (spx) meta.push('<b style="color:#1B6B3A">Special price ' + fmt(spx.sp) + (spOff(spx) ? ' (' + spOff(spx) + '% off)' : '') + '</b>');
         return `
         <div class="suggest-row" onclick="selectSuggestion(${i})">
           <div class="sname">${escapeHTML(r.n)}${isRxRec(r) ? RX_MARK : ''}${form ? `<span class="form-badge">${escapeHTML(form)}</span>` : ''}</div>
@@ -1100,8 +1267,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     // the box "Anything specific we should know?" is left for the customer's own words (the catalog unit, such as TABS, is not filled in)
     hideSuggestions();
     const tag = document.getElementById('selectedTag');
-    document.getElementById('selectedTagText').textContent = (r.c ? `Matched: ${r.c}` : 'Matched from our reference list') + (isRxRec(r) ? ' \u00b7 Rx: valid prescription required' : '');
-    renderAlts(r);
+    const spx = r._bid ? SP_BY_ID[r._bid] : null;
+    document.getElementById('selectedTagText').textContent = (r.c ? `Matched: ${r.c}` : 'Matched from our reference list') + (spx ? ' \u00b7 Special price ' + fmtP(spx.sp) + (spOff(spx) ? ' (MRP ' + fmtP(spx.mrp) + ', ' + spOff(spx) + '% off)' : '') : '') + (isRxRec(r) ? ' \u00b7 Rx: valid prescription required' : '');
+    if (renderCmp(r)) { const ab = document.getElementById('altBox'); ab.classList.remove('show'); ab.innerHTML = ''; } else renderAlts(r);
     tag.classList.add('show');
   }
 
@@ -1109,6 +1277,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     selectedProduct = null;
     document.getElementById('selectedTag').classList.remove('show');
     const ab = document.getElementById('altBox'); ab.classList.remove('show'); ab.innerHTML = '';
+    const cb = document.getElementById('cmpBox'); cb.classList.remove('show'); cb.innerHTML = '';
     if (refocus !== false) document.getElementById('prodName').focus();
   }
 
@@ -1124,6 +1293,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       if (selectedProduct.m) item.manufacturer = selectedProduct.m;
       if (isRxRec(selectedProduct)) item.rx = true;
       if (selectedProduct.p > 0) item.p = selectedProduct.p;
+      if (selectedProduct._bid) item.bid = selectedProduct._bid;
     }
     items.push(item);
     nameEl.value = '';
@@ -1347,7 +1517,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       wrap.innerHTML = items.map((it, i) => `
         <div class="req-row">
           <div>
-            <div class="rname">${escapeHTML(it.name)}${isRxItem(it) ? RX_MARK : ''} <span style="color:#5C7676; font-weight:600;">&times;${it.qty || 1}</span></div>
+            <div class="rname">${escapeHTML(it.name)}${isRxItem(it) ? RX_MARK : ''}${MARK_HTML[itemMark(it)] || ''} <span style="color:#5C7676; font-weight:600;">&times;${it.qty || 1}</span></div>
             ${it.pack ? `<div class="rpack">${escapeHTML(it.pack)}</div>` : ''}
             ${it.composition ? `<div class="ci-composition">Contains: ${escapeHTML(it.composition)}</div>` : ''}
             ${it.manufacturer ? `<div class="ci-mfr">${escapeHTML(it.manufacturer)}</div>` : ''}
@@ -1366,6 +1536,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.getElementById('cartRemindBox').style.display = items.length ? '' : 'none';
     paintFulfil();
     document.getElementById('cartPriv').style.display = items.length ? '' : 'none';
+    const mks = items.map(itemMark), kEl = document.getElementById('mkKey');
+    if (items.length) {
+      kEl.innerHTML = (mks.indexOf('g') >= 0 ? '<p>' + MARK_HTML.g + 'Special price, up to 50% off.</p>' : '')
+        + (mks.indexOf('b') >= 0 ? '<p>' + MARK_HTML.b + 'Branded medicines (OTC and prescription): 12% to 18% off on your bill.</p>' : '')
+        + '<p class="mk-conf">We will confirm availability and your total bill with discount on WhatsApp.</p>';
+      kEl.style.display = '';
+    } else kEl.style.display = 'none';
     cartHint();
     syncHints();
     shopSync();
@@ -1382,7 +1559,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       try { window.localStorage.setItem(LASTREQ_KEY, JSON.stringify({ no: rno, t: Date.now() })); } catch (e) {}
       out.push('*Medicine request #' + rno + '*', '');
       items.forEach((it, i) => {
-        out.push('*' + (i + 1) + '. ' + wa(it.name) + '*' + (isRxItem(it) ? ' [Rx]' : '') + ' \u00d7' + (it.qty || 1));
+        const spx = itemSpecial(it);
+        out.push('*' + (i + 1) + '. ' + wa(it.name) + '*' + (isRxItem(it) ? ' [Rx]' : '') + ' \u00d7' + (it.qty || 1) + (spx && spOff(spx) ? ' \u00b7 \u20b9' + spx.sp + ' each (special price)' : ''));
         if (it.pack && wa(it.pack)) out.push('_Note: ' + wa(it.pack) + '_');
       });
       const on = wa(document.getElementById('cartNote').value.replace(/\s+/g, ' '));
@@ -1416,7 +1594,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   });
 
   // ---- Quick add shop: products come from shop-products.json; price/composition come from the same catalog the search uses ----
-  const SHOP_CATS = [['Fever','\uD83C\uDF21\uFE0F'],['Pain relief','\uD83D\uDCAA'],['Cold & cough','\uD83E\uDD27'],['Digestion','\uD83C\uDF4B'],['Vitamins & energy','\u26A1'],['First aid','\uD83E\uDE79'],['Skin care','\uD83E\uDDF4'],['Baby care','\uD83D\uDC76'],['Daily needs','\uD83D\uDED2']];
+  const SHOP_CATS = [['Fever','\uD83C\uDF21\uFE0F'],['Pain relief','\uD83D\uDCAA'],['Cold & cough','\uD83E\uDD27'],['Digestion','\uD83C\uDF4B'],['Vitamins & energy','\u26A1'],['First aid','\uD83E\uDE79'],['Skin care','\uD83E\uDDF4'],['Eye, ear & mouth','\uD83D\uDC41\uFE0F'],['Baby care','\uD83D\uDC76'],['Daily needs','\uD83D\uDED2'],['Medical supplies','\uD83E\uDE7A']];
   let shopProducts = [], shopCat = '';
 
   fetch('shop-products.json')
@@ -1429,6 +1607,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // Once both files have loaded, copy price, composition and maker from the catalog entry named in "ref"
   function shopAttach(){
     if (!shopProducts.length) return;
+    specialAttach();
     if (catalog.length) {
       const byName = {};
       catalog.forEach(r => { if (!byName[r.n] || (!byName[r.n].p && r.p)) byName[r.n] = r; });
@@ -1451,7 +1630,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       + '<div class="pimg"><div class="ph" aria-hidden="true">' + shopEmoji(p.cat) + '</div>'
       + '<img src="images/shop/' + escapeHTML(p.id) + '.jpg" data-id="' + escapeHTML(p.id) + '" alt="' + escapeHTML(p.name) + '" loading="lazy" onerror="shopImgFail(this)"></div>'
       + '<div class="pname">' + escapeHTML(p.name) + ((p.rx || p._r) ? RX_MARK : '') + '</div>'
-      + (p._c ? '<div class="pcomp">' + escapeHTML(p._c) + '</div>' : '')
+      + (p._bill && SP_BY_ID[p._bill] && SP_BY_ID[p._bill].pk ? '<div class="ppack">' + escapeHTML(SP_BY_ID[p._bill].pk) + '</div>' : '')
+      + ((p._bill ? (SP_BY_ID[p._bill] || {}).c : p._c) ? '<div class="pcomp">' + escapeHTML(p._bill ? SP_BY_ID[p._bill].c : p._c) + '</div>' : '')
       + (p._p && SHOW_PRICES ? '<div class="pprice">ref. ' + fmt(p._p) + '</div>' : '')
       + '<div class="pctl" data-ctl="' + escapeHTML(p.id) + '"></div></div>';
   }
@@ -1513,7 +1693,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       const sz = shopSize(p);
       const j = shopFind(id, sz), it = j >= 0 ? items[j] : null;
       const q = "'" + id + "'";
-      let h = '';
+      let h = spPriceHTML(shopSpecial(p, sz));
       if (sz) {
         h += '<div class="psz-l">Size: <b>' + escapeHTML(sz) + '</b></div><div class="psz" role="group" aria-label="Choose size">'
           + p.sizes.map((v, n) => '<button type="button" class="' + (v === sz ? 'on' : '') + '" aria-pressed="' + (v === sz) + '" onclick="shopPick(' + q + ',' + n + ')">' + escapeHTML(v) + '</button>').join('')
@@ -1544,6 +1724,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       if (d < 0) return;
       const it = { name: sz ? p.name + ' ' + sz : p.name, pack: '', qty: 1, shopId: id };
       if (sz) it.size = sz;
+      const spx = shopSpecial(p, sz);
+      if (spx) { it.bid = spx.id; if (spx.m) it.manufacturer = spx.m; }
       const isDef = !sz || sz === p.def;    // catalog details (ref) belong to the usual size only
       if (p._c && isDef) it.composition = p._c;
       if (p._m) it.manufacturer = p._m;
@@ -1647,6 +1829,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       x.n += 1; x.qty = it.qty || 1; x.t = now;
       if (it.shopId) x.shopId = it.shopId;
       if (it.size) x.size = it.size;
+      if (it.bid) x.bid = it.bid; else delete x.bid;
       if (it.composition) x.composition = it.composition;
       if (it.manufacturer) x.manufacturer = it.manufacturer;
       if (isRxItem(it)) x.rx = true;
@@ -1665,6 +1848,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       const it = { name: x.name, pack: x.pack || '', qty: x.qty || 1 };
       if (x.shopId) it.shopId = x.shopId;
       if (x.size) it.size = x.size;
+      if (x.bid) it.bid = x.bid;
       if (x.composition) it.composition = x.composition;
       if (x.manufacturer) it.manufacturer = x.manufacturer;
       if (x.rx) it.rx = true;
