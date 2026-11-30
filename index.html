@@ -1319,6 +1319,25 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   const DOTS_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>';
   let addrs = [], addrSel = null, addrOK = true;       // addrSel = id of the chosen saved address
   let capturedLocation = null, useGps = false, gpsState = 'idle', gpsTok = 0;   // gpsState: idle | asking | shared | off | unsupported
+  // ---- Back on the main page (Nov 30): first Back shows "Press Back again to exit", a second Back within 2 s leaves.
+  // A guard entry (hudaGuard) sits on top of the page's own entry; it is added on the customer's first tap (Chrome skips
+  // entries added without a tap) and again after each first Back. Inner pages (cart, profile, location) stack on top of it.
+  // This listener is registered before the inner pages' ones, so it sees them before they close.
+  let exitArmedAt = 0;
+  function guardOn(){ return !!(history.state && history.state.hudaGuard); }
+  function addGuard(){ if (history.state && (history.state.hudaGuard || history.state.hudaLoc || history.state.hudaCart || history.state.hudaSub)) return; try { history.pushState({ hudaGuard: 1 }, ''); } catch (e) {} }
+  ['pointerdown', 'keydown'].forEach(function(t){ document.addEventListener(t, function(){ if (!exitArmedAt || Date.now() - exitArmedAt > 2000) addGuard(); }, true); });
+  window.addEventListener('popstate', function(){
+    if (history.state && (history.state.hudaGuard || history.state.hudaLoc || history.state.hudaCart || history.state.hudaSub)) return;   // an inner page closed
+    // now on the page's own entry: the guard was just used up
+    const sh = document.getElementById('listSheet');
+    if (sh && sh.classList.contains('on')) { addGuard(); return; }                     // Back closes the list sheet (its own listener)
+    if (curTab === 'search') { clearSearch(); addGuard(); return; }                   // Back leaves search, back to Categories
+    if (exitArmedAt && Date.now() - exitArmedAt <= 2000) { exitArmedAt = 0; history.back(); return; }
+    exitArmedAt = Date.now();
+    toast('Press Back again to exit');
+    setTimeout(function(){ if (exitArmedAt && Date.now() - exitArmedAt >= 2000) { exitArmedAt = 0; } }, 2100);
+  });
   let locOpen = false, closing = false, lastFocus = null, menuId = null, editId = null;
   const oneLine = s => String(s).replace(/\s+/g, ' ').trim();
   function loadAddrs(){
