@@ -15,6 +15,7 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 11. Older: verify licence issue date against the certificate, custom domain, WhatsApp Business catalog.
 
 ## 2. Upload, then check on a real phone (everything below is built but NOT live until index.html is uploaded)
+- New offer (Dec 1, LIVE): flat 10% + 5% cashback on branded, generics up to 45% off. Check a few card prices (e.g. Telmevas 40 now ₹40, Afenak MR ₹69) and the Offers poster.
 - Back to exit (Nov 30, LIVE): tap anything, press Back: "Press Back again to exit"; Back again closes. Check in Chrome and in the installed app. Known limit: Back pressed before any tap closes at once.
 - Special prices (Nov 29, LIVE): check a few front-page prices against your bill; search Telma 40 and check the comparison box; cart shows Generic / Branded marks and the key; WhatsApp shows "₹X each (special price)". Next bill: send it and Claude reruns bill_prices.py (needs the earlier bill files too, or the current special-items.json).
 - Sizes (Nov 29, LIVE): size boxes on shop cards; choose a size, Add, check cart and WhatsApp show e.g. "Volini Gel 75 g"; two sizes of one product = two cart lines. Check the size lists in shop-products.json ("sizes", "def") and tell Claude any to add or remove. No prices show anywhere: when all prices are checked, set SHOW_PRICES=true in index.html.
