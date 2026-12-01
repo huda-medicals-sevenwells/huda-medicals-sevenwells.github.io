@@ -95,7 +95,7 @@
 
   /* ---- four fixed tabs ---- */
   .tabs{
-    position:-webkit-sticky; position:sticky; top:0; z-index:30; background:var(--white);
+    position:-webkit-sticky; position:sticky; top:var(--hdr-h, 0px); z-index:30; background:var(--white);
     border-bottom:1px solid rgba(11,35,35,0.1); box-shadow:0 3px 8px -5px rgba(11,35,35,0.25);
   }
   .tabs-in{ display:flex; max-width:480px; margin:0 auto; }
@@ -1549,12 +1549,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!hdr || !top || !slot) return;
     const box = top.querySelector('.sbar-wrap'); if (!box) return;
     let compact = false, topY = 0, topH = 0, hdrH = 0;
+    function setVar(){ document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px'); }
     function measure(){ if (compact) return; topY = top.offsetTop; topH = top.offsetHeight; hdrH = hdr.offsetHeight; }
     function setCompact(on){
       if (on === compact) return;
       if (on) { measure(); top.style.minHeight = topH + 'px'; hdr.style.minHeight = hdrH + 'px'; top.classList.add('moved'); slot.appendChild(box); hdr.classList.add('compact'); }
       else { hdr.classList.remove('compact'); top.appendChild(box); top.classList.remove('moved'); top.style.minHeight = ''; hdr.style.minHeight = ''; }
-      compact = on;
+      compact = on; setVar();
     }
     function onScroll(){
       const y = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -1562,8 +1563,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       else if (compact && y < topY - 20) setCompact(false);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', function(){ if (compact) setCompact(false); measure(); onScroll(); });
-    measure(); onScroll();
+    window.addEventListener('resize', function(){ if (compact) setCompact(false); measure(); setVar(); onScroll(); });
+    measure(); setVar(); onScroll();
   })();
 
   function render(){
