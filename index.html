@@ -559,7 +559,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <section class="tabpanel on" id="panel-cat" role="region" aria-label="Categories and popular items">
   <div class="shop" id="shop">
     <h2>Quick add &mdash; popular items</h2>
-    <p class="shop-sub">Tap Add to put an item on your request list. We'll check availability and confirm the price on WhatsApp. Prices shown are reference prices, not a confirmed quote.</p>
+    <p class="shop-sub">Tap Add to put an item on your request list. We'll check availability and confirm your total bill on WhatsApp. Prices shown are our special prices.</p>
     <h3 id="gridTitle">All items</h3>
     <div class="pgrid" id="shopGrid"></div>
   </div>
@@ -585,7 +585,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   </div>
 
   <div class="info-box">
-    Start typing and we'll suggest matching products with their composition and manufacturer, if we recognize them. Can't find it in suggestions? Just type it anyway — you don't need to know if we stock it, that's what we'll check for you. Any price shown while searching is a reference price, not a confirmed quote — we'll confirm the real price when we check.
+    Start typing and we'll suggest matching products with their composition and manufacturer, if we recognize them. Can't find it in suggestions? Just type it anyway — you don't need to know if we stock it, that's what we'll check for you.
   </div>
   </section>
 
@@ -866,7 +866,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
   // ---- Special prices (Nov 29): items from the owner's supplier bills, file special-items.json (final prices only).
   // Fields: id, n name, bn name on the bill, m maker, pk pack, c composition, mrp, sp special price, k med|surg|fmcg|ayush,
-  // rx, cat (front-page chip) or shop + size (a size of an existing shop card). Generic medicines (k med) are marked "Generic".
+  // rx, cat (front-page chip) or shop + size (a size of an existing shop card). Bill medicines (k med) are marked "Special price" in the cart (Dec 1; some are brands, so not "Generic").
   let SPECIAL = [], SP_BY_ID = {}, GEN_IDX = new Map(), spCatDone = false, spShopDone = false;
   fetch('special-items.json')
     .then(r => r.ok ? r.json() : [])
@@ -961,7 +961,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (it.shopId) { const p = shopProducts.find(y => y.id === it.shopId); return p && !p.fmcg ? 'b' : ''; }
     return (it.composition || it.rx) ? 'b' : '';
   }
-  const MARK_HTML = { g: '<span class="mk mk-g">Generic</span>', b: '<span class="mk mk-b">Branded</span>' };
+  const MARK_HTML = { g: '<span class="mk mk-g">Special price</span>', b: '<span class="mk mk-b">Branded</span>' };
   function renderCmp(r){
     const box = document.getElementById('cmpBox');
     const g = genericFor(r);
@@ -1597,7 +1597,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.getElementById('cartPriv').style.display = items.length ? '' : 'none';
     const mks = items.map(itemMark), kEl = document.getElementById('mkKey');
     if (items.length) {
-      kEl.innerHTML = (mks.indexOf('g') >= 0 ? '<p>' + MARK_HTML.g + 'Special price, up to 45% off + 5% cashback*.</p>' : '')
+      kEl.innerHTML = (mks.indexOf('g') >= 0 ? '<p>' + MARK_HTML.g + 'Up to 45% off + 5% cashback*.</p>' : '')
         + (mks.indexOf('b') >= 0 ? '<p>' + MARK_HTML.b + 'Branded medicines (OTC and prescription): flat 10% off + 5% cashback* on your bill.</p>' : '')
         + '<p class="mk-conf">We will confirm availability and your total bill with discount on WhatsApp.</p>';
       kEl.style.display = '';

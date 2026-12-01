@@ -22,7 +22,7 @@ Static website for Huda Medicals pharmacy, Seven Wells, George Town, Chennai. Gi
 
 ## Rules that must not be broken
 - Prices: SHOW_PRICES=false (Nov 29) hides every reference (catalog) price until the owner has checked them. Special prices from special-items.json always show (MRP struck, price, % off) on cards, suggestions and the comparison box, but never in the cart (cart shows names and marks only; the shop confirms the bill on WhatsApp).
-- Offers (Dec 1): flat 10% off + 5% cashback* on branded medicines only (OTC and prescription); *cashback is given on the bill, valid 30 days. Generics: special price up to 45% off + 5% cashback. Generics (bill medicines) have their own special price; daily needs (fmcg) get no offer. Cart marks: Generic, Branded; unmarked = no offer.
+- Offers (Dec 1): flat 10% off + 5% cashback* on branded medicines only (OTC and prescription); *cashback is given on the bill, valid 30 days. Generics: special price up to 45% off + 5% cashback. Generics (bill medicines) have their own special price; daily needs (fmcg) get no offer. Cart marks (Dec 1): "Special price" (bill medicines; not called Generic because some are brands), "Branded"; unmarked = no offer.
 - Never show purchase/cost prices. Only MRP, labelled "reference price, not a confirmed quote".
 - Show composition only when confident (EXACT DATASET MATCH, AI-VERIFIED, AI-MATCHED); never for strength-conflict or ambiguous rows.
 - The request page means "we will check availability". Never imply stock.

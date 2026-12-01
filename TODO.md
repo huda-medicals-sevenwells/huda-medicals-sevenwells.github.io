@@ -14,6 +14,12 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 10. Optional: short medicine notes in the owner's own wording; Google Maps shop link for a Rate us on Google row in My profile (home.html already has one).
 11. Older: verify licence issue date against the certificate, custom domain, WhatsApp Business catalog.
 
+## 1a. Owner to decide (Dec 1)
+- Prescription discounts in public: search suggestions and the comparison box show price and % off on Schedule H/H1 generics. Check with your association or the Drugs Control office whether advertising discounts on prescription medicines to the public is allowed. If not, Claude hides price and % on Rx items and shows "Special price, ask on WhatsApp".
+- Wondersoft export with the drug schedule column: until it comes, branded prescription medicines in search show no Rx mark (only bill generics do).
+- 65 front-page photos still missing (list in Missing-photos.csv, file name = <id>.jpg in images/shop/).
+- Tamil/Hindi: re-translate the changed lines (cart key, Categories line, offer lines) before switching languages on.
+
 ## 2. Upload, then check on a real phone (everything below is built but NOT live until index.html is uploaded)
 - New offer (Dec 1, LIVE): flat 10% + 5% cashback on branded, generics up to 45% off. Check a few card prices (e.g. Telmevas 40 now ₹40, Afenak MR ₹69) and the Offers poster.
 - Back to exit (Nov 30, LIVE): tap anything, press Back: "Press Back again to exit"; Back again closes. Check in Chrome and in the installed app. Known limit: Back pressed before any tap closes at once.
