@@ -1,6 +1,9 @@
 # Change log (newest first)
 One entry per change: date, what changed, how it was tested, and whether it is live. When a chat changes anything, add its entry at the top of the current month. "Built, NOT live" means the owner has not uploaded it yet.
 
+## Dec 2026
+- Thermometer renamed (Dec 1): "Omron MC-246 Thermometer" is now "Dr Morepen Digital Thermometer" (the shop stocks only Dr Morepen); id omron-mc-246-thermometer -> dr-morepen-thermometer and the photo file renamed to images/shop/dr-morepen-thermometer.jpg (same picture, owner says it is correct). Uploaded by Claude on Dec 1 (live).
+
 ## Nov 2026
 - Back to exit (Nov 30): on the main page the first phone Back shows "Press Back again to exit"; a second Back within 2 s leaves. Back with the search panel open returns to Categories; Back on inner pages works as before. A guard history entry (hudaGuard) is added on the first tap (Chrome skips entries added without a tap). Tested in jsdom (tap, cart Back, search Back, main Back toast, no errors), node --check. Uploaded by Claude on Nov 30 (live).
 - Box items added (Nov 29): AB Cotton IP (box of 16 x 25 g), Clove Oil IP 2ml (12), Glycerin IP (12 x 20 g), Iodine Tincture IP (12 x 20 ml) now priced per piece (purchase and MRP divided by the owner's piece count, PER_BOX in bill_prices.py). special-items.json 213 items, 65 on the front page. Tested in jsdom, no errors. Uploaded by Claude on Nov 29 (live).

@@ -2,7 +2,7 @@
 {"id":"calpol-650","name":"Calpol","cat":"Fever","ref":"CALPOL 650MG","freq":true,"sizes":["500 mg","650 mg"],"def":"650 mg"},
 {"id":"crocin-650","name":"Crocin","cat":"Fever","ref":"CROCIN 650MG","sizes":["500 mg","650 mg","1000 mg"],"def":"650 mg"},
 {"id":"calpol-drops","name":"Calpol Drops 15 ml","cat":"Fever","ref":"CALPOL DROPS 15ML"},
-{"id":"omron-mc-246-thermometer","name":"Omron MC-246 Thermometer","cat":"Fever","ref":"","fmcg":true},
+{"id":"dr-morepen-thermometer","name":"Dr Morepen Digital Thermometer","cat":"Fever","ref":"","fmcg":true},
 {"id":"volini-gel-30","name":"Volini Gel","cat":"Pain relief","ref":"VOLINI GEL 30GM","sizes":["10 g","15 g","30 g","50 g","75 g","100 g"],"def":"30 g"},
 {"id":"moov-30","name":"Moov","cat":"Pain relief","ref":"MOOV 30GM","sizes":["10 g","20 g","30 g","50 g","75 g"],"def":"30 g"},
 {"id":"zandu-balm-30","name":"Zandu Balm","cat":"Pain relief","ref":"ZANDU BALM 30GM","sizes":["10 g","30 g","50 g"],"def":"30 g"},
