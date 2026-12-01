@@ -90,6 +90,9 @@
   .wrap{ max-width:480px; margin:0 auto; padding:0 16px 32px; }
 
   /* ---------- Profile card ---------- */
+  .shop-status{ display:flex; align-items:center; gap:7px; margin:6px 0 4px; font-size:13.5px; font-weight:600; color:#fff; }
+  .shop-status i{ flex:0 0 auto; width:10px; height:10px; border-radius:50%; background:#3DDC84; box-shadow:0 0 0 3px rgba(61,220,132,0.3); }
+  .shop-status.closed i{ background:#FF8A7A; box-shadow:0 0 0 3px rgba(255,138,122,0.3); }
   .pcard{ background:linear-gradient(160deg, var(--teal-deep) 0%, #0D7072 100%); color:var(--white); border-radius:20px; margin-top:6px; padding:18px 18px 0; overflow:hidden; }
   .pc-top{ display:flex; align-items:center; gap:14px; padding-bottom:18px; }
   .logo-badge{ flex:0 0 64px; width:64px; height:64px; border-radius:50%; background:var(--white); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 14px -6px rgba(0,0,0,0.35); }
@@ -162,9 +165,10 @@
         <div class="logo-badge"><img src="logo-mark.png" alt="Huda Medicals"></div>
         <div class="pc-name">
           <h1><span class="name-ta tamil">ஹுதா மருந்தகம்</span><span class="name-en">Huda Medicals</span></h1>
+          <p class="shop-status" id="shopStatus"><i aria-hidden="true"></i><span id="shopStatusTxt"></span></p>
           <p class="tagline">
-            <span class="t-en">Fast home delivery of medicines &amp; 24×7 medical advice</span>
-    <span class="t-ta">வீட்டிற்கே விரைவான மருந்து டெலிவரி &amp; 24×7 மருத்துவ ஆலோசனை</span>
+            <span class="t-en">Genuine medicines · Affordable prices · Expert advice</span>
+    <span class="t-ta">உண்மையான மருந்துகள் · நியாயமான விலை · நிபுணர் ஆலோசனை</span>
           </p>
         </div>
       </div>
@@ -472,6 +476,21 @@
       navigator.share({ title: 'Huda Medicals', text: 'Huda Medicals: order medicines on WhatsApp.', url: url }).catch(function(err){ if (!err || err.name !== 'AbortError') window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); });
     } else { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); }
   }
+
+  // ---- Open / Closed line in the shop header (shop hours TEMPORARILY 4 PM to 12 AM daily, India time; keep in step with index.html) ----
+  (function(){
+    const OPEN_H = 16, CLOSE_H = 24;
+    function paint(){
+      let hr = null;
+      try { new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).forEach(function(p){ if (p.type === 'hour') hr = parseInt(p.value, 10) % 24; }); } catch (e) {}
+      const el = document.getElementById('shopStatus'), tx = document.getElementById('shopStatusTxt'); if (!el || !tx) return;
+      if (hr === null) { el.style.display = 'none'; return; }
+      const open = hr >= OPEN_H && hr < CLOSE_H;
+      el.classList.toggle('closed', !open);
+      tx.textContent = open ? 'Open \u00b7 4 PM \u2013 12 AM' : 'Closed \u00b7 opens 4 PM';
+    }
+    paint(); setInterval(paint, 60000);
+  })();
   function goBack(){
     if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) { history.back(); return false; }
     return true;

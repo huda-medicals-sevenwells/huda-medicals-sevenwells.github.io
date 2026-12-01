@@ -72,6 +72,18 @@
   .cart-btn{ position:relative; cursor:pointer; padding:0; font-family:inherit; -webkit-appearance:none; appearance:none; }
   .cart-badge{ position:absolute; top:-6px; right:-6px; min-width:20px; height:20px; padding:0 3px; border-radius:10px; background:var(--red); color:#FFFFFF; border:2px solid #0D7072; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(10.5px*var(--ts,1)); line-height:16px; text-align:center; }
   .cart-send{ width:100%; margin-top:16px; padding:14px; border:none; border-radius:12px; background:#19874C; color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(15px*var(--ts,1)); cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; }
+
+  /* Sticky top bar: after scrolling past the search box, the search box moves into the top bar next to the shop info, location, lists and profile buttons */
+  #hdr{ position:sticky; top:0; z-index:55; }
+  .hdr-search{ display:none; flex:1 1 auto; min-width:0; }
+  #hdr.compact{ gap:8px; }
+  #hdr.compact .hdr-search{ display:block; }
+  #hdr.compact .hdr-search .sbar-wrap{ max-width:none; margin:0; }
+  #hdr.compact .hdr-search .sbar{ min-height:40px; margin-top:0; padding:0 4px 0 10px; }
+  #hdr.compact .loc-btn{ flex:0 0 40px; width:40px; height:40px; padding:0; border-radius:50%; background:rgba(255,255,255,0.18); display:flex; align-items:center; justify-content:center; }
+  #hdr.compact .loc-label, #hdr.compact .loc-addr, #hdr.compact .loc-top svg:last-child{ display:none; }
+  #hdr.compact .hdr-right{ gap:8px; }
+  #searchTop.moved{ padding:0; }
   .loc-open{ display:block; font-size:calc(11.5px*var(--ts,1)); line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px; }
   .loc-open i{ display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:1px; background:#8FF0B8; }
   .loc-open.closed i{ background:#FFB4A8; }
@@ -511,12 +523,12 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <button type="button" class="loc-btn" id="locBtn" aria-haspopup="dialog" onclick="openLoc()" aria-label="Choose delivery location">
     <span class="loc-top">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-      <span class="loc-label" id="locLabel">Select location</span>
+      <span class="loc-label" id="locLabel">Location</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </span>
-    <span class="loc-addr" id="locAddr" aria-live="polite">Tap to add your delivery address</span>
-    <span class="loc-open" id="locOpen"></span>
+    <span class="loc-addr" id="locAddr" aria-live="polite">Add your location</span>
   </button>
+  <div class="hdr-search" id="hdrSearch"></div>
   <div class="hdr-right">
     <button type="button" class="profile-btn" id="favBtn" aria-haspopup="dialog" onclick="openSub('fav')" aria-label="My lists and frequent items"><i class="fav-dot" id="favDot"></i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
     <button type="button" class="profile-btn" id="profileBtn" aria-haspopup="dialog" onclick="openSub('profile')" aria-label="My profile">
@@ -770,9 +782,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       <label class="fm-lbl" for="fmText" style="margin-top:0">Address</label>
       <textarea class="fm-input" id="fmText" maxlength="250" placeholder="House or flat no., street, area, landmark" autocomplete="street-address"></textarea>
       <div class="fm-err" id="fmErr" role="alert">Please type your full address.</div>
-      <label class="fm-lbl" for="fmLabel">Save as</label>
-      <input type="text" class="fm-input" id="fmLabel" maxlength="24" value="Home" autocomplete="off">
-      <div class="fm-chips"><button type="button" class="fm-chip" onclick="setLabel('Home')">Home</button><button type="button" class="fm-chip" onclick="setLabel('Work')">Work</button><button type="button" class="fm-chip" onclick="setLabel('Other')">Other</button></div>
+      <label class="fm-lbl" for="fmLabel">Give this place a short name</label>
+      <input type="text" class="fm-input" id="fmLabel" maxlength="24" value="" placeholder="e.g. Home, Office, Mom" autocomplete="off">
+      <div class="fm-err" id="fmLabelErr" role="alert">Please give this place a short name, like Home or Office.</div>
+      <div class="fm-chips"><button type="button" class="fm-chip" onclick="setLabel('Home')">Home</button><button type="button" class="fm-chip" onclick="setLabel('Office')">Office</button><button type="button" class="fm-chip" onclick="setLabel('Mom')">Mom</button></div>
       <button type="button" class="fm-save" onclick="saveForm()">Save address</button>
       <p class="lp-note">Saved only on this phone. It is added to your WhatsApp message when selected.</p>
     </div>
@@ -1351,12 +1364,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function chosenAddr(){ return (!useGps && addrSel) ? (addrs.find(a => a.id === addrSel) || null) : null; }
   function renderHeader(){
     const lab = document.getElementById('locLabel'), ad = document.getElementById('locAddr'), a = chosenAddr();
-    if (useGps && capturedLocation) { lab.textContent = 'Current location'; ad.textContent = 'Position shared with this request'; }
-    else if (a) { lab.textContent = a.label; ad.textContent = oneLine(a.text); }
-    else if (gpsState === 'asking') { lab.textContent = 'Locating\u2026'; ad.textContent = 'Checking your location'; }
-    else { lab.textContent = 'Select location'; ad.textContent = 'Tap to add your delivery address'; }
-    const none = i18nEn(lab).trim() === 'Select location';
-    document.getElementById('cartAddr').innerHTML = '<div class="ca-t"><div class="ca-l">' + (none ? 'No delivery address yet' : 'Deliver to ' + escapeHTML(lab.textContent)) + '</div>' + (none ? '' : '<div class="ca-a">' + escapeHTML(ad.textContent) + '</div>') + '</div><button type="button" class="ca-c" onclick="changeAddr()">' + (none ? 'Add' : 'Change') + '</button>';
+    let name, none = false, sub = '';
+    if (useGps && capturedLocation) { name = 'Current'; sub = 'Position shared with this request'; }
+    else if (a) { name = a.label; sub = oneLine(a.text); }
+    else if (gpsState === 'asking') { name = 'Locating\u2026'; sub = 'Checking your location'; }
+    else { name = 'Add your location'; none = true; }
+    lab.textContent = 'Location'; ad.textContent = name;
+    document.getElementById('cartAddr').innerHTML = '<div class="ca-t"><div class="ca-l">' + (none ? 'No delivery address yet' : 'Deliver to ' + escapeHTML(name === 'Current' ? 'current location' : name)) + '</div>' + (none || !sub ? '' : '<div class="ca-a">' + escapeHTML(sub) + '</div>') + '</div><button type="button" class="ca-c" onclick="changeAddr()">' + (none ? 'Add' : 'Change') + '</button>';
   }
   function renderLoc(){ renderHeader(); if (locOpen) renderPage(); }
 
@@ -1414,14 +1428,15 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.getElementById('locPage').scrollTop = 0;
     if (v === 'list') renderPage();
   }
-  function setLabel(t){ document.getElementById('fmLabel').value = t; }
+  function setLabel(t){ document.getElementById('fmLabel').value = t; document.getElementById('fmLabelErr').style.display = 'none'; }
   function openForm(id, prefill){
     if (!id && addrs.length >= ADDR_MAX) return;
     const a = id ? addrs.find(x => x.id === id) : null;
     editId = a ? a.id : null;
     document.getElementById('fmTitle').textContent = a ? 'Edit Address' : 'Add New Address';
     document.getElementById('fmText').value = a ? a.text : (prefill ? oneLine(prefill) : '');
-    document.getElementById('fmLabel').value = a ? a.label : 'Home';
+    document.getElementById('fmLabel').value = a ? a.label : '';
+    document.getElementById('fmLabelErr').style.display = 'none';
     document.getElementById('fmErr').style.display = 'none';
     showView('form');
     document.getElementById('fmText').focus();
@@ -1429,7 +1444,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function saveForm(){
     const text = document.getElementById('fmText').value.replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
     if (text.length < 5) { document.getElementById('fmErr').style.display = 'block'; document.getElementById('fmText').focus(); return; }
-    const label = oneLine(document.getElementById('fmLabel').value).slice(0, 24) || 'Other';
+    const label = oneLine(document.getElementById('fmLabel').value).slice(0, 24);
+    if (!label) { document.getElementById('fmLabelErr').style.display = 'block'; document.getElementById('fmLabel').focus(); return; }
     if (editId) {
       const a = addrs.find(x => x.id === editId); if (a) { a.label = label; a.text = text; }
       persistAddrs(); renderLoc(); showView('list');
@@ -1526,6 +1542,30 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (btn) btn.setAttribute('aria-label', 'Choose delivery location. Shop ' + txt.replace(' \u00b7 ', ', ').toLowerCase());
   }
   updateOpen(); setInterval(updateOpen, 60000);
+
+  // ---- Move the search box into the sticky top bar once the page is scrolled past it ----
+  (function(){
+    const hdr = document.getElementById('hdr'), top = document.getElementById('searchTop'), slot = document.getElementById('hdrSearch');
+    if (!hdr || !top || !slot) return;
+    const box = top.querySelector('.sbar-wrap'); if (!box) return;
+    let compact = false, topY = 0, topH = 0, hdrH = 0;
+    function measure(){ if (compact) return; topY = top.offsetTop; topH = top.offsetHeight; hdrH = hdr.offsetHeight; }
+    function setCompact(on){
+      if (on === compact) return;
+      if (on) { measure(); top.style.minHeight = topH + 'px'; hdr.style.minHeight = hdrH + 'px'; top.classList.add('moved'); slot.appendChild(box); hdr.classList.add('compact'); }
+      else { hdr.classList.remove('compact'); top.appendChild(box); top.classList.remove('moved'); top.style.minHeight = ''; hdr.style.minHeight = ''; }
+      compact = on;
+    }
+    function onScroll(){
+      const y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (!compact && y > topY + 40) setCompact(true);
+      else if (compact && y < topY - 20) setCompact(false);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function(){ if (compact) setCompact(false); measure(); onScroll(); });
+    measure(); onScroll();
+  })();
+
   function render(){
     saveCart();
     const wrap = document.getElementById('listWrap');
