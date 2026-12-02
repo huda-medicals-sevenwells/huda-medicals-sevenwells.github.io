@@ -477,6 +477,9 @@
   .fav-dot.on{ display:block; }
   .req-row button.save-link{ margin-right:8px; }
   .cart-note{ margin:14px 0 4px; }
+  .for-link{ background:none; border:none; padding:0; color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); text-decoration:underline; cursor:pointer; }
+  .for-form{ margin-top:10px; padding:12px 14px; border:1.5px solid #D6E6E4; border-radius:12px; background:var(--white); }
+  .for-act{ display:flex; gap:8px; margin-top:12px; }
   #cartPage.pickup .cart-addr{ display:none; }
   .cart-remind{ display:flex; align-items:center; gap:10px; margin:14px 0 4px; font-size:calc(14px*var(--ts,1)); font-weight:600; cursor:pointer; line-height:1.4; }
   .cart-remind input{ flex:0 0 22px; width:22px; height:22px; accent-color:var(--teal-deep); margin:0; }
@@ -559,7 +562,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <section class="tabpanel on" id="panel-cat" role="region" aria-label="Categories and popular items">
   <div class="shop" id="shop">
     <h2>Quick add &mdash; popular items</h2>
-    <p class="shop-sub">Tap Add to put an item on your request list. We'll check availability and confirm your total bill on WhatsApp. Prices shown are our special prices.</p>
+    <p class="shop-sub">Tap Add to put an item on your request list. We'll check availability and confirm the price on WhatsApp. Prices shown are reference prices, not a confirmed quote.</p>
     <h3 id="gridTitle">All items</h3>
     <div class="pgrid" id="shopGrid"></div>
   </div>
@@ -585,7 +588,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   </div>
 
   <div class="info-box">
-    Start typing and we'll suggest matching products with their composition and manufacturer, if we recognize them. Can't find it in suggestions? Just type it anyway — you don't need to know if we stock it, that's what we'll check for you.
+    Start typing and we'll suggest matching products with their composition and manufacturer, if we recognize them. Can't find it in suggestions? Just type it anyway — you don't need to know if we stock it, that's what we'll check for you. Any price shown while searching is a reference price, not a confirmed quote — we'll confirm the real price when we check.
   </div>
   </section>
 
@@ -645,7 +648,12 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       <input type="text" class="fm-input" id="pfName" maxlength="40" autocomplete="name" oninput="saveProfile()">
       <label class="fm-lbl" for="pfPhone">Phone number</label>
       <input type="tel" class="fm-input" id="pfPhone" inputmode="tel" maxlength="15" autocomplete="tel" oninput="saveProfile()">
-      <p class="lp-note">Your name and number are added to your WhatsApp request, so we know who is asking.</p>
+      <button type="button" class="for-link" onclick="gpFill()" style="margin-top:8px">Fill my name from Google</button>
+      <label class="fm-lbl" for="pfAge">Age <span style="font-weight:500;">(optional)</span></label>
+      <input type="text" class="fm-input" id="pfAge" inputmode="numeric" maxlength="3" autocomplete="off" oninput="saveProfile()" style="max-width:140px">
+      <label class="fm-lbl">Sex <span style="font-weight:500;">(optional)</span></label>
+      <div class="fm-chips" role="group" aria-label="Sex" style="flex-wrap:wrap"><button type="button" class="fm-chip" id="pfs-Male" onclick="setPfSex('Male')" aria-pressed="false">Male</button><button type="button" class="fm-chip" id="pfs-Female" onclick="setPfSex('Female')" aria-pressed="false">Female</button><button type="button" class="fm-chip" id="pfs-" onclick="setPfSex('')" aria-pressed="false">Prefer not to say</button></div>
+      <p class="lp-note">Your name, number, age and sex are added to your WhatsApp request, so we know who is asking and our pharmacist can check doses. They stay on this phone and are sent only in your request.</p>
       <h3 class="lp-h">Text size</h3>
       <div class="fm-chips ts-chips" role="group" aria-label="Text size" style="margin-top:0"><button type="button" class="fm-chip" id="ts-normal" onclick="setTextSize('normal')" aria-pressed="false">Normal</button><button type="button" class="fm-chip" id="ts-large" onclick="setTextSize('large')" aria-pressed="false">Large</button><button type="button" class="fm-chip" id="ts-xlarge" onclick="setTextSize('xlarge')" aria-pressed="false">Extra large</button></div>
       <div id="pfLang" style="display:none">
@@ -728,6 +736,22 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         <label class="fm-lbl" style="margin-top:0">How do you want it?</label>
         <div class="fm-chips ts-chips" role="group" aria-label="Home delivery or pick up"><button type="button" class="fm-chip" id="fu-delivery" onclick="setFulfil('delivery')" aria-pressed="true">Home delivery</button><button type="button" class="fm-chip" id="fu-pickup" onclick="setFulfil('pickup')" aria-pressed="false">Pick up at shop</button></div>
         <p class="lp-note" id="fuInfo" style="margin:8px 0 0"></p>
+      </div>
+      <div class="cart-note" id="cartFor" style="display:none">
+        <label class="fm-lbl" style="margin-top:0">Who is this for?</label>
+        <div class="fm-chips" id="forChips" role="group" aria-label="Who is this for" style="flex-wrap:wrap"></div>
+        <p class="lp-note" id="forSel" style="margin:8px 0 0;display:none"></p>
+        <div class="for-form" id="forForm" style="display:none">
+          <label class="fm-lbl" for="fpName" style="margin-top:0">Short name</label>
+          <input type="text" class="fm-input" id="fpName" maxlength="20" placeholder="e.g. Mom, Dad, Son" autocomplete="off">
+          <label class="fm-lbl" for="fpAge">Age</label>
+          <input type="text" class="fm-input" id="fpAge" inputmode="numeric" maxlength="3" autocomplete="off" style="max-width:140px">
+          <label class="fm-lbl">Sex</label>
+          <div class="fm-chips" role="group" aria-label="Sex"><button type="button" class="fm-chip" id="fps-Male" onclick="setForSex('Male')" aria-pressed="false">Male</button><button type="button" class="fm-chip" id="fps-Female" onclick="setForSex('Female')" aria-pressed="false">Female</button></div>
+          <div class="fm-err" id="fpErr" role="alert"></div>
+          <div class="for-act"><button type="button" class="fm-chip on" onclick="saveFor()">Save</button><button type="button" class="fm-chip" onclick="cancelFor()">Cancel</button></div>
+          <p class="lp-note" style="margin:10px 0 0">Age and sex help our pharmacist check doses. They stay on this phone and are sent only in your WhatsApp request.</p>
+        </div>
       </div>
       <label class="cart-remind" id="cartRemindBox" style="display:none"><input type="checkbox" id="cartRemind"><span>Remind me to refill these every month</span></label>
       <div class="cart-note" id="cartNoteBox" style="display:none">
@@ -866,7 +890,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
   // ---- Special prices (Nov 29): items from the owner's supplier bills, file special-items.json (final prices only).
   // Fields: id, n name, bn name on the bill, m maker, pk pack, c composition, mrp, sp special price, k med|surg|fmcg|ayush,
-  // rx, cat (front-page chip) or shop + size (a size of an existing shop card). Bill medicines (k med) are marked "Special price" in the cart (Dec 1; some are brands, so not "Generic").
+  // rx, cat (front-page chip) or shop + size (a size of an existing shop card). Generic medicines (k med) are marked "Generic".
   let SPECIAL = [], SP_BY_ID = {}, GEN_IDX = new Map(), spCatDone = false, spShopDone = false;
   fetch('special-items.json')
     .then(r => r.ok ? r.json() : [])
@@ -961,7 +985,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (it.shopId) { const p = shopProducts.find(y => y.id === it.shopId); return p && !p.fmcg ? 'b' : ''; }
     return (it.composition || it.rx) ? 'b' : '';
   }
-  const MARK_HTML = { g: '<span class="mk mk-g">Special price</span>', b: '<span class="mk mk-b">Branded</span>' };
+  const MARK_HTML = { g: '<span class="mk mk-g">Generic</span>', b: '<span class="mk mk-b">Branded</span>' };
   function renderCmp(r){
     const box = document.getElementById('cmpBox');
     const g = genericFor(r);
@@ -1593,11 +1617,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.getElementById('cartNoteBox').style.display = items.length ? '' : 'none';
     document.getElementById('cartFulfil').style.display = items.length ? '' : 'none';
     document.getElementById('cartRemindBox').style.display = items.length ? '' : 'none';
+    document.getElementById('cartFor').style.display = items.length ? '' : 'none';
+    paintFor();
     paintFulfil();
     document.getElementById('cartPriv').style.display = items.length ? '' : 'none';
     const mks = items.map(itemMark), kEl = document.getElementById('mkKey');
     if (items.length) {
-      kEl.innerHTML = (mks.indexOf('g') >= 0 ? '<p>' + MARK_HTML.g + 'Up to 45% off + 5% cashback*.</p>' : '')
+      kEl.innerHTML = (mks.indexOf('g') >= 0 ? '<p>' + MARK_HTML.g + 'Special price, up to 45% off + 5% cashback*.</p>' : '')
         + (mks.indexOf('b') >= 0 ? '<p>' + MARK_HTML.b + 'Branded medicines (OTC and prescription): flat 10% off + 5% cashback* on your bill.</p>' : '')
         + '<p class="mk-conf">We will confirm availability and your total bill with discount on WhatsApp.</p>';
       kEl.style.display = '';
@@ -1631,6 +1657,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (document.getElementById('cartRemind').checked) info.push('*Refill reminder:* please remind me every month');
     if (profile.name) info.push('*Name:* ' + wa(profile.name));
     if (profile.phone) info.push('*Phone:* ' + wa(profile.phone));
+    const fp = people.filter(function(p){ return p.id === forWho; })[0];
+    if (fp) info.push('*Medicines for:* ' + wa(fp.name) + ' (' + ageSex(fp.age, fp.sex) + ')');
+    else if (ageSex(profile.age, profile.sex)) info.push('*Age / Sex:* ' + ageSex(profile.age, profile.sex));
     const dest = chosenAddr();
     if (pickup) { /* no address needed for pickup */ }
     else if (useGps && capturedLocation) info.push('*Location:* https://www.google.com/maps?q=' + capturedLocation.lat + ',' + capturedLocation.lng);
@@ -2220,19 +2249,93 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
   // ---- My profile: name and phone typed once, kept only on this phone ----
   const PROFILE_KEY = 'huda_profile_v1';
-  let profile = { name: '', phone: '' }, afterSubFn = null;
+  let profile = { name: '', phone: '', age: '', sex: '' }, afterSubFn = null;
   function loadProfile(){
     try {
       const d = JSON.parse(window.localStorage.getItem(PROFILE_KEY) || '{}') || {};
-      profile = { name: String(d.name || '').slice(0, 40), phone: String(d.phone || '').slice(0, 15) };
+      profile = { name: String(d.name || '').slice(0, 40), phone: String(d.phone || '').slice(0, 15), age: String(d.age || '').replace(/\D/g, '').slice(0, 3), sex: (d.sex === 'Male' || d.sex === 'Female') ? d.sex : '' };
     } catch (e) {}
   }
   function saveProfile(){
     const pn = document.getElementById('pfName'), pp = document.getElementById('pfPhone');
     const ph = pp.value.replace(/[^0-9+ ]/g, '');
     if (ph !== pp.value) pp.value = ph;
-    profile = { name: pn.value.trim().slice(0, 40), phone: ph.trim().slice(0, 15) };
+    const pa = document.getElementById('pfAge'); let ag = pa.value.replace(/\D/g, '').slice(0, 3); if (Number(ag) > 120) ag = '120'; if (ag !== pa.value) pa.value = ag;
+    profile = { name: pn.value.trim().slice(0, 40), phone: ph.trim().slice(0, 15), age: ag, sex: profile.sex || '' };
     try { window.localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {}
+  }
+
+  // ---- Age and sex (profile) ----
+  function paintPfSex(){ ['Male', 'Female', ''].forEach(function(k){ const b = document.getElementById('pfs-' + k); if (!b) return; const on = (profile.sex || '') === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+  function setPfSex(k){ profile.sex = k; saveProfile(); paintPfSex(); }
+  function ageSex(age, sex){ const a = []; if (age) a.push(age + ' yrs'); if (sex) a.push(sex); return a.join(', '); }
+
+  // ---- Fill my name from Google: asks only for the basic profile (openid, profile), separate from the Drive backup sign-in ----
+  let gpClient = null;
+  function gpFill(){
+    if (gbInApp()) { toast(GB_INAPP_MSG); return; }
+    if (!(window.google && google.accounts && google.accounts.oauth2)) { toast('Google is still loading. Try again in a moment.'); gbLoad().catch(function(){}); return; }
+    if (!gpClient) gpClient = google.accounts.oauth2.initTokenClient({ client_id: GB_CLIENT, scope: 'openid profile', callback: gpOnToken, error_callback: gbOnErr });
+    gpClient.requestAccessToken({ prompt: '' });
+  }
+  async function gpOnToken(resp){
+    if (!resp || resp.error || !resp.access_token) { gbOnErr(resp); return; }
+    try {
+      const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + resp.access_token } });
+      if (!r.ok) throw new Error('http');
+      const j = await r.json();
+      const nm = String(j.name || j.given_name || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+      if (!nm) { toast('Google did not share a name.'); return; }
+      document.getElementById('pfName').value = nm; saveProfile();
+      toast('Name filled from Google. Please add your phone, age and sex.');
+    } catch (e) { toast('Could not read your name from Google. Please type it.'); }
+  }
+
+  // ---- Who is this for? Family members with age and sex, kept on this phone (keys huda_people_v1, huda_forwho_v1) ----
+  const PEOPLE_KEY = 'huda_people_v1', FORWHO_KEY = 'huda_forwho_v1', MAX_PEOPLE = 8;
+  let people = [], forWho = '', forSex = '';
+  function loadPeople(){
+    try {
+      const d = JSON.parse(window.localStorage.getItem(PEOPLE_KEY) || '[]');
+      people = (Array.isArray(d) ? d : []).filter(function(p){ return p && p.id && p.name; }).slice(0, MAX_PEOPLE).map(function(p){ return { id: String(p.id).replace(/[^a-z0-9]/gi, '').slice(0, 20), name: String(p.name).slice(0, 20), age: String(p.age || '').replace(/\D/g, '').slice(0, 3), sex: p.sex === 'Female' ? 'Female' : 'Male' }; });
+      forWho = window.localStorage.getItem(FORWHO_KEY) || '';
+      if (!people.some(function(p){ return p.id === forWho; })) forWho = '';
+    } catch (e) {}
+  }
+  function persistPeople(){ try { window.localStorage.setItem(PEOPLE_KEY, JSON.stringify(people)); window.localStorage.setItem(FORWHO_KEY, forWho); } catch (e) {} gbSoon(); }
+  function paintFor(){
+    const box = document.getElementById('forChips'); if (!box) return;
+    let h = '<button type="button" class="fm-chip' + (forWho === '' ? ' on' : '') + '" onclick="pickFor(\'\')" aria-pressed="' + (forWho === '' ? 'true' : 'false') + '">Myself</button>';
+    people.forEach(function(p){ h += '<button type="button" class="fm-chip' + (forWho === p.id ? ' on' : '') + '" onclick="pickFor(\'' + p.id + '\')" aria-pressed="' + (forWho === p.id ? 'true' : 'false') + '">' + escapeHTML(p.name) + '</button>'; });
+    if (people.length < MAX_PEOPLE) h += '<button type="button" class="fm-chip" onclick="openFor()">+ Add family member</button>';
+    box.innerHTML = h;
+    const sel = people.filter(function(p){ return p.id === forWho; })[0], info = document.getElementById('forSel');
+    if (sel) { info.style.display = ''; info.innerHTML = escapeHTML(sel.name) + ' \u00b7 ' + escapeHTML(ageSex(sel.age, sel.sex)) + ' <button type="button" class="for-link" onclick="removeFor()">Remove</button>'; }
+    else if (profile.age || profile.sex) { info.style.display = ''; info.textContent = 'You \u00b7 ' + ageSex(profile.age, profile.sex); }
+    else info.style.display = 'none';
+  }
+  function pickFor(id){ forWho = id; persistPeople(); document.getElementById('forForm').style.display = 'none'; paintFor(); }
+  function openFor(){
+    forSex = '';
+    ['fpName', 'fpAge'].forEach(function(k){ document.getElementById(k).value = ''; });
+    document.getElementById('fpErr').style.display = 'none'; paintForSex();
+    document.getElementById('forForm').style.display = 'block'; document.getElementById('fpName').focus();
+  }
+  function paintForSex(){ ['Male', 'Female'].forEach(function(k){ const b = document.getElementById('fps-' + k), on = forSex === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+  function setForSex(k){ forSex = k; paintForSex(); }
+  function cancelFor(){ document.getElementById('forForm').style.display = 'none'; }
+  function saveFor(){
+    const nm = String(document.getElementById('fpName').value).replace(/\s+/g, ' ').trim().slice(0, 20), ag = document.getElementById('fpAge').value.replace(/\D/g, '').slice(0, 3), err = document.getElementById('fpErr');
+    if (!nm || !ag || Number(ag) < 1 || Number(ag) > 120 || !forSex) { err.textContent = 'Please give a short name (like Mom), their age (1 to 120) and sex.'; err.style.display = 'block'; return; }
+    if (people.length >= MAX_PEOPLE) { toast('You can keep up to ' + MAX_PEOPLE + ' family members.'); return; }
+    const p = { id: 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), name: nm, age: String(Number(ag)), sex: forSex };
+    people.push(p); forWho = p.id; persistPeople();
+    document.getElementById('forForm').style.display = 'none'; paintFor();
+  }
+  function removeFor(){
+    const p = people.filter(function(x){ return x.id === forWho; })[0]; if (!p) return;
+    if (!askOK('Remove ' + p.name + ' from your family members?')) return;
+    people = people.filter(function(x){ return x.id !== forWho; }); forWho = ''; persistPeople(); paintFor();
   }
   // Text size (bigger text for older customers): key huda_textsize_v1, scales every font through --ts
   const TS_KEY = 'huda_textsize_v1', TS_MAP = { normal: 1, large: 1.15, xlarge: 1.3 };
@@ -2254,7 +2357,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   // Backup and restore without a server: one WhatsApp-able text holding the phone's saved data
   const BK_PREFIX = 'HUDA-BACKUP-1:';
-  const BK_KEYS = ['huda_profile_v1', 'huda_addresses_v1', 'huda_lists_v1', 'huda_later_v1', 'huda_prev_orders_v1', 'huda_cart_v1', 'huda_textsize_v1', 'huda_fulfil_v1', 'huda_lastreq_v1', 'huda_lang_v1'];
+  const BK_KEYS = ['huda_profile_v1', 'huda_addresses_v1', 'huda_lists_v1', 'huda_later_v1', 'huda_prev_orders_v1', 'huda_cart_v1', 'huda_textsize_v1', 'huda_fulfil_v1', 'huda_lastreq_v1', 'huda_lang_v1', 'huda_people_v1', 'huda_forwho_v1'];
   function bkEncode(str){
     const bytes = new TextEncoder().encode(str);
     let bin = '';
@@ -2433,7 +2536,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       if (gbAgain) { gbAgain = false; gbSoon(); }
     }
   }
-  function gbPhoneHasData(){ return !!(profile.name || profile.phone || addrs.length || lists.length || later.length || orderHist.length || items.length); }
+  function gbPhoneHasData(){ return !!(profile.name || profile.phone || people.length || addrs.length || lists.length || later.length || orderHist.length || items.length); }
   function gbWhen(t){ try { return new Date(t).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
   async function gbApply(f){
     const r = await gbApi('drive/v3/files/' + f.id + '?alt=media');
@@ -2669,6 +2772,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     paintTextSize();
     document.getElementById('pfName').value = profile.name;
     document.getElementById('pfPhone').value = profile.phone;
+    document.getElementById('pfAge').value = profile.age || '';
+    paintPfSex();
     const n = orderHist.length, l = lists.length, a = addrs.length;
     document.getElementById('pfOrders').textContent = n ? n + (n === 1 ? ' medicine you ordered before' : ' medicines you ordered before') : 'Nothing yet';
     document.getElementById('pfLists').textContent = l ? l + (l === 1 ? ' list' : ' lists') : 'Family lists like Father or Mother';
@@ -2855,6 +2960,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
   loadHistory();
   loadProfile();
+  loadPeople();
   loadLists();
   loadCart();
   loadOrderNote();
