@@ -167,7 +167,9 @@
   .cmp .soff{ display:none; }
   .cmp-h{ display:flex; align-items:center; gap:8px; padding:10px 12px 6px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(14px*var(--ts,1)); color:var(--ink); }
   .cmp-c{ background:#1B6B3A; color:#FFFFFF; text-align:center; padding:7px 10px; font-weight:600; font-size:calc(12px*var(--ts,1)); line-height:1.35; }
-  .cmp-cols{ display:flex; gap:8px; padding:10px; align-items:stretch; }
+  .cmp-cols{ display:flex; gap:8px; padding:10px; align-items:stretch; position:relative; }
+  .cmp-sw{ position:absolute; left:50%; top:50%; width:28px; height:28px; margin:-14px 0 0 -14px; border-radius:50%; background:#1B6B3A; color:#FFFFFF; border:2px solid #EEF8F1; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:calc(14px*var(--ts,1)); z-index:2; }
+  .cmp-no{ display:block; margin:0 auto 10px; background:none; border:none; padding:6px 12px; color:#1B6B3A; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); text-decoration:underline; cursor:pointer; }
   .cmp-col{ flex:1 1 0; min-width:0; background:var(--white); border:1px solid rgba(11,35,35,0.12); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
   .cmp-col.gen{ border:2px solid #1B6B3A; }
   .cmp-top{ padding:6px 8px; text-align:center; font-size:calc(11.5px*var(--ts,1)); color:#5F7878; background:#F2F5F5; }
@@ -997,23 +999,32 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       + '<div class="cmp-cols">'
       + '<div class="cmp-col"><div class="cmp-top">You searched</div><div class="cmp-in"><div class="cmp-n">' + escapeHTML(r.n) + (isRxRec(r) ? RX_MARK : '') + '</div>'
       + (r.m ? '<div class="cmp-m">' + escapeHTML(r.m) + '</div>' : '') + '<div class="cmp-off">10% off + 5% cashback*</div><div class="cmp-m">on your bill (branded offer)</div></div></div>'
+      + '<div class="cmp-sw" aria-hidden="true">\u21c4</div>'
       + '<div class="cmp-col gen"><div class="cmp-top">' + (o ? o + '% off' : 'Generic') + '</div><div class="cmp-in"><div class="cmp-n">' + escapeHTML(g.n) + (g.rx ? RX_MARK : '') + '</div>'
       + '<div class="cmp-m">' + [g.pk, g.m].filter(Boolean).map(escapeHTML).join(' · ') + '</div>' + spPriceHTML(g)
-      + '<button type="button" class="cmp-add" onclick="addGeneric(\'' + g.id + '\')"' + (inCart ? ' disabled>In cart ✓' : '>Add') + '</button></div></div>'
-      + '</div><div class="cmp-note">Same contents and strength. Our pharmacist will confirm before billing.</div>';
+      + '<button type="button" class="cmp-add" onclick="addGeneric(\'' + g.id + '\', true)"' + (inCart ? ' disabled>In cart ✓' : '>Switch to this') + '</button></div></div>'
+      + '</div><div class="cmp-note">Same contents and strength. Our pharmacist will confirm before billing.</div>'
+      + '<button type="button" class="cmp-no" onclick="cmpNotNow()">Not now</button>';
     box.classList.add('show');
     return true;
   }
-  function addGeneric(id){
+  function cmpNotNow(){ const box = document.getElementById('cmpBox'); box.classList.remove('show'); box.innerHTML = ''; }
+  function addGeneric(id, sw){
     const x = SP_BY_ID[id]; if (!x) return;
     if (!items.some(y => y.bid === id)) {
       const it = { name: x.n, pack: '', qty: readQty(), bid: id };
+      if (sw && selectedProduct) {
+        it.swFrom = String(selectedProduct.n || '').slice(0, 60);
+        const bn = String(selectedProduct.n || '').toLowerCase().trim();
+        for (let k = items.length - 1; k >= 0; k--) if (!items[k].bid && !items[k].shopId && String(items[k].name).toLowerCase().trim() === bn) items.splice(k, 1);
+      }
       if (x.c) it.composition = x.c;
       if (x.m) it.manufacturer = x.m;
       if (x.rx) it.rx = true;
       items.push(it);
       render();
-      toast('Added ' + x.n + ' to your cart');
+      toast((sw ? 'Switched to ' : 'Added ') + x.n);
+      if (sw) { clearSearch(); return; }
     }
     if (selectedProduct) renderCmp(selectedProduct);
   }
@@ -1602,6 +1613,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
           <div>
             <div class="rname">${escapeHTML(it.name)}${isRxItem(it) ? RX_MARK : ''}${MARK_HTML[itemMark(it)] || ''} <span style="color:#5C7676; font-weight:600;">&times;${it.qty || 1}</span></div>
             ${it.pack ? `<div class="rpack">${escapeHTML(it.pack)}</div>` : ''}
+            ${it.swFrom ? `<div class="rpack">Instead of ${escapeHTML(it.swFrom)}</div>` : ''}
             ${it.composition ? `<div class="ci-composition">Contains: ${escapeHTML(it.composition)}</div>` : ''}
             ${it.manufacturer ? `<div class="ci-mfr">${escapeHTML(it.manufacturer)}</div>` : ''}
             <button type="button" class="save-link" onclick="moveToLater(${i})">Buy later</button><button type="button" class="save-link" onclick="openSave(${i})">Save to list</button>
@@ -1646,6 +1658,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       items.forEach((it, i) => {
         const spx = itemSpecial(it);
         out.push('*' + (i + 1) + '. ' + wa(it.name) + '*' + (isRxItem(it) ? ' [Rx]' : '') + ' \u00d7' + (it.qty || 1) + (spx && spOff(spx) ? ' \u00b7 \u20b9' + spx.sp + ' each (special price)' : ''));
+        if (it.swFrom && wa(it.swFrom)) out.push('_Switched from: ' + wa(it.swFrom) + ' (customer chose the cheaper generic)_');
         if (it.pack && wa(it.pack)) out.push('_Note: ' + wa(it.pack) + '_');
       });
       const on = wa(document.getElementById('cartNote').value.replace(/\s+/g, ' '));
