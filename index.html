@@ -840,7 +840,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   let catalogState = 'loading';
   // Saved copy on the phone (Cache API): repeat opens show suggestions at once, even on slow data or offline.
   // The saved copy is refreshed in the background, so a new catalog shows from the next open.
-  const CAT_URL = 'reference-catalog.json', CAT_CACHE = 'huda-catalog-v1';
+  const CAT_URL = 'reference-catalog.json', CAT_CACHE = 'huda-catalog-v2';
   function catFromNetwork(cache){
     return fetch(CAT_URL).then(r => {
       if (!r.ok) throw new Error('bad response');

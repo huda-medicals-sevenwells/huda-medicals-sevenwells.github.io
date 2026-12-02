@@ -6,7 +6,7 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 2. Google sign-in and backup: Google setup DONE Nov 27-28 (client ID, Branding, published; see CHANGELOG). BUILT Nov 28 (see CHANGELOG): after upload, test on your phone in Chrome: Turn on Google backup, add something, wait, then on a second phone or after Remove my data, Turn on again and check everything comes back. Old steps, kept for reference: a Google Cloud OAuth Web client ID. Steps (do on a PC): console.cloud.google.com, new project "Huda Medicals", set up the sign-in screen (app name, owner email, External), create credentials > OAuth client ID > Web application, add the authorized JavaScript origin https://huda-medicals-sevenwells.github.io (no slash at the end), copy the Client ID (ends .apps.googleusercontent.com; not secret) and paste it in chat. Then add "Back up with Google" to My profile (Drive appDataFolder access only) to back up and restore the BK_KEYS data. Until then the WhatsApp backup in My profile is the only backup.
 3. Native-speaker corrections for Tamil and Hindi: send Huda-translation-check.docx (173 lines, English / Tamil / Hindi / correction column; rebuild it from the I18N keys in index.html if the file is lost) to a Tamil speaker and a Hindi speaker. Test link: site address + ?lang=ta or ?lang=hi. When corrections arrive: edit I18N in index.html, then set LANG_SWITCH_ON=true so everyone sees the Language choice.
 4. Answers for a short FAQ page: payment methods, returns, delivery area. (The header already shows Open now / Closed with hours.)
-5. Wondersoft item-master export that includes the drug schedule column (H, H1, X, non-scheduled). Unlocks the Rx mark everywhere.
+5. DONE Dec 2 (Rx marks built). Still open: about 10,600 items are 'Invalid Schedule' in the export; ask the billing software company to fill them so more items get an Rx mark.
 6. Own actual stock list. Generic alternatives list (brand to generic pairs are the owner's professional call).
 7. Tamil text for home.html tiles: Install App, WhatsApp Channel, Rate us on Google; Tamil for Working Hours. (index.html Tamil and Hindi are drafted, see item 3.)
 8. Test Install App on a real iPhone and on Android Chrome and report what happens.
@@ -16,12 +16,12 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 
 ## 1a. Owner to decide (Dec 1)
 - Prescription discounts in public: search suggestions and the comparison box show price and % off on Schedule H/H1 generics. Check with your association or the Drugs Control office whether advertising discounts on prescription medicines to the public is allowed. If not, Claude hides price and % on Rx items and shows "Special price, ask on WhatsApp".
-- Wondersoft export with the drug schedule column: until it comes, branded prescription medicines in search show no Rx mark (only bill generics do).
 - 65 front-page photos still missing (list in Missing-photos.csv, file name = <id>.jpg in images/shop/).
 - Tamil/Hindi: re-translate the changed lines (cart key, Categories line, offer lines) before switching languages on.
 
 ## 2. Upload, then check on a real phone (everything below is built but NOT live until index.html is uploaded)
 - Switch to generic (Dec 2): search Allerzine, pick it, tap "Switch to this": list shows the generic with "Instead of ALLERZINE TAB"; WhatsApp has a "Switched from" line. "Not now" closes the box.
+- Rx marks (Dec 2): search Dolo 650, Amlong 5, Azithral: Rx badge shows; add and send: message has [Rx] and cart shows the prescription note. Medicines marked 'Invalid Schedule' have no badge.
 - New offer (Dec 1, LIVE): flat 10% + 5% cashback on branded, generics up to 45% off. Check a few card prices (e.g. Telmevas 40 now ₹40, Afenak MR ₹69) and the Offers poster.
 - Back to exit (Nov 30, LIVE): tap anything, press Back: "Press Back again to exit"; Back again closes. Check in Chrome and in the installed app. Known limit: Back pressed before any tap closes at once.
 - Special prices (Nov 29, LIVE): check a few front-page prices against your bill; search Telma 40 and check the comparison box; cart shows Generic / Branded marks and the key; WhatsApp shows "₹X each (special price)". Next bill: send it and Claude reruns bill_prices.py (needs the earlier bill files too, or the current special-items.json).
