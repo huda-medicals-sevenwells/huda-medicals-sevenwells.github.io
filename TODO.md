@@ -15,12 +15,15 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 11. Older: verify licence issue date against the certificate, custom domain, WhatsApp Business catalog.
 
 ## 1a. Owner to decide (Dec 1)
+- Purchase-rate export from Wondersoft (item name + last purchase rate, with GST). Unlocks special price and the Generic mark for EVERY item by the rule (earn at least 2x purchase, customer up to 45% off). Today only the 213 bill items have it. (Dec 4)
+- About 8,300 items have no MRP in the Wondersoft list; their price stays unknown. 53 names have two different MRPs in the list and were left as before.
 - Prescription discounts in public: search suggestions and the comparison box show price and % off on Schedule H/H1 generics. Check with your association or the Drugs Control office whether advertising discounts on prescription medicines to the public is allowed. If not, Claude hides price and % on Rx items and shows "Special price, ask on WhatsApp".
 - 65 front-page photos still missing (list in Missing-photos.csv, file name = <id>.jpg in images/shop/).
 - Tamil/Hindi: re-translate the changed lines (cart key, Categories line, offer lines) before switching languages on.
 
 ## 2. Upload, then check on a real phone (everything below is built but NOT live until index.html is uploaded)
 - Switch to generic (Dec 2): search Allerzine, pick it, tap "Switch to this": list shows the generic with "Instead of ALLERZINE TAB"; WhatsApp has a "Switched from" line. "Not now" closes the box.
+- MRP and marks (Dec 4): search Thyronorm 88, Dolo 650, Cotton: Branded / Special price / Daily needs marks show; check a few MRPs against your strips.
 - Catalog tidy (Dec 3): search a few medicines (Dolo, Cinnarizine, Telma) and check names look right, front-page cards still show names, photos and prices, and Generic name lines look fine. Tell Claude any name that looks wrong.
 - Rx marks (Dec 2): search Dolo 650, Amlong 5, Azithral: Rx badge shows; add and send: message has [Rx] and cart shows the prescription note. Medicines marked 'Invalid Schedule' have no badge.
 - New offer (Dec 1, LIVE): flat 10% + 5% cashback on branded, generics up to 45% off. Check a few card prices (e.g. Telmevas 40 now ₹40, Afenak MR ₹69) and the Offers poster.

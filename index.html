@@ -183,6 +183,7 @@
   .cmp-note{ padding:0 12px 10px; font-size:calc(11px*var(--ts,1)); color:#5F7878; line-height:1.4; }
   .mk{ display:inline-block; vertical-align:2px; margin-left:6px; padding:1px 7px; border-radius:6px; font-size:calc(10.5px*var(--ts,1)); font-weight:700; letter-spacing:0.2px; }
   .mk-g{ background:#1B6B3A; color:#FFFFFF; }
+  .mk-n{ background:#EEF2F2; color:#455E5E; border:1px solid #B8C8C8; }
   .mk-b{ background:#E3EEF9; color:#1D4E89; border:1px solid #9DBBDD; }
   .mk-key{ margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--white); border:1px solid rgba(11,35,35,0.1); font-size:calc(12.5px*var(--ts,1)); line-height:1.5; color:var(--ink); }
   .mk-key p{ margin:0 0 4px; }
@@ -840,7 +841,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   let catalogState = 'loading';
   // Saved copy on the phone (Cache API): repeat opens show suggestions at once, even on slow data or offline.
   // The saved copy is refreshed in the background, so a new catalog shows from the next open.
-  const CAT_URL = 'reference-catalog.json', CAT_CACHE = 'huda-catalog-v3';
+  const CAT_URL = 'reference-catalog.json', CAT_CACHE = 'huda-catalog-v4';
   function catFromNetwork(cache){
     return fetch(CAT_URL).then(r => {
       if (!r.ok) throw new Error('bad response');
@@ -984,10 +985,16 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const x = itemSpecial(it);
     if (x) return x.k === 'med' ? 'g' : '';
     if (it.bid) return '';
+    if (it.t === 'N') return '';
+    if (it.t === 'M') return 'b';
     if (it.shopId) { const p = shopProducts.find(y => y.id === it.shopId); return p && !p.fmcg ? 'b' : ''; }
     return (it.composition || it.rx) ? 'b' : '';
   }
-  const MARK_HTML = { g: '<span class="mk mk-g">Special price</span>', b: '<span class="mk mk-b">Branded</span>' };
+  const MARK_HTML = { g: '<span class="mk mk-g">Special price</span>', b: '<span class="mk mk-b">Branded</span>', n: '<span class="mk mk-n">Daily needs / surgical</span>' };
+  function recMark(r){
+    if (r._bid) { const x = SP_BY_ID[r._bid]; return x ? (x.k === 'med' ? 'g' : 'n') : ''; }
+    return r.t === 'N' ? 'n' : (r.t === 'M' ? 'b' : '');
+  }
   function renderCmp(r){
     const box = document.getElementById('cmpBox');
     const g = genericFor(r);
@@ -1293,7 +1300,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         if (spx) meta.push('<b style="color:#1B6B3A">Special price ' + fmt(spx.sp) + (spOff(spx) ? ' (' + spOff(spx) + '% off)' : '') + '</b>');
         return `
         <div class="suggest-row" onclick="selectSuggestion(${i})">
-          <div class="sname">${escapeHTML(r.n)}${isRxRec(r) ? RX_MARK : ''}${form ? `<span class="form-badge">${escapeHTML(form)}</span>` : ''}</div>
+          <div class="sname">${escapeHTML(r.n)}${isRxRec(r) ? RX_MARK : ''}${MARK_HTML[recMark(r)] || ''}${form ? `<span class="form-badge">${escapeHTML(form)}</span>` : ''}</div>
           ${r.c ? `<div class="scomp">Contains: ${escapeHTML(r.c)}</div>` : (r.d ? `<div class="scomp">Generic name: ${escapeHTML(r.d)}</div>` : '')}
           <div class="smeta">${meta.join(' \u00b7 ')}</div>
         </div>`;
@@ -1338,6 +1345,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       if (selectedProduct.c) item.composition = selectedProduct.c;
       if (selectedProduct.m) item.manufacturer = selectedProduct.m;
       if (isRxRec(selectedProduct)) item.rx = true;
+      if (selectedProduct.t) item.t = selectedProduct.t;
       if (selectedProduct.p > 0) item.p = selectedProduct.p;
       if (selectedProduct._bid) item.bid = selectedProduct._bid;
     }
