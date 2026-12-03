@@ -840,7 +840,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   let catalogState = 'loading';
   // Saved copy on the phone (Cache API): repeat opens show suggestions at once, even on slow data or offline.
   // The saved copy is refreshed in the background, so a new catalog shows from the next open.
-  const CAT_URL = 'reference-catalog.json', CAT_CACHE = 'huda-catalog-v2';
+  const CAT_URL = 'reference-catalog.json', CAT_CACHE = 'huda-catalog-v3';
   function catFromNetwork(cache){
     return fetch(CAT_URL).then(r => {
       if (!r.ok) throw new Error('bad response');
@@ -861,7 +861,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     catGet()
       .then(data => {
         // normalise once, so each keystroke only does cheap comparisons across ~44,000 items
-        data.forEach(r => { r._n = normalize(r.n); r._c = r.c ? normalize(r.c) : ''; });
+        data.forEach(r => { r._n = normalize(r.n); r._c = r.c ? normalize(r.c) : (r.d ? normalize(r.d) : ''); });
         catalog = data;
         catalogState = 'ready';
         specialAttach();
@@ -1294,7 +1294,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         return `
         <div class="suggest-row" onclick="selectSuggestion(${i})">
           <div class="sname">${escapeHTML(r.n)}${isRxRec(r) ? RX_MARK : ''}${form ? `<span class="form-badge">${escapeHTML(form)}</span>` : ''}</div>
-          ${r.c ? `<div class="scomp">Contains: ${escapeHTML(r.c)}</div>` : ''}
+          ${r.c ? `<div class="scomp">Contains: ${escapeHTML(r.c)}</div>` : (r.d ? `<div class="scomp">Generic name: ${escapeHTML(r.d)}</div>` : '')}
           <div class="smeta">${meta.join(' \u00b7 ')}</div>
         </div>`;
       }).join('');
@@ -1314,7 +1314,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     hideSuggestions();
     const tag = document.getElementById('selectedTag');
     const spx = r._bid ? SP_BY_ID[r._bid] : null;
-    document.getElementById('selectedTagText').textContent = (r.c ? `Matched: ${r.c}` : 'Matched from our reference list') + (spx ? ' \u00b7 Special price ' + fmtP(spx.sp) + (spOff(spx) ? ' (MRP ' + fmtP(spx.mrp) + ', ' + spOff(spx) + '% off)' : '') : '') + (isRxRec(r) ? ' \u00b7 Rx: valid prescription required' : '');
+    document.getElementById('selectedTagText').textContent = (r.c ? `Matched: ${r.c}` : (r.d ? `Matched: ${r.d} (generic name)` : 'Matched from our reference list')) + (spx ? ' \u00b7 Special price ' + fmtP(spx.sp) + (spOff(spx) ? ' (MRP ' + fmtP(spx.mrp) + ', ' + spOff(spx) + '% off)' : '') : '') + (isRxRec(r) ? ' \u00b7 Rx: valid prescription required' : '');
     if (renderCmp(r)) { const ab = document.getElementById('altBox'); ab.classList.remove('show'); ab.innerHTML = ''; } else renderAlts(r);
     tag.classList.add('show');
   }

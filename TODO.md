@@ -21,6 +21,7 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 
 ## 2. Upload, then check on a real phone (everything below is built but NOT live until index.html is uploaded)
 - Switch to generic (Dec 2): search Allerzine, pick it, tap "Switch to this": list shows the generic with "Instead of ALLERZINE TAB"; WhatsApp has a "Switched from" line. "Not now" closes the box.
+- Catalog tidy (Dec 3): search a few medicines (Dolo, Cinnarizine, Telma) and check names look right, front-page cards still show names, photos and prices, and Generic name lines look fine. Tell Claude any name that looks wrong.
 - Rx marks (Dec 2): search Dolo 650, Amlong 5, Azithral: Rx badge shows; add and send: message has [Rx] and cart shows the prescription note. Medicines marked 'Invalid Schedule' have no badge.
 - New offer (Dec 1, LIVE): flat 10% + 5% cashback on branded, generics up to 45% off. Check a few card prices (e.g. Telmevas 40 now ₹40, Afenak MR ₹69) and the Offers poster.
 - Back to exit (Nov 30, LIVE): tap anything, press Back: "Press Back again to exit"; Back again closes. Check in Chrome and in the installed app. Known limit: Back pressed before any tap closes at once.
@@ -43,6 +44,7 @@ Upload index.html (logo-mark.png must already sit next to it; if the logo button
 - Link preview: og-image.png must exist in the repo root. noindex was removed from index.html (Nov 25); Google can take days or weeks to list it.
 
 ## 3. Ready to build once the data arrives
+- Proper categories and composition with strength for the 27,500 items without composition: needs indian_medicine_data.csv again (Dec 3). Not built.
 - Rx stars in search and cart (needs the schedule column); prescription reminder in the cart; decide whether to hide cheaper options for any item the owner does not want substituted.
 - Cheaper-generic suggestions by brand (needs the generic list). "You might also like", non-prescription only.
 - Delivery time line in the cart (needs delivery rules). FAQ page (needs answers). Back up with Google (needs client ID).
