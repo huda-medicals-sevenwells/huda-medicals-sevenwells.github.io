@@ -507,6 +507,11 @@
   .srt-opt{ display:flex; align-items:center; justify-content:space-between; width:100%; background:none; border:none; border-bottom:1px solid rgba(11,35,35,0.08); padding:14px 2px; color:var(--ink); font-family:'Inter',sans-serif; font-size:calc(15.5px*var(--ts,1)); text-align:left; cursor:pointer; }
   .srt-opt.on{ font-weight:700; color:var(--teal-deep); }
   .srt-opt .tick{ font-weight:800; }
+  .pgen{ display:block; width:100%; margin-top:8px; background:none; border:1.5px dashed var(--teal-deep); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); padding:7px 8px; border-radius:12px; cursor:pointer; }
+  .gen-row{ display:flex; gap:10px; align-items:flex-start; padding:12px 0; border-bottom:1px solid rgba(11,35,35,0.08); }
+  .gen-k{ flex:0 0 58px; font-size:calc(11.5px*var(--ts,1)); font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#5F7878; padding-top:2px; }
+  .gen-v{ flex:1 1 auto; min-width:0; font-size:calc(15px*var(--ts,1)); } .gen-v small{ display:block; margin-top:2px; font-size:calc(12.5px*var(--ts,1)); color:#5F7878; }
+  .gen-go{ display:block; width:100%; margin-top:14px; background:var(--teal-deep); color:#FFFFFF; border:none; border-radius:14px; padding:13px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(15px*var(--ts,1)); cursor:pointer; }
   .srt-note{ margin:10px 0 0; font-size:calc(12.5px*var(--ts,1)); color:#5F7878; }
   .pf-hey{ margin:0; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(24px*var(--ts,1)); line-height:1.2; color:var(--ink); }
   .pf-line{ margin:4px 0 0; font-size:calc(14.5px*var(--ts,1)); color:#4F6868; }
@@ -595,6 +600,12 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="tabs" id="tabsBar">
   <div class="subtabs" id="subTabs" role="group" aria-label="Categories"></div>
   <div class="sortrow" id="sortRow"><button type="button" class="sort-btn" id="sortBtn" onclick="openSort()" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span>Sort: <b id="sortLbl">Popular</b></span></button></div>
+</div>
+<div class="srt-ov" id="genOv" onclick="closeGen()" aria-hidden="true">
+  <div class="srt-sheet" role="dialog" aria-modal="true" aria-label="Cheaper generic" onclick="event.stopPropagation()">
+    <div class="srt-h">Cheaper generic</div>
+    <div id="genBody"></div>
+  </div>
 </div>
 <div class="srt-ov" id="srtOv" onclick="closeSort()" aria-hidden="true">
   <div class="srt-sheet" role="dialog" aria-modal="true" aria-label="Sort by" onclick="event.stopPropagation()">
@@ -1807,6 +1818,35 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     else if (el.parentNode) el.parentNode.removeChild(el);
   }
 
+  // ---- Cheaper generic button: generic-map.json lists, for a shop product id, the generic(s) (ids from special-items.json) our pharmacist has matched to it ----
+  let GEN_MAP = {};
+  fetch('generic-map.json').then(r => r.ok ? r.json() : {}).then(d => { GEN_MAP = (d && typeof d === 'object') ? d : {}; if (shopProducts.length) renderShop(); }).catch(() => {});
+  function genFor(id){ const l = GEN_MAP[id]; if (!Array.isArray(l)) return null; for (let i = 0; i < l.length; i++) if (SP_BY_ID[l[i]]) return SP_BY_ID[l[i]]; return null; }
+  function openGen(id){
+    const p = shopProducts.find(x => x.id === id), g = genFor(id); if (!p || !g) return;
+    const bx = shopSpecial(p, shopSize(p)), inCart = items.some(y => y.shopId === id && (y.size || '') === (shopSize(p) || ''));
+    document.getElementById('genBody').innerHTML =
+      '<div class="gen-row"><div class="gen-k">Brand</div><div class="gen-v">' + escapeHTML(p.name) + (bx ? spPriceHTML(bx) : '') + '</div></div>'
+      + '<div class="gen-row"><div class="gen-k">Generic</div><div class="gen-v"><b>' + escapeHTML(g.n) + '</b>' + (g.rx ? RX_MARK : '') + '<small>' + [g.pk, g.m].filter(Boolean).map(escapeHTML).join(' \u00b7 ') + '</small>' + spPriceHTML(g) + '</div></div>'
+      + (bx && bx.sp > g.sp ? '<p class="srt-note" style="color:#1B6B3A;font-weight:600">You save ' + fmtP(bx.sp - g.sp) + ' per pack.</p>' : '')
+      + '<button type="button" class="gen-go" onclick="genChoose(\'' + id + '\')">' + (inCart ? 'Switch to this generic' : 'Add this generic') + '</button>'
+      + '<p class="srt-note">Our pharmacist will confirm the right match before billing.</p>';
+    const ov = document.getElementById('genOv'); ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
+  }
+  function closeGen(){ const ov = document.getElementById('genOv'); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); }
+  function genChoose(id){
+    const p = shopProducts.find(x => x.id === id), g = genFor(id); if (!p || !g) return;
+    if (items.some(y => y.bid === g.id)) { toast(g.n + ' is already in your list'); closeGen(); return; }
+    const j = shopFind(id, shopSize(p)); let qty = 1, sw = '';
+    if (j >= 0) { qty = items[j].qty || 1; sw = String(p.name || '').slice(0, 60); items.splice(j, 1); }
+    const it = { name: g.n, pack: '', qty: qty, bid: g.id };
+    if (sw) it.swFrom = sw;
+    if (g.c) it.composition = g.c;
+    if (g.m) it.manufacturer = g.m;
+    if (g.rx) it.rx = true;
+    items.push(it); render(); closeGen();
+    toast((sw ? 'Switched to ' : 'Added ') + g.n);
+  }
   // ---- Sort the product list (Popular keeps the shop's own order) ----
   let shopSort = '';
   const SORTS = [['', 'Popular'], ['az', 'Name A to Z'], ['low', 'Price: low to high'], ['high', 'Price: high to low'], ['disc', 'Biggest discount']];
@@ -1900,6 +1940,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       h += it
         ? '<div class="pstep"><button type="button" onclick="shopQty(' + q + ',-1)" aria-label="One less">&minus;</button><span>' + (it.qty || 1) + '</span><button type="button" onclick="shopQty(' + q + ',1)" aria-label="One more">+</button></div>'
         : '<button type="button" class="padd" onclick="shopQty(' + q + ',1)">Add</button>';
+      if (genFor(id)) h += '<button type="button" class="pgen" onclick="openGen(' + q + ')">Cheaper generic \u203a</button>';
       const sc = els[k].querySelector('.psz'), keep = sc ? sc.scrollLeft : 0;
       els[k].innerHTML = h;
       const sn = els[k].querySelector('.psz');
