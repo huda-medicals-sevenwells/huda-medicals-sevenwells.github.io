@@ -15,14 +15,14 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 11. Older: verify licence issue date against the certificate, custom domain, WhatsApp Business catalog.
 
 ## 1b. New requests (Dec 4)
-- Generic pairs for the Cheaper generic button: send the Excel again (brand, generic, purchase price, selling price). Claude fills generic-map.json and the $$ mark (selling at least 2x purchase). Only Karvol Plus to Genvol Plus is set.
+- Generic pairs for the Cheaper generic button: send the Excel again (brand, generic, purchase price, selling price). Claude fills generic-map.json and the $$ mark (by the private price rule). Only Karvol Plus to Genvol Plus is set.
 - Recent searches like Tata 1mg (screenshot Dec 4): when the search box is tapped and empty, show "Recent searches" as rounded chips with a small magnifier icon, "Clear all" at the right, and below it a "Previously ordered items" row of cards with a + button. Not built. Keep searches only on the phone (new key, add to BK_KEYS, mention in privacy.html).
 - Buy a cheap .in domain (about Rs 575 first year, Rs 625 renewal plus 18% GST on domainindia.com, check at checkout) to hide the GitHub name; then point it at GitHub Pages and update the Google sign-in allowed address, links and privacy page. Saved phone data starts empty on a new address (restore from Google Drive). Owner will do it later.
 - Optional: prescription photos saved on the phone for one-tap re-sending; share prompt after a first order.
 - Optional: the Canva poster has a non-tappable "Start ordering" picture; the real button sits below it. Remove the picture button in Canva if it looks doubled.
 
 ## 1a. Owner to decide (Dec 1)
-- Purchase-rate export from Wondersoft (item name + last purchase rate, with GST). Unlocks special price and the Generic mark for EVERY item by the rule (earn at least 2x purchase, customer up to 45% off). Today only the 213 bill items have it. (Dec 4)
+- Purchase-rate export from Wondersoft (item name + last purchase rate, with GST). Unlocks special price and the Generic mark for EVERY item by the private price rule (customer up to 45% off). Today only the 213 bill items have it. (Dec 4)
 - About 8,300 items have no MRP in the Wondersoft list; their price stays unknown. 53 names have two different MRPs in the list and were left as before.
 - Prescription discounts in public: search suggestions and the comparison box show price and % off on Schedule H/H1 generics. Check with your association or the Drugs Control office whether advertising discounts on prescription medicines to the public is allowed. If not, Claude hides price and % on Rx items and shows "Special price, ask on WhatsApp".
 - 65 front-page photos still missing (list in Missing-photos.csv, file name = <id>.jpg in images/shop/).
