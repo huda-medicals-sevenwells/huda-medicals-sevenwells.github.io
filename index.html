@@ -496,6 +496,18 @@
   .pf-av img{ width:100%; height:100%; object-fit:cover; display:block; }
   .pf-who{ flex:1 1 auto; min-width:0; }
   .pf-line{ overflow-wrap:anywhere; }
+  .tabs{ transition:transform .22s ease; } .tabs.tabs-hidden{ transform:translateY(-110%); }
+  .sortrow{ max-width:1100px; margin:0 auto; padding:2px 14px 8px; display:flex; justify-content:flex-end; }
+  .sort-btn{ display:flex; align-items:center; gap:6px; background:var(--white); border:1.5px solid var(--teal-deep); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); padding:5px 12px; border-radius:20px; cursor:pointer; }
+  .sort-btn b{ font-weight:700; }
+  .srt-ov{ display:none; position:fixed; inset:0; z-index:90; background:rgba(5,15,15,0.55); align-items:flex-end; justify-content:center; }
+  .srt-ov.on{ display:flex; }
+  .srt-sheet{ width:100%; max-width:480px; background:var(--white); color:var(--ink); border-radius:20px 20px 0 0; padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px)); }
+  .srt-h{ font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(17px*var(--ts,1)); margin-bottom:6px; }
+  .srt-opt{ display:flex; align-items:center; justify-content:space-between; width:100%; background:none; border:none; border-bottom:1px solid rgba(11,35,35,0.08); padding:14px 2px; color:var(--ink); font-family:'Inter',sans-serif; font-size:calc(15.5px*var(--ts,1)); text-align:left; cursor:pointer; }
+  .srt-opt.on{ font-weight:700; color:var(--teal-deep); }
+  .srt-opt .tick{ font-weight:800; }
+  .srt-note{ margin:10px 0 0; font-size:calc(12.5px*var(--ts,1)); color:#5F7878; }
   .pf-hey{ margin:0; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(24px*var(--ts,1)); line-height:1.2; color:var(--ink); }
   .pf-line{ margin:4px 0 0; font-size:calc(14.5px*var(--ts,1)); color:#4F6868; }
   html[data-theme="dark"]{ --paper:#0B1413; --white:#15211F; --ink:#E6F0EE; --teal-deep:#1F9396; color-scheme:dark; }
@@ -582,6 +594,14 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="tabs" id="tabsBar">
   <div class="subtabs" id="subTabs" role="group" aria-label="Categories"></div>
+  <div class="sortrow" id="sortRow"><button type="button" class="sort-btn" id="sortBtn" onclick="openSort()" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span>Sort: <b id="sortLbl">Popular</b></span></button></div>
+</div>
+<div class="srt-ov" id="srtOv" onclick="closeSort()" aria-hidden="true">
+  <div class="srt-sheet" role="dialog" aria-modal="true" aria-label="Sort by" onclick="event.stopPropagation()">
+    <div class="srt-h">Sort by</div>
+    <div id="srtList" role="radiogroup" aria-label="Sort by"></div>
+    <p class="srt-note">Items without a listed price come last when sorting by price or discount.</p>
+  </div>
 </div>
 
 <div class="wrap">
@@ -1787,8 +1807,41 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     else if (el.parentNode) el.parentNode.removeChild(el);
   }
 
+  // ---- Sort the product list (Popular keeps the shop's own order) ----
+  let shopSort = '';
+  const SORTS = [['', 'Popular'], ['az', 'Name A to Z'], ['low', 'Price: low to high'], ['high', 'Price: high to low'], ['disc', 'Biggest discount']];
+  function shopSP(p){ return p && p._bill ? SP_BY_ID[p._bill] : null; }
+  function sortShop(list){
+    if (!shopSort) return list;
+    const a = list.slice(), pr = function(p){ const x = shopSP(p); return x && x.sp > 0 ? Number(x.sp) : 0; };
+    if (shopSort === 'az') a.sort(function(x, y){ return String(x.name).localeCompare(String(y.name), 'en', { sensitivity: 'base' }); });
+    else if (shopSort === 'low' || shopSort === 'high') { const k = shopSort === 'low' ? 1 : -1; a.sort(function(x, y){ const px = pr(x), py = pr(y); if (!px && !py) return 0; if (!px) return 1; if (!py) return -1; return (px - py) * k; }); }
+    else a.sort(function(x, y){ return spOff(shopSP(y)) - spOff(shopSP(x)); });
+    return a;
+  }
+  function paintSort(){ const l = SORTS.filter(function(s){ return s[0] === shopSort; })[0]; const e = document.getElementById('sortLbl'); if (e) e.textContent = l ? l[1] : 'Popular'; }
+  function openSort(){
+    document.getElementById('srtList').innerHTML = SORTS.map(function(s){ const on = s[0] === shopSort; return '<button type="button" class="srt-opt' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" onclick="pickSort(\'' + s[0] + '\')"><span>' + s[1] + '</span>' + (on ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join('');
+    const ov = document.getElementById('srtOv'); ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
+    if (window.showTabsBar) window.showTabsBar();
+  }
+  function closeSort(){ const ov = document.getElementById('srtOv'); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); }
+  function pickSort(k){ shopSort = k; closeSort(); renderShop(); const t = document.getElementById('gridTitle'), lim = document.getElementById('tabsBar').offsetHeight + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 0); if (t && t.getBoundingClientRect().top < lim) window.scrollTo(0, (window.pageYOffset || 0) + t.getBoundingClientRect().top - lim - 8); }
+  // ---- The category bar hides while scrolling down and returns when scrolling up ----
+  (function(){
+    const bar = document.getElementById('tabsBar'); let last = window.pageYOffset || 0, hidden = false;
+    function setHidden(h){ if (h === hidden) return; hidden = h; bar.classList.toggle('tabs-hidden', h); }
+    window.addEventListener('scroll', function(){
+      const y = window.pageYOffset || document.documentElement.scrollTop || 0, dy = y - last;
+      if (y < 120) { setHidden(false); last = y; return; }
+      if (Math.abs(dy) < 8) return;
+      setHidden(dy > 0); last = y;
+    }, { passive: true });
+    window.showTabsBar = function(){ setHidden(false); };
+  })();
   function setShopCat(name){
     shopCat = name;                       // '' = All
+    if (window.showTabsBar) window.showTabsBar();
     if (curTab !== 'cat') showTab('cat');  // picking a category while searching returns to the categories view
     renderShop();
     // if the list has scrolled up under the sticky bars, bring its top back into view
@@ -1818,7 +1871,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.getElementById('freqRow').innerHTML = freq.map(shopCard).join('');
     const list = shopCat ? shopProducts.filter(p => p.cat === shopCat) : shopProducts;
     document.getElementById('gridTitle').textContent = shopCat ? shopCat + ' (' + list.length + ')' : 'All items (' + list.length + ')';
-    document.getElementById('shopGrid').innerHTML = list.map(shopCard).join('');
+    document.getElementById('shopGrid').innerHTML = sortShop(list).map(shopCard).join(''); paintSort();
     shopSync();
   }
 
@@ -1895,6 +1948,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   window.addEventListener('resize', syncSubTabs);
   function showTab(id, focusTab, auto){
     curTab = id;
+    if (window.showTabsBar) window.showTabsBar();
     if (!auto) tabTouched = true;
     PANEL_IDS.forEach(t => document.getElementById('panel-' + t).classList.toggle('on', t === id));
     syncSubTabs();
