@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var __t=window.localStorage.getItem('huda_theme_v1')||'light';var __d=__t==='dark'||(__t==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(__d)document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <style>
   :root{
     --teal-deep:#0B5B5D;
@@ -45,10 +46,10 @@
   .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
   .header{
     background:linear-gradient(160deg, var(--teal-deep) 0%, #0D7072 100%);
-    color:var(--white); padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+    color:#FFFFFF; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:12px;
   }
   .loc-btn{
-    flex:1 1 auto; min-width:0; display:block; background:none; border:none; color:var(--white); text-align:left;
+    flex:1 1 auto; min-width:0; display:block; background:none; border:none; color:#FFFFFF; text-align:left;
     cursor:pointer; padding:4px 6px 4px 0; border-radius:8px; font-family:inherit; -webkit-appearance:none; appearance:none;
   }
   .loc-btn:focus-visible{ outline:2px solid #FFFFFF; outline-offset:2px; }
@@ -58,7 +59,7 @@
   .loc-addr{ display:block; font-size:calc(12px*var(--ts,1)); line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .profile-btn{
     flex:0 0 40px; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.18);
-    color:var(--white); display:flex; align-items:center; justify-content:center; text-decoration:none;
+    color:#FFFFFF; display:flex; align-items:center; justify-content:center; text-decoration:none;
     border:1.5px solid rgba(255,255,255,0.55);
   }
   .hdr-right{ display:flex; align-items:center; gap:10px; flex:0 0 auto; }
@@ -369,9 +370,9 @@
   .po-soon::before, .po-soon::after{ content:""; flex:1 1 0; height:1px; background:rgba(245,166,35,0.55); }
   .req-act{ display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
   .req-row .qty{ display:flex; align-items:center; gap:4px; }
-  .req-row .qty button{ width:34px; height:34px; padding:0; border-radius:50%; border:1.5px solid var(--teal-deep); background:#FFFFFF; color:var(--teal-deep); font-size:calc(18px*var(--ts,1)); font-weight:700; cursor:pointer; }
+  .req-row .qty button{ width:34px; height:34px; padding:0; border-radius:50%; border:1.5px solid var(--teal-deep); background:var(--white); color:var(--teal-deep); font-size:calc(18px*var(--ts,1)); font-weight:700; cursor:pointer; }
   .req-row .qty span{ min-width:24px; text-align:center; font-weight:700; }
-  .cart-addr{ display:flex; align-items:center; gap:10px; background:#FFFFFF; border:1px solid rgba(11,35,35,0.1); border-radius:14px; padding:10px 6px 10px 14px; margin-bottom:14px; }
+  .cart-addr{ display:flex; align-items:center; gap:10px; background:var(--white); border:1px solid rgba(11,35,35,0.1); border-radius:14px; padding:10px 6px 10px 14px; margin-bottom:14px; }
   .ca-t{ flex:1 1 auto; min-width:0; }
   .ca-l{ font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); }
   .ca-a{ font-size:calc(12px*var(--ts,1)); color:#4F6868; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -490,6 +491,21 @@
   .for-link{ background:none; border:none; padding:0; color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); text-decoration:underline; cursor:pointer; }
   .for-form{ margin-top:10px; padding:12px 14px; border:1.5px solid #D6E6E4; border-radius:12px; background:var(--white); }
   .for-act{ display:flex; gap:8px; margin-top:12px; }
+  .pf-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:4px 0 14px; margin-bottom:6px; border-bottom:1px solid rgba(11,35,35,0.1); }
+  .pf-av{ flex:0 0 56px; width:56px; height:56px; border-radius:50%; background:var(--teal-deep); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-family:'Poppins',sans-serif; font-weight:700; font-size:24px; overflow:hidden; }
+  .pf-av img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .pf-who{ flex:1 1 auto; min-width:0; }
+  .pf-line{ overflow-wrap:anywhere; }
+  .pf-hey{ margin:0; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(24px*var(--ts,1)); line-height:1.2; color:var(--ink); }
+  .pf-line{ margin:4px 0 0; font-size:calc(14.5px*var(--ts,1)); color:#4F6868; }
+  html[data-theme="dark"]{ --paper:#0B1413; --white:#15211F; --ink:#E6F0EE; --teal-deep:#1F9396; color-scheme:dark; }
+  .pf-th{ flex:0 0 auto; width:36px; height:36px; display:flex; align-items:center; justify-content:center; background:var(--white); border:1.5px solid var(--teal-deep); color:var(--teal-deep); padding:0; border-radius:50%; cursor:pointer; }
+  .pf-ts{ margin-left:auto; flex:0 0 auto; width:auto; min-width:44px; height:36px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:var(--white); border:1.5px solid var(--teal-deep); color:var(--teal-deep); padding:0 10px; border-radius:20px; cursor:pointer; }
+  .ts-ic{ display:flex; align-items:baseline; gap:1px; line-height:1; font-family:'Poppins',sans-serif; }
+  .ts-ic b{ font-weight:700; }
+  .ts-s{ font-size:12px; } .ts-l{ font-size:18px; }
+  .ts-dots{ display:flex; gap:3px; } .ts-dots i{ width:5px; height:5px; border-radius:50%; background:currentColor; opacity:0.28; } .ts-dots i.on{ opacity:1; }
+  .pf-edit{ flex:0 0 auto; background:none; border:none; padding:6px 0 6px 8px; color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(14px*var(--ts,1)); cursor:pointer; white-space:nowrap; }
   #cartPage.pickup .cart-addr{ display:none; }
   .cart-remind{ display:flex; align-items:center; gap:10px; margin:14px 0 4px; font-size:calc(14px*var(--ts,1)); font-weight:600; cursor:pointer; line-height:1.4; }
   .cart-remind input{ flex:0 0 22px; width:22px; height:22px; accent-color:var(--teal-deep); margin:0; }
@@ -652,20 +668,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="locpage" id="profilePage" role="dialog" aria-modal="true" aria-label="My profile" aria-hidden="true">
   <div class="lp-view on" id="pfMain">
-    <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">My profile</h2></div>
+    <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">My profile</h2><button type="button" class="pf-ts" id="tsBtn" onclick="cycleTextSize()" aria-label="Change text size"></button><button type="button" class="pf-th" id="thBtn" onclick="cycleTheme()" aria-label="Change appearance"></button></div>
     <div class="lp-body">
-      <label class="fm-lbl" for="pfName" style="margin-top:0">Your name</label>
-      <input type="text" class="fm-input" id="pfName" maxlength="40" autocomplete="name" oninput="saveProfile()">
-      <label class="fm-lbl" for="pfPhone">Phone number</label>
-      <input type="tel" class="fm-input" id="pfPhone" inputmode="tel" maxlength="15" autocomplete="tel" oninput="saveProfile()">
-      <button type="button" class="for-link" onclick="gpFill()" style="margin-top:8px">Fill my name from Google</button>
-      <label class="fm-lbl" for="pfAge">Age <span style="font-weight:500;">(optional)</span></label>
-      <input type="text" class="fm-input" id="pfAge" inputmode="numeric" maxlength="3" autocomplete="off" oninput="saveProfile()" style="max-width:140px">
-      <label class="fm-lbl">Sex <span style="font-weight:500;">(optional)</span></label>
-      <div class="fm-chips" role="group" aria-label="Sex" style="flex-wrap:wrap"><button type="button" class="fm-chip" id="pfs-Male" onclick="setPfSex('Male')" aria-pressed="false">Male</button><button type="button" class="fm-chip" id="pfs-Female" onclick="setPfSex('Female')" aria-pressed="false">Female</button><button type="button" class="fm-chip" id="pfs-" onclick="setPfSex('')" aria-pressed="false">Prefer not to say</button></div>
-      <p class="lp-note">Your name, number, age and sex are added to your WhatsApp request, so we know who is asking and our pharmacist can check doses. They stay on this phone and are sent only in your request.</p>
-      <h3 class="lp-h">Text size</h3>
-      <div class="fm-chips ts-chips" role="group" aria-label="Text size" style="margin-top:0"><button type="button" class="fm-chip" id="ts-normal" onclick="setTextSize('normal')" aria-pressed="false">Normal</button><button type="button" class="fm-chip" id="ts-large" onclick="setTextSize('large')" aria-pressed="false">Large</button><button type="button" class="fm-chip" id="ts-xlarge" onclick="setTextSize('xlarge')" aria-pressed="false">Extra large</button></div>
+      <div class="pf-head">
+        <div class="pf-av" id="pfAv" aria-hidden="true"></div>
+        <div class="pf-who"><h3 class="pf-hey" id="pfHey">Your profile</h3><p class="pf-line" id="pfLine1"></p><p class="pf-line" id="pfLine2"></p><p class="pf-line" id="pfLine3"></p></div>
+        <button type="button" class="pf-edit" id="pfEditBtn" onclick="showPfView('edit')">Edit profile <span aria-hidden="true">›</span></button>
+      </div>
       <div id="pfLang" style="display:none">
         <h3 class="lp-h">Language</h3>
         <div class="fm-chips ts-chips" role="group" aria-label="Language" style="margin-top:0"><button type="button" class="fm-chip" id="lg-en" onclick="setLang('en')" aria-pressed="true">English</button><button type="button" class="fm-chip" id="lg-ta" onclick="setLang('ta')" aria-pressed="false">தமிழ்</button><button type="button" class="fm-chip" id="lg-hi" onclick="setLang('hi')" aria-pressed="false">हिन्दी</button></div>
@@ -686,6 +695,24 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       <p class="lp-note">All of this is saved only on this phone. Clearing the browser data removes it.</p>
       <div class="lp-actions"><div class="lp-row"><a class="lp-act" href="privacy.html" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span class="tx"><span class="tt">Privacy policy</span><span class="st">How we handle your information</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></div>
       <button type="button" class="le-del" onclick="wipeData()">Remove my data from this phone</button>
+    </div>
+  </div>
+  <div class="lp-view" id="pfEditV">
+    <div class="lp-bar"><button type="button" class="lp-back" onclick="showPfView('main')" aria-label="Back to my profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Edit profile</h2></div>
+    <div class="lp-body">
+      <label class="fm-lbl" for="pfName" style="margin-top:0">Your name</label>
+      <input type="text" class="fm-input" id="pfName" maxlength="40" autocomplete="name" oninput="saveProfile()">
+      <label class="fm-lbl" for="pfPhone">Phone number</label>
+      <input type="tel" class="fm-input" id="pfPhone" inputmode="tel" maxlength="15" autocomplete="tel" oninput="saveProfile()">
+      <label class="fm-lbl" for="pfEmail">Email <span style="font-weight:500;">(optional)</span></label>
+      <input type="email" class="fm-input" id="pfEmail" maxlength="80" autocomplete="off" inputmode="email" oninput="saveProfile()">
+      <button type="button" class="for-link" onclick="gpFill()" style="margin-top:8px">Fill name, email and photo from Google</button>
+      <label class="fm-lbl" for="pfAge">Age <span style="font-weight:500;">(optional)</span></label>
+      <input type="text" class="fm-input" id="pfAge" inputmode="numeric" maxlength="3" autocomplete="off" oninput="saveProfile()" style="max-width:140px">
+      <label class="fm-lbl">Sex <span style="font-weight:500;">(optional)</span></label>
+      <div class="fm-chips" role="group" aria-label="Sex" style="flex-wrap:wrap"><button type="button" class="fm-chip" id="pfs-Male" onclick="setPfSex('Male')" aria-pressed="false">Male</button><button type="button" class="fm-chip" id="pfs-Female" onclick="setPfSex('Female')" aria-pressed="false">Female</button><button type="button" class="fm-chip" id="pfs-" onclick="setPfSex('')" aria-pressed="false">Prefer not to say</button></div>
+      <p class="lp-note">Your name, number, age and sex are added to your WhatsApp request, so we know who is asking and our pharmacist can check doses. They stay on this phone and are sent only in your request.</p>
+      <div class="for-act"><button type="button" class="fm-chip on" onclick="showPfView('main')">Done</button></div>
     </div>
   </div>
   <div class="lp-view" id="pfBackup">
@@ -2279,11 +2306,11 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
   // ---- My profile: name and phone typed once, kept only on this phone ----
   const PROFILE_KEY = 'huda_profile_v1';
-  let profile = { name: '', phone: '', age: '', sex: '' }, afterSubFn = null;
+  let profile = { name: '', phone: '', age: '', sex: '', email: '', photo: '' }, afterSubFn = null;
   function loadProfile(){
     try {
       const d = JSON.parse(window.localStorage.getItem(PROFILE_KEY) || '{}') || {};
-      profile = { name: String(d.name || '').slice(0, 40), phone: String(d.phone || '').slice(0, 15), age: String(d.age || '').replace(/\D/g, '').slice(0, 3), sex: (d.sex === 'Male' || d.sex === 'Female') ? d.sex : '' };
+      profile = { name: String(d.name || '').slice(0, 40), phone: String(d.phone || '').slice(0, 15), age: String(d.age || '').replace(/\D/g, '').slice(0, 3), sex: (d.sex === 'Male' || d.sex === 'Female') ? d.sex : '', email: String(d.email || '').slice(0, 80), photo: okPhoto(d.photo) };
     } catch (e) {}
   }
   function saveProfile(){
@@ -2291,13 +2318,28 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const ph = pp.value.replace(/[^0-9+ ]/g, '');
     if (ph !== pp.value) pp.value = ph;
     const pa = document.getElementById('pfAge'); let ag = pa.value.replace(/\D/g, '').slice(0, 3); if (Number(ag) > 120) ag = '120'; if (ag !== pa.value) pa.value = ag;
-    profile = { name: pn.value.trim().slice(0, 40), phone: ph.trim().slice(0, 15), age: ag, sex: profile.sex || '' };
+    const pe = document.getElementById('pfEmail');
+    profile = { name: pn.value.trim().slice(0, 40), phone: ph.trim().slice(0, 15), age: ag, sex: profile.sex || '', email: pe.value.trim().slice(0, 80), photo: profile.photo || '' };
+    paintPfHead();
     try { window.localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {}
   }
 
   // ---- Age and sex (profile) ----
   function paintPfSex(){ ['Male', 'Female', ''].forEach(function(k){ const b = document.getElementById('pfs-' + k); if (!b) return; const on = (profile.sex || '') === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
   function setPfSex(k){ profile.sex = k; saveProfile(); paintPfSex(); }
+  // Profile summary at the top ("Hey Name!", phone, age and sex) with an Edit profile button that opens the form
+  function okPhoto(u){ u = String(u || ''); return /^https:\/\/[a-z0-9-]+\.googleusercontent\.com\/[^\s"'<>]{1,500}$/i.test(u) ? u : ''; }
+  function paintPfHead(){
+    const nm = String(profile.name || '').trim(), as = ageSex(profile.age, profile.sex).replace(', ', ' \u00b7 ');
+    document.getElementById('pfHey').textContent = nm || 'Your profile';
+    const l1 = document.getElementById('pfLine1'), l2 = document.getElementById('pfLine2'), l3 = document.getElementById('pfLine3');
+    l1.textContent = profile.phone || (nm || as || profile.email ? '' : 'Tap Edit profile to add your details');
+    l2.textContent = profile.email || ''; l3.textContent = as;
+    [l1, l2, l3].forEach(function(l){ l.style.display = l.textContent ? '' : 'none'; });
+    const av = document.getElementById('pfAv'); av.textContent = '';
+    if (profile.photo) { const im = document.createElement('img'); im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onerror = function(){ av.textContent = nm ? nm.charAt(0).toUpperCase() : '?'; }; im.src = profile.photo; av.appendChild(im); }
+    else av.textContent = nm ? nm.charAt(0).toUpperCase() : '?';
+  }
   function ageSex(age, sex){ const a = []; if (age) a.push(age + ' yrs'); if (sex) a.push(sex); return a.join(', '); }
 
   // ---- Fill my name from Google: asks only for the basic profile (openid, profile), separate from the Drive backup sign-in ----
@@ -2305,7 +2347,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function gpFill(){
     if (gbInApp()) { toast(GB_INAPP_MSG); return; }
     if (!(window.google && google.accounts && google.accounts.oauth2)) { toast('Google is still loading. Try again in a moment.'); gbLoad().catch(function(){}); return; }
-    if (!gpClient) gpClient = google.accounts.oauth2.initTokenClient({ client_id: GB_CLIENT, scope: 'openid profile', callback: gpOnToken, error_callback: gbOnErr });
+    if (!gpClient) gpClient = google.accounts.oauth2.initTokenClient({ client_id: GB_CLIENT, scope: 'openid profile email', callback: gpOnToken, error_callback: gbOnErr });
     gpClient.requestAccessToken({ prompt: '' });
   }
   async function gpOnToken(resp){
@@ -2314,11 +2356,14 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + resp.access_token } });
       if (!r.ok) throw new Error('http');
       const j = await r.json();
-      const nm = String(j.name || j.given_name || '').replace(/\s+/g, ' ').trim().slice(0, 40);
-      if (!nm) { toast('Google did not share a name.'); return; }
-      document.getElementById('pfName').value = nm; saveProfile();
-      toast('Name filled from Google. Please add your phone, age and sex.');
-    } catch (e) { toast('Could not read your name from Google. Please type it.'); }
+      const nm = String(j.name || j.given_name || '').replace(/\s+/g, ' ').trim().slice(0, 40), em = String(j.email || '').trim().slice(0, 80), ph = okPhoto(j.picture);
+      if (!nm && !em && !ph) { toast('Google did not share any details.'); return; }
+      if (nm) document.getElementById('pfName').value = nm;
+      if (em) document.getElementById('pfEmail').value = em;
+      if (ph) profile.photo = ph;
+      saveProfile();
+      toast('Filled from Google. Please add your phone, age and sex.');
+    } catch (e) { toast('Could not read your details from Google. Please type them.'); }
   }
 
   // ---- Who is this for? Family members with age and sex, kept on this phone (keys huda_people_v1, huda_forwho_v1) ----
@@ -2381,7 +2426,31 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       b.classList.toggle('on', k === cur);
       b.setAttribute('aria-pressed', k === cur ? 'true' : 'false');
     });
+    const tb = document.getElementById('tsBtn');
+    if (tb) {
+      const nm = { normal: 'Normal', large: 'Large', xlarge: 'Extra large' }[cur], lv = { normal: 1, large: 2, xlarge: 3 }[cur];
+      tb.innerHTML = '<span class="ts-ic" aria-hidden="true"><b class="ts-s">A</b><b class="ts-l">A</b></span><span class="ts-dots" aria-hidden="true">' + [1, 2, 3].map(function(i){ return '<i' + (i <= lv ? ' class="on"' : '') + '></i>'; }).join('') + '</span>';
+      tb.setAttribute('aria-label', 'Text size: ' + nm + '. Tap to change.'); tb.title = 'Text size: ' + nm;
+    }
   }
+  // Appearance: Light, Dark or Auto (follows the phone). Saved in huda_theme_v1.
+  const TH_KEY = 'huda_theme_v1', TH_NAMES = { light: 'Light', dark: 'Dark', auto: 'Auto' };
+  const TH_SVG = function(p){ return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+  const TH_ICONS = {
+    light: TH_SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+    dark: TH_SVG('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'),
+    auto: TH_SVG('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>')
+  };
+  function getTheme(){ try { const t = window.localStorage.getItem(TH_KEY); return TH_NAMES[t] ? t : 'light'; } catch (e) { return 'light'; } }
+  function applyTheme(){
+    const t = getTheme(), dark = t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+    const b = document.getElementById('thBtn');
+    if (b) { b.innerHTML = TH_ICONS[t]; b.setAttribute('aria-label', 'Appearance: ' + TH_NAMES[t] + '. Tap to change.'); b.title = 'Appearance: ' + TH_NAMES[t]; }
+  }
+  function cycleTheme(){ const o = ['light', 'dark', 'auto']; try { window.localStorage.setItem(TH_KEY, o[(o.indexOf(getTheme()) + 1) % 3]); } catch (e) {} applyTheme(); gbSoon(); }
+  if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch (e) {} }
+  function cycleTextSize(){ const o = ['normal', 'large', 'xlarge']; setTextSize(o[(o.indexOf(getTextSize()) + 1) % 3]); }
   function setTextSize(k){
     if (!TS_MAP[k]) return;
     document.documentElement.style.setProperty('--ts', TS_MAP[k]);
@@ -2390,7 +2459,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   // Backup and restore without a server: one WhatsApp-able text holding the phone's saved data
   const BK_PREFIX = 'HUDA-BACKUP-1:';
-  const BK_KEYS = ['huda_profile_v1', 'huda_addresses_v1', 'huda_lists_v1', 'huda_later_v1', 'huda_prev_orders_v1', 'huda_cart_v1', 'huda_textsize_v1', 'huda_fulfil_v1', 'huda_lastreq_v1', 'huda_lang_v1', 'huda_people_v1', 'huda_forwho_v1'];
+  const BK_KEYS = ['huda_profile_v1', 'huda_addresses_v1', 'huda_lists_v1', 'huda_later_v1', 'huda_prev_orders_v1', 'huda_cart_v1', 'huda_textsize_v1', 'huda_fulfil_v1', 'huda_lastreq_v1', 'huda_lang_v1', 'huda_people_v1', 'huda_forwho_v1', 'huda_theme_v1'];
   function bkEncode(str){
     const bytes = new TextEncoder().encode(str);
     let bin = '';
@@ -2794,19 +2863,23 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function showPfView(v){
     document.getElementById('pfMain').classList.toggle('on', v === 'main');
     document.getElementById('pfBackup').classList.toggle('on', v === 'backup');
+    document.getElementById('pfEditV').classList.toggle('on', v === 'edit');
     document.getElementById('profilePage').scrollTop = 0;
+    if (v === 'main') paintPfHead();
     if (v === 'backup') { paintGb(); gbLoad().catch(function(){}); }
-    const b = document.querySelector((v === 'backup' ? '#pfBackup' : '#pfMain') + ' .lp-back'); if (b) b.focus();
+    const b = document.querySelector((v === 'backup' ? '#pfBackup' : v === 'edit' ? '#pfEditV' : '#pfMain') + ' .lp-back'); if (b) b.focus();
   }
   function renderProfile(){
-    document.getElementById('pfMain').classList.add('on'); document.getElementById('pfBackup').classList.remove('on');
+    document.getElementById('pfMain').classList.add('on'); document.getElementById('pfBackup').classList.remove('on'); document.getElementById('pfEditV').classList.remove('on');
     paintLang();
     window.paintInstall();
-    paintTextSize();
+    paintTextSize(); applyTheme();
     document.getElementById('pfName').value = profile.name;
     document.getElementById('pfPhone').value = profile.phone;
     document.getElementById('pfAge').value = profile.age || '';
+    document.getElementById('pfEmail').value = profile.email || '';
     paintPfSex();
+    paintPfHead();
     const n = orderHist.length, l = lists.length, a = addrs.length;
     document.getElementById('pfOrders').textContent = n ? n + (n === 1 ? ' medicine you ordered before' : ' medicines you ordered before') : 'Nothing yet';
     document.getElementById('pfLists').textContent = l ? l + (l === 1 ? ' list' : ' lists') : 'Family lists like Father or Mother';
