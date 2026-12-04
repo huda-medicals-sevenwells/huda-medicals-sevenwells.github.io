@@ -16,7 +16,6 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 
 ## 1b. New requests (Dec 4)
 - Generic pairs for the Cheaper generic button: send the Excel again (brand, generic, purchase price, selling price). Claude fills generic-map.json and the $$ mark (by the private price rule). Only Karvol Plus to Genvol Plus is set.
-- Recent searches like Tata 1mg (screenshot Dec 4): when the search box is tapped and empty, show "Recent searches" as rounded chips with a small magnifier icon, "Clear all" at the right, and below it a "Previously ordered items" row of cards with a + button. Not built. Keep searches only on the phone (new key, add to BK_KEYS, mention in privacy.html).
 - Buy a cheap .in domain (about Rs 575 first year, Rs 625 renewal plus 18% GST on domainindia.com, check at checkout) to hide the GitHub name; then point it at GitHub Pages and update the Google sign-in allowed address, links and privacy page. Saved phone data starts empty on a new address (restore from Google Drive). Owner will do it later.
 - Optional: prescription photos saved on the phone for one-tap re-sending; share prompt after a first order.
 - Optional: the Canva poster has a non-tappable "Start ordering" picture; the real button sits below it. Remove the picture button in Canva if it looks doubled.
@@ -31,6 +30,7 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 ## 2. Upload, then check on a real phone (everything below is built but NOT live until index.html is uploaded)
 - Dec 4 uploads: index.html, home.html, privacy.html, offer-poster.webp, generic-map.json (delete the old offer-poster.png). Check on a phone: Offers page shows the Canva poster; profile top (avatar, name, Edit profile page, Fill from Google asks the email permission once), text size and appearance icons (try Dark on every page: product cards, search suggestions, lists, location page, cart); Sort sheet and category bar hiding; Karvol Plus Cheaper generic button; home.html sections and open/closed line; sticky header with search after scrolling.
 - Switch to generic (Dec 2): search Allerzine, pick it, tap "Switch to this": list shows the generic with "Instead of ALLERZINE TAB"; WhatsApp has a "Switched from" line. "Not now" closes the box.
+- Recent searches (Dec 4): tap the empty search box: Recent searches chips (tap to search, Clear all) and Previously ordered items cards with + to add. Needs one search picked, and one sent order for the cards.
 - Cheaper generic mark (Dec 4): search Pansure, Cetiriz, Allerzine: green Cheaper generic mark shows; Rantop Syp, Pantozee (capsule) must NOT show it. Tap one: comparison box opens. Wondersoft MRP is only current for items with stock, so catalog prices stay hidden.
 - MRP and marks (Dec 4): search Thyronorm 88, Dolo 650, Cotton: Branded / Special price / Daily needs marks show; check a few MRPs against your strips.
 - Catalog tidy (Dec 3): search a few medicines (Dolo, Cinnarizine, Telma) and check names look right, front-page cards still show names, photos and prices, and Generic name lines look fine. Tell Claude any name that looks wrong.
