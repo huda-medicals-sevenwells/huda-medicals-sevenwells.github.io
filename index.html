@@ -745,7 +745,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="lp-view on">
     <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Offers</h2></div>
     <div class="lp-body">
-  <img class="po-img" id="poImg" src="offer-poster.png" alt="Huda Medicals Grand Opening Offer. Flat 10% off on all branded medicines, up to 45% off on genuine generic alternatives, plus 5% cashback. The 5% cashback is given on your bill and is valid for 30 days." onload="poImgOK()" onerror="poImgFail()" style="display:none">
+  <img class="po-img" id="poImg" src="offer-poster.webp" alt="Huda Medicals Grand Opening Offer. Flat 10% off on all branded medicines, up to 45% off on genuine generic alternatives, plus 5% cashback. The 5% cashback is given on your bill and is valid for 30 days." onload="poImgOK()" onerror="poImgFail()" style="display:none">
   <button type="button" class="po-cta" id="poImgCta" onclick="closeSub()" style="display:none;margin-top:14px">Start ordering</button>
   <div class="poster" id="poHtml">
     <span class="po-chip">LIMITED PERIOD</span>
@@ -2412,7 +2412,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!askOK('Remove ' + p.name + ' from your family members?')) return;
     people = people.filter(function(x){ return x.id !== forWho; }); forWho = ''; persistPeople(); paintFor();
   }
-  // Offers page: show the designed poster (offer-poster.png in the repo root); if that file is missing, the built-in poster below stays
+  // Offers page: show the designed poster (offer-poster.webp in the repo root); if that file is missing, the built-in poster below stays
   function poImgOK(){ document.getElementById('poImg').style.display = 'block'; document.getElementById('poImgCta').style.display = 'block'; document.getElementById('poHtml').style.display = 'none'; }
   function poImgFail(){ document.getElementById('poImg').style.display = 'none'; document.getElementById('poImgCta').style.display = 'none'; document.getElementById('poHtml').style.display = ''; }
   // Text size (bigger text for older customers): key huda_textsize_v1, scales every font through --ts
