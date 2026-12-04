@@ -1,8 +1,8 @@
-# To do (updated Nov 26, 2026)
+# To do (updated Dec 4, 2026)
 Rule: when a chat finishes something, move it to "Built, check on phone"; delete it once the owner has confirmed it works. Newest details are in CHANGELOG.md.
 
 ## 1. Waiting on the owner (nothing else can be built until these arrive)
-1. Delivery rules: delivery time, charge, minimum order, free-delivery limit, delivery areas. Unlocks a delivery line in the cart before Send.
+1. DONE Dec 1: delivery rules (Amman Koil, Kondithope, Mannadi, Sowcarpet; free above Rs 1,000 else Rs 30; minimum Rs 500 for delivery only). Still open: delivery time, and whether the 500 m radius should be shown (areas listed instead).
 2. Google sign-in and backup: Google setup DONE Nov 27-28 (client ID, Branding, published; see CHANGELOG). BUILT Nov 28 (see CHANGELOG): after upload, test on your phone in Chrome: Turn on Google backup, add something, wait, then on a second phone or after Remove my data, Turn on again and check everything comes back. Old steps, kept for reference: a Google Cloud OAuth Web client ID. Steps (do on a PC): console.cloud.google.com, new project "Huda Medicals", set up the sign-in screen (app name, owner email, External), create credentials > OAuth client ID > Web application, add the authorized JavaScript origin https://huda-medicals-sevenwells.github.io (no slash at the end), copy the Client ID (ends .apps.googleusercontent.com; not secret) and paste it in chat. Then add "Back up with Google" to My profile (Drive appDataFolder access only) to back up and restore the BK_KEYS data. Until then the WhatsApp backup in My profile is the only backup.
 3. Native-speaker corrections for Tamil and Hindi: send Huda-translation-check.docx (173 lines, English / Tamil / Hindi / correction column; rebuild it from the I18N keys in index.html if the file is lost) to a Tamil speaker and a Hindi speaker. Test link: site address + ?lang=ta or ?lang=hi. When corrections arrive: edit I18N in index.html, then set LANG_SWITCH_ON=true so everyone sees the Language choice.
 4. Answers for a short FAQ page: payment methods, returns, delivery area. (The header already shows Open now / Closed with hours.)
@@ -14,6 +14,13 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 10. Optional: short medicine notes in the owner's own wording; Google Maps shop link for a Rate us on Google row in My profile (home.html already has one).
 11. Older: verify licence issue date against the certificate, custom domain, WhatsApp Business catalog.
 
+## 1b. New requests (Dec 4)
+- Generic pairs for the Cheaper generic button: send the Excel again (brand, generic, purchase price, selling price). Claude fills generic-map.json and the $$ mark (selling at least 2x purchase). Only Karvol Plus to Genvol Plus is set.
+- Recent searches like Tata 1mg (screenshot Dec 4): when the search box is tapped and empty, show "Recent searches" as rounded chips with a small magnifier icon, "Clear all" at the right, and below it a "Previously ordered items" row of cards with a + button. Not built. Keep searches only on the phone (new key, add to BK_KEYS, mention in privacy.html).
+- Buy a cheap .in domain (about Rs 575 first year, Rs 625 renewal plus 18% GST on domainindia.com, check at checkout) to hide the GitHub name; then point it at GitHub Pages and update the Google sign-in allowed address, links and privacy page. Saved phone data starts empty on a new address (restore from Google Drive). Owner will do it later.
+- Optional: prescription photos saved on the phone for one-tap re-sending; share prompt after a first order.
+- Optional: the Canva poster has a non-tappable "Start ordering" picture; the real button sits below it. Remove the picture button in Canva if it looks doubled.
+
 ## 1a. Owner to decide (Dec 1)
 - Purchase-rate export from Wondersoft (item name + last purchase rate, with GST). Unlocks special price and the Generic mark for EVERY item by the rule (earn at least 2x purchase, customer up to 45% off). Today only the 213 bill items have it. (Dec 4)
 - About 8,300 items have no MRP in the Wondersoft list; their price stays unknown. 53 names have two different MRPs in the list and were left as before.
@@ -22,6 +29,7 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 - Tamil/Hindi: re-translate the changed lines (cart key, Categories line, offer lines) before switching languages on.
 
 ## 2. Upload, then check on a real phone (everything below is built but NOT live until index.html is uploaded)
+- Dec 4 uploads: index.html, home.html, privacy.html, offer-poster.webp, generic-map.json (delete the old offer-poster.png). Check on a phone: Offers page shows the Canva poster; profile top (avatar, name, Edit profile page, Fill from Google asks the email permission once), text size and appearance icons (try Dark on every page: product cards, search suggestions, lists, location page, cart); Sort sheet and category bar hiding; Karvol Plus Cheaper generic button; home.html sections and open/closed line; sticky header with search after scrolling.
 - Switch to generic (Dec 2): search Allerzine, pick it, tap "Switch to this": list shows the generic with "Instead of ALLERZINE TAB"; WhatsApp has a "Switched from" line. "Not now" closes the box.
 - MRP and marks (Dec 4): search Thyronorm 88, Dolo 650, Cotton: Branded / Special price / Daily needs marks show; check a few MRPs against your strips.
 - Catalog tidy (Dec 3): search a few medicines (Dolo, Cinnarizine, Telma) and check names look right, front-page cards still show names, photos and prices, and Generic name lines look fine. Tell Claude any name that looks wrong.
@@ -38,7 +46,7 @@ Upload index.html (logo-mark.png must already sit next to it; if the logo button
 - Header and profile: logo button opens shop info; profile button opens My profile. Back closes profile, cart, heart, offers and location pages.
 - My profile additions (Nov 26): Text size (check nothing is cut off at Extra large: header address, category chips, cart rows, poster, floating buttons); Share with family; Install App row (Android Chrome shows the browser prompt; iPhone Safari shows the 3-step guide; WhatsApp's browser says open Safari; nothing shows once installed); Backup (back up, then restore on a second phone or after clearing); Remove my data.
 - Saved catalog copy: open once online, switch on airplane mode, open again; suggestions should still work.
-- Open/Closed line and offers: header says "Open now · closes 12 AM" between 4 PM and 12 AM India time, else "Closed · opens 4 PM" (TEMPORARY: when normal hours return set OPEN_H 6, CLOSE_H 23 and fix home.html). Offers poster: 12% up to ₹999, 15% ₹1,000 to ₹1,999, 18% from ₹2,000, generic alternatives up to 50%; cart hint "Add ₹X more to get 15% off". Check % signs, wrapping and the footer.
+- Open/Closed line: now on home.html (dot and "Open · 4 PM – 12 AM" or "Closed · opens 4 PM"; TEMPORARY hours: when normal hours return set OPEN_H 6, CLOSE_H 23 in index.html and home.html, and fix the Working Hours row). Offers: flat 10% + 5% cashback* on branded, generics up to 45% + 5% cashback*.
 - Location page: add an address, select it, send and read the message; reload keeps it. Location prompt on open only when no address is saved.
 - Speed on slow data (battery saver or 3G): "Loading medicine suggestions..." line, and a Try again message if loading fails.
 - Quick add shop photos: 24 of 25 uploaded; check each card's reference price against shop-products.json.
@@ -49,13 +57,13 @@ Upload index.html (logo-mark.png must already sit next to it; if the logo button
 ## 3. Ready to build once the data arrives
 - Proper categories and composition with strength for the 27,500 items without composition: needs indian_medicine_data.csv again (Dec 3). Not built.
 - Rx stars in search and cart (needs the schedule column); prescription reminder in the cart; decide whether to hide cheaper options for any item the owner does not want substituted.
-- Cheaper-generic suggestions by brand (needs the generic list). "You might also like", non-prescription only.
+- Cheaper-generic suggestions by brand: button and generic-map.json are BUILT (Dec 4, one pair); more pairs need the owner's Excel. "You might also like", non-prescription only.
 - Delivery time line in the cart (needs delivery rules). FAQ page (needs answers). Back up with Google (needs client ID).
 - Real products.html from the owner's stock list, then link it.
 - Optional: spot-check about 990 duplicate merges matched on brand alone and about 470 where compositions differ; owner review of about 4,500 flagged compositions (customers never see these).
 
 ## 4. Later (decided, not started)
-- Hide the repo and GitHub name: host on Cloudflare Pages (free, pages.dev address, private repo works). Steps: free Cloudflare account, connect the repo, pick a project name, test, print new QR codes. Only then make the GitHub repo private (on the free plan that takes the github.io site offline and breaks old QR codes). Confirm the free terms at signup.
+- Hide the repo and GitHub name: owner prefers buying a cheap .in domain (see 1b); alternative: host on Cloudflare Pages (free, pages.dev address, private repo works). Steps: free Cloudflare account, connect the repo, pick a project name, test, print new QR codes. Only then make the GitHub repo private (on the free plan that takes the github.io site offline and breaks old QR codes). Confirm the free terms at signup.
 - Use the Wondersoft and formulary data in the prescription advisor app (private repo): settle which fields it needs, and whether it loads the public reference-catalog.json or keeps a private copy. Optional one-way link from the advisor page to the QR page.
 
 ## 5. On hold
