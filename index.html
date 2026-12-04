@@ -184,6 +184,7 @@
   .cmp-note{ padding:0 12px 10px; font-size:calc(11px*var(--ts,1)); color:#5F7878; line-height:1.4; }
   .mk{ display:inline-block; vertical-align:2px; margin-left:6px; padding:1px 7px; border-radius:6px; font-size:calc(10.5px*var(--ts,1)); font-weight:700; letter-spacing:0.2px; }
   .mk-g{ background:#1B6B3A; color:#FFFFFF; }
+  .mk-gen{ background:#E7F4EC; color:#1B6B3A; border:1px solid #8CC3A0; }
   .mk-n{ background:#EEF2F2; color:#455E5E; border:1px solid #B8C8C8; }
   .mk-b{ background:#E3EEF9; color:#1D4E89; border:1px solid #9DBBDD; }
   .mk-key{ margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--white); border:1px solid rgba(11,35,35,0.1); font-size:calc(12.5px*var(--ts,1)); line-height:1.5; color:var(--ink); }
@@ -997,7 +998,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     SPECIAL.forEach(x => {
       if (x.k !== 'med') return;
       const k = compKey(x.c); if (!k) return;
-      x._fc = formClass(x.bn || x.n, x.pk, '');
+      x._fc = formClass(x.bn || x.n, x.pk, '') || (/^\d+'?S$/i.test(String(x.pk || '').trim()) ? 'tab' : '');
       if (!GEN_IDX.has(k)) GEN_IDX.set(k, []);
       GEN_IDX.get(k).push(x);
     });
@@ -1007,8 +1008,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!r || r._bid || !r.c) return null;
     const list = GEN_IDX.get(compKey(r.c)); if (!list) return null;
     const fc = formClass(r.n, r.u, r.f);
-    // only when the generic beats the branded offer (more than 10% off), otherwise it would look worse than the brand
-    const ok = list.filter(x => (!fc || !x._fc || fc === x._fc) && spOff(x) > 10).sort((a, b) => spOff(b) - spOff(a));
+    // both forms must be known and equal (Dec 4: a capsule or syrup must never match a tablet generic); only when the generic beats the branded offer (more than 10% off), otherwise it would look worse than the brand
+    const ok = list.filter(x => (fc && x._fc && fc === x._fc) && spOff(x) > 10).sort((a, b) => spOff(b) - spOff(a));
     return ok[0] || null;
   }
   // put the bill items into search (replacing the same product's plain row) and onto the front page
@@ -1367,7 +1368,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         if (spx) meta.push('<b style="color:#1B6B3A">Special price ' + fmt(spx.sp) + (spOff(spx) ? ' (' + spOff(spx) + '% off)' : '') + '</b>');
         return `
         <div class="suggest-row" onclick="selectSuggestion(${i})">
-          <div class="sname">${escapeHTML(r.n)}${isRxRec(r) ? RX_MARK : ''}${MARK_HTML[recMark(r)] || ''}${form ? `<span class="form-badge">${escapeHTML(form)}</span>` : ''}</div>
+          <div class="sname">${escapeHTML(r.n)}${isRxRec(r) ? RX_MARK : ''}${MARK_HTML[recMark(r)] || ''}${genericFor(r) ? '<span class="mk mk-gen">Cheaper generic</span>' : ''}${form ? `<span class="form-badge">${escapeHTML(form)}</span>` : ''}</div>
           ${r.c ? `<div class="scomp">Contains: ${escapeHTML(r.c)}</div>` : (r.d ? `<div class="scomp">Generic name: ${escapeHTML(r.d)}</div>` : '')}
           <div class="smeta">${meta.join(' \u00b7 ')}</div>
         </div>`;
