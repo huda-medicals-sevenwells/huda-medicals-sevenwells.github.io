@@ -2,6 +2,7 @@
 One entry per change: date, what changed, how it was tested, and whether it is live. When a chat changes anything, add its entry at the top of the current month. "Built, NOT live" means the owner has not uploaded it yet.
 
 ## Dec 2026
+- Layout changes (Dec 6): top bar hides on scroll down and returns on scroll up; category bar stays; Sort is now in the bottom bar (old Sort pill and floating Offers button removed); Offers moved into home.html (new row and page); bottom bar stays on every page (search, profile, cart, location) and was added to home.html; i button explains Quick add. Tested in Chromium at 390 px.
 - Soliwax to Clearwax pair added to generic-map.json (Clearwax 27.7% off).
 - Limcee to Civinal pair added to generic-map.json (Civinal is 16.6% off, more than the 10% brand offer); Civinal photo replaced with the box photo.
 - Cheaper generic pop-up (Dec 5): the dashed Cheaper generic button on shop cards is removed. When a mapped brand is added (card Add or search Add to my list) a sheet offers the generic(s) with Switch / Keep. generic-map.json now has Karvol Plus to Genvol Plus, Shelcal 500 (500 mg only) to Calzac-500, Caladryl 50 and 100 ml to Calagy and Calacare. Tested in Chromium. Built on top of the owner's Dec 5 evening upload (bottom bar, filter sheet, Huda Medicals wordmark) made in another chat: that upload is not described in this log yet.

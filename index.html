@@ -406,7 +406,7 @@
   .pstep span{ color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(13px*var(--ts,1)); }
 
   /* ---- Select Your Location page ---- */
-  .locpage{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:100; background:var(--paper); display:none; overflow-y:auto; overscroll-behavior:contain; }
+  .locpage{ position:fixed; top:0; right:0; bottom:var(--bn-h,0px); left:0; z-index:100; background:var(--paper); display:none; overflow-y:auto; overscroll-behavior:contain; }
   .locpage.on{ display:block; }
   .lp-view{ display:none; max-width:480px; margin:0 auto; }
   .lp-view.on{ display:block; }
@@ -507,11 +507,15 @@
   .pf-av img{ width:100%; height:100%; object-fit:cover; display:block; }
   .pf-who{ flex:1 1 auto; min-width:0; }
   .pf-line{ overflow-wrap:anywhere; }
-  .tabs{ transition:transform .22s ease; } .tabs.tabs-hidden{ transform:translateY(-110%); }
+  .tabs{ transition:top .22s ease; }
+  #hdr{ transition:transform .22s ease; } #hdr.hdr-hide{ transform:translateY(-101%); }
+  .ibtn{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; margin-left:8px; vertical-align:middle; border-radius:50%; border:1.5px solid var(--teal-deep); background:var(--white); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:700; font-style:italic; font-size:calc(13px*var(--ts,1)); line-height:1; padding:0; cursor:pointer; }
+  .ibtn[aria-expanded="true"]{ background:var(--teal-deep); color:#FFFFFF; }
+  .shop-sub{ display:none; } .shop-sub.on{ display:block; }
   body{ padding-bottom:var(--bn-h,0px); }
   .fabs{ bottom:calc(var(--bn-h,0px) + 16px); }
   .toast{ bottom:calc(var(--bn-h,0px) + 24px); }
-  .botnav{ position:fixed; left:0; right:0; bottom:0; z-index:55; background:var(--white); box-shadow:0 -3px 10px -5px rgba(11,35,35,0.3); padding-bottom:env(safe-area-inset-bottom,0px); }
+  .botnav{ position:fixed; left:0; right:0; bottom:0; z-index:120; background:var(--white); box-shadow:0 -3px 10px -5px rgba(11,35,35,0.3); padding-bottom:env(safe-area-inset-bottom,0px); }
   .botnav.hide{ display:none; }
   .botnav .tabs{ position:static; top:auto; transform:none !important; box-shadow:none; border-bottom:1px solid rgba(11,35,35,0.1); }
   .botnav .catrow{ border-top:none; }
@@ -526,7 +530,7 @@
   .nav-btn:active{ filter:brightness(0.85); }
   .nav-btn:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
   #locBtn, #profileBtn{ display:none !important; }
-  #searchTop .suggest-box{ position:fixed; left:10px; right:10px; top:70px; margin:0; max-height:calc(100vh - 90px); overflow-y:auto; z-index:81; }
+  #searchTop .suggest-box{ position:fixed; left:10px; right:10px; top:70px; margin:0; max-height:calc(100vh - 90px - var(--bn-h,0px)); overflow-y:auto; z-index:81; }
   .rc-cards{ gap:8px; padding:6px 14px 12px; }
   .rc-card{ flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:6px 6px 6px 12px; border-radius:999px; }
   .rc-card .nm{ -webkit-line-clamp:1; max-width:150px; font-weight:500; }
@@ -576,7 +580,7 @@
   .cat-btn{ flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; width:62px; margin:6px 0 4px 8px; background:var(--white); border:1.5px solid var(--teal-deep); border-radius:12px; color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(10.5px*var(--ts,1)); line-height:1.2; cursor:pointer; padding:4px 2px; }
   .cat-btn svg{ width:20px; height:20px; }
   .cat-btn:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
-  .srt-ov{ display:none; position:fixed; inset:0; z-index:90; background:rgba(5,15,15,0.55); align-items:flex-end; justify-content:center; }
+  .srt-ov{ display:none; position:fixed; inset:0; z-index:130; background:rgba(5,15,15,0.55); align-items:flex-end; justify-content:center; }
   .srt-ov.on{ display:flex; }
   .srt-sheet{ width:100%; max-width:480px; background:var(--white); color:var(--ink); border-radius:20px 20px 0 0; padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px)); }
   .srt-h{ font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(17px*var(--ts,1)); margin-bottom:6px; }
@@ -694,7 +698,6 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 </div>
 
 <div class="tabs" id="tabsBar">
-  <div class="sortbar"><button type="button" class="sortpill" onclick="openSort('sort')" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span>Sort: <b id="sortLbl">Popular</b></span></button></div>
   <div class="subtabs" id="subTabs" role="group" aria-label="Categories"></div>
 </div>
 <div class="srt-ov" id="genOv" onclick="closeGen()" aria-hidden="true">
@@ -714,8 +717,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="wrap">
   <section class="tabpanel on" id="panel-cat" role="region" aria-label="Categories and popular items">
   <div class="shop" id="shop">
-    <h2>Quick add &mdash; popular items</h2>
-    <p class="shop-sub">Tap Add to put an item on your request list. We'll check availability and confirm your total bill on WhatsApp. Prices shown are our special prices.</p>
+    <h2>Quick add &mdash; popular items<button type="button" class="ibtn" id="qaInfoBtn" aria-expanded="false" aria-controls="qaInfo" aria-label="About quick add" onclick="toggleQa()">i</button></h2>
+    <p class="shop-sub" id="qaInfo">Tap Add to put an item on your request list. We'll check availability and confirm your total bill on WhatsApp. Prices shown are our special prices.</p>
     <h3 id="gridTitle">All items</h3>
     <div class="pgrid" id="shopGrid"></div>
   </div>
@@ -755,11 +758,11 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="botnav" id="botNav">
   <div class="navrow">
-    <button type="button" class="nav-btn home" id="homeBtn" onclick="goHome()" aria-label="Home: show all items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
-    <button type="button" class="nav-btn" id="offNavBtn" onclick="openSub('offers')" aria-label="Offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg><span>Offers</span></button>
-    <button type="button" class="nav-btn" id="sendBtn" onclick="openContact()" aria-label="Call or WhatsApp the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Send</span></button>
-    <button type="button" class="nav-btn" id="searchNavBtn" onclick="focusSearch()" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
-    <button type="button" class="nav-btn" id="profNavBtn" onclick="openSub('profile')" aria-label="My profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profile</span></button>
+    <button type="button" class="nav-btn home" id="homeBtn" onclick="navGo(goHome)" aria-label="Home: show all items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
+    <button type="button" class="nav-btn" id="sortNavBtn" onclick="navGo(function(){ openSort('sort'); })" aria-haspopup="dialog" aria-label="Sort the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span>Sort</span></button>
+    <button type="button" class="nav-btn" id="sendBtn" onclick="navGo(openContact)" aria-label="Call or WhatsApp the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Send</span></button>
+    <button type="button" class="nav-btn" id="searchNavBtn" onclick="navGo(focusSearch)" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
+    <button type="button" class="nav-btn" id="profNavBtn" onclick="navGo(function(){ openSub('profile'); })" aria-label="My profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profile</span></button>
   </div>
 </div>
 <div class="srt-ov" id="ctOv" onclick="closeContact()" aria-hidden="true">
@@ -770,7 +773,6 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 </div>
 <div class="srt-ov" id="cpOv" onclick="closeCats()" aria-hidden="true"><div class="cp-box" id="cpBox" role="dialog" aria-label="Categories" onclick="event.stopPropagation()"></div></div>
 <div class="fabs" id="fabs">
-  <button type="button" class="fab fab-offers" id="offersBtn" aria-haspopup="dialog" onclick="openSub('offers')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/></svg><span>Offers</span></button>
     <button type="button" class="fab fab-cart" id="cartBtn" aria-haspopup="dialog" onclick="openCart()" aria-label="Cart, empty"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-badge" id="cartBadge" style="display:none">0</span></button>
 </div>
 
@@ -880,29 +882,6 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         <button type="button" class="sh-cancel" onclick="restoreToggle(false)">Cancel</button>
       </div>
       <p class="lp-note">The backup holds your name, phone, addresses, lists and orders. Send it only to yourself. Restoring replaces what is on this phone.</p>
-    </div>
-  </div>
-</div>
-
-<div class="locpage" id="offersPage" role="dialog" aria-modal="true" aria-label="Offers" aria-hidden="true">
-  <div class="lp-view on">
-    <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Offers</h2></div>
-    <div class="lp-body">
-  <img class="po-img" id="poImg" src="offer-poster.webp" alt="Huda Medicals Grand Opening Offer. Flat 10% off on all branded medicines, up to 45% off on genuine generic alternatives, plus 5% cashback. The 5% cashback is given on your bill and is valid for 30 days." onload="poImgOK()" onerror="poImgFail()" style="display:none">
-  <button type="button" class="po-cta" id="poImgCta" onclick="closeSub()" style="display:none;margin-top:14px">Start ordering</button>
-  <div class="poster" id="poHtml">
-    <span class="po-chip">LIMITED PERIOD</span>
-    <h2 class="po-title">Huda Medicals <span>Grand Opening Offer</span></h2>
-    <p class="po-sub">Save on your monthly medicines</p>
-    <div class="po-tiers">
-      <div class="po-tier top"><span class="po-k">FLAT</span><span class="po-big">10<em>%</em><b>OFF</b></span><span class="po-r">on all branded medicines</span><span class="po-cb">+ 5% CASHBACK*</span></div>
-    </div>
-    <div class="po-gen"><svg width="46" height="52" viewBox="0 0 46 52" fill="none" aria-hidden="true"><rect x="9" y="2" width="22" height="9" rx="2.5" fill="#F5A623"/><rect x="6" y="10" width="28" height="36" rx="6" fill="#16224D" stroke="#F5A623" stroke-width="1.5"/><rect x="10" y="20" width="20" height="18" rx="3" fill="#FBF1E1"/><path d="M20 23v12M14 29h12" stroke="#F5A623" stroke-width="3.5" stroke-linecap="round"/><rect x="26" y="38" width="18" height="9" rx="4.5" transform="rotate(-25 26 38)" fill="#F27B54"/></svg><div><div class="po-gen-t">Genuine generic alternatives</div><div class="po-gen-p"><small>UP TO</small><b>45%</b><small>OFF</small></div><div class="po-cb po-cb-s">+ 5% CASHBACK*</div></div></div>
-    <p class="po-fine">The flat 10% offer is on branded medicines (OTC and prescription). Generics have their own special price, up to 45% off. Daily needs are not part of the offer.</p>
-    <p class="po-fine"><b>*Terms and conditions:</b> 5% cashback is given on your bill and is valid for 30 days.</p>
-    <button type="button" class="po-cta" onclick="closeSub()">Start ordering</button>
-    <p class="po-soon">Promotional offers coming soon</p>
-  </div>
     </div>
   </div>
 </div>
@@ -1718,7 +1697,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // open / close; the phone's Back button closes the page instead of leaving the site
   function setBackground(on){
     Array.prototype.forEach.call(document.body.children, function(el){
-      if (el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'offersPage' || el.id === 'profilePage' || el.id === 'listSheet' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+      if (el.id === 'botNav' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'listSheet' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
       if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
     });
     document.body.style.overflow = on ? 'hidden' : '';
@@ -1738,6 +1717,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const pg = document.getElementById('locPage'); pg.classList.remove('on'); pg.setAttribute('aria-hidden', 'true');
     setBackground(false);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
+    navRun();
   }
   function closeLoc(){
     if (!locOpen || closing) return;
@@ -2049,24 +2029,34 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function closeSort(){ const ov = document.getElementById('srtOv'); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); }
   function pickSort(k){ shopSort = k; closeSort(); renderShop(); const t = document.getElementById('gridTitle'), lim = document.getElementById('tabsBar').offsetHeight + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 0); if (t && t.getBoundingClientRect().top < lim) window.scrollTo(0, (window.pageYOffset || 0) + t.getBoundingClientRect().top - lim - 8); }
-  // ---- The category bar hides while scrolling down and returns when scrolling up ----
+  // ---- The top bar (logo, heart) hides while scrolling down and returns when scrolling up; the category bar stays ----
   (function(){
-    const bar = document.getElementById('tabsBar'); let last = window.pageYOffset || 0, hidden = false;
-    function setHidden(h){ if (h === hidden) return; hidden = h; bar.classList.toggle('tabs-hidden', h); }
+    const hdr = document.getElementById('hdr'); let last = window.pageYOffset || 0, hid = false;
+    function setHid(h){ if (h === hid) return; hid = h; hdr.classList.toggle('hdr-hide', h); document.documentElement.style.setProperty('--hdr-h', h ? '0px' : hdr.offsetHeight + 'px'); }
     window.addEventListener('scroll', function(){
+      if (document.body.classList.contains('srch')) return;
       const y = window.pageYOffset || document.documentElement.scrollTop || 0, dy = y - last;
-      if (y < 120) { setHidden(false); last = y; return; }
+      if (y < 80) { setHid(false); last = y; return; }
       if (Math.abs(dy) < 8) return;
-      setHidden(dy > 0); last = y;
+      setHid(dy > 0); last = y;
     }, { passive: true });
-    window.showTabsBar = function(){ setHidden(false); };
+    window.showTopBar = function(){ setHid(false); };
   })();
+  window.showTabsBar = function(){ if (window.showTopBar) window.showTopBar(); };
+  (function(){ const q = location.search; if (!/[?&](sort|search|profile)=1/.test(q)) return; try { history.replaceState(null, '', location.pathname); } catch (e) {} window.addEventListener('load', function(){ setTimeout(function(){ if (/sort=1/.test(q)) openSort('sort'); else if (/search=1/.test(q)) focusSearch(); else if (/profile=1/.test(q)) openSub('profile'); }, 400); }); })();
+  function toggleQa(){ const p = document.getElementById('qaInfo'), b = document.getElementById('qaInfoBtn'), on = !p.classList.contains('on'); p.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  // bottom bar buttons: close any open full-screen page first, then act
+  let navAfter = null;
+  function navRun(){ if (navAfter) { const f = navAfter; navAfter = null; setTimeout(f, 0); } }
+  function navGo(fn){
+    if (cartOpen) { navAfter = fn; closeCart(); }
+    else if (subOpen) { navAfter = fn; closeSub(); }
+    else if (locOpen) { navAfter = fn; closeLoc(); }
+    else fn();
+  }
   function setBn(){ const b = document.getElementById('botNav'); if (!b) return; document.documentElement.style.setProperty('--bn-h', (b.classList.contains('hide') ? 0 : b.offsetHeight) + 'px'); }
   window.addEventListener('resize', setBn);
   if (window.ResizeObserver) new ResizeObserver(setBn).observe(document.getElementById('botNav'));
-  // the bottom bar steps aside while the customer is typing, so the keyboard has the room
-  document.addEventListener('focusin', function(e){ if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) { document.getElementById('botNav').classList.add('hide'); setBn(); } });
-  document.addEventListener('focusout', function(){ setTimeout(function(){ const a = document.activeElement; if (!a || !/^(INPUT|TEXTAREA)$/.test(a.tagName)) { document.getElementById('botNav').classList.remove('hide'); setBn(); } }, 80); });
   function openCats(el){
     const items = [['', '\uD83D\uDECD\uFE0F']].concat(SHOP_CATS);
     document.getElementById('cpBox').innerHTML = items.map(function(c){
@@ -2257,6 +2247,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const pg = document.getElementById('cartPage'); pg.classList.remove('on'); pg.setAttribute('aria-hidden', 'true');
     setBackground(false);
     if (cartFocus && cartFocus.focus) cartFocus.focus();
+    navRun();
   }
   function closeCart(){
     if (!cartOpen || cartClosing) return;
@@ -2281,6 +2272,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     pg.classList.remove('on'); pg.setAttribute('aria-hidden', 'true'); setBackground(false);
     if (subFocus && subFocus.focus) subFocus.focus();
     if (afterSubFn) { const f = afterSubFn; afterSubFn = null; setTimeout(f, 0); }
+    navRun();
   }
   function closeSub(){
     if (!subOpen || subClosing) return;
@@ -2751,9 +2743,6 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!askOK('Remove ' + p.name + ' from your family members?')) return;
     people = people.filter(function(x){ return x.id !== forWho; }); forWho = ''; persistPeople(); paintFor();
   }
-  // Offers page: show the designed poster (offer-poster.webp in the repo root); if that file is missing, the built-in poster below stays
-  function poImgOK(){ document.getElementById('poImg').style.display = 'block'; document.getElementById('poImgCta').style.display = 'block'; document.getElementById('poHtml').style.display = 'none'; }
-  function poImgFail(){ document.getElementById('poImg').style.display = 'none'; document.getElementById('poImgCta').style.display = 'none'; document.getElementById('poHtml').style.display = ''; }
   // Text size (bigger text for older customers): key huda_textsize_v1, scales every font through --ts
   const TS_KEY = 'huda_textsize_v1', TS_MAP = { normal: 1, large: 1.15, xlarge: 1.3 };
   function getTextSize(){ try { const t = window.localStorage.getItem(TS_KEY); return TS_MAP[t] ? t : 'normal'; } catch (e) { return 'normal'; } }

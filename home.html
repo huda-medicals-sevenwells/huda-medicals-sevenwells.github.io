@@ -103,6 +103,14 @@
   .tagline{ font-size:12.5px; line-height:1.45; margin-top:6px; color:#E6F4F3; }
 
   /* ---------- List cards ---------- */
+  body{ padding-bottom:calc(64px + env(safe-area-inset-bottom,0px)); }
+  .botnav{ position:fixed; left:0; right:0; bottom:0; z-index:120; background:var(--white); border-top:1px solid rgba(11,35,35,0.1); padding-bottom:env(safe-area-inset-bottom,0px); }
+  .navrow{ display:flex; align-items:center; max-width:480px; margin:0 auto; padding:6px 6px; }
+  .nav-btn{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--ink); text-decoration:none; padding:8px 0; margin:0 3px; border-radius:24px; }
+  .nav-btn svg{ width:28px; height:28px; }
+  .nav-btn span{ display:none; }
+  .nav-btn:active{ filter:brightness(0.85); }
+  .nav-btn:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
   .sv-title{ flex:1; text-align:center; font-size:17px; font-weight:600; color:var(--ink); margin:0; }
   .subview{ min-height:100vh; }
   .sec-h{ margin:22px 6px 0; font-size:12.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#4F6868; }
@@ -175,6 +183,10 @@
     </section>
 
     <section class="card" aria-label="Huda Medicals">
+      <a class="row" href="#offers" onclick="openSV('offers'); return false;">
+        <span class="ric" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+        <span class="rtx"><span class="rt"><span class="t-en">Offers</span><span class="t-ta">Offers</span></span><span class="rs"><span class="t-en">10% off branded, up to 45% off generics</span><span class="t-ta">10% off branded, up to 45% off generics</span></span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
       <a class="row" href="#contact" onclick="openSV('contact'); return false;">
         <span class="ric" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg></span>
         <span class="rtx"><span class="rt"><span class="t-en">Contact us</span><span class="t-ta">Contact us</span></span><span class="rs"><span class="t-en">Call, email, directions, hours</span><span class="t-ta">Call, email, directions, hours</span></span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
@@ -221,6 +233,23 @@
   </main>
 </div>
 
+
+<div class="subview" id="sv-offers" style="display:none">
+  <div class="topbar">
+    <a class="back-btn" href="#" onclick="closeSV(); return false;" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <h2 class="sv-title"><span class="t-en">Offers</span><span class="t-ta">Offers</span></h2>
+    <span style="flex:0 0 44px"></span>
+  </div>
+  <main class="wrap">
+    <img id="poImg" src="offer-poster.webp" alt="Huda Medicals Grand Opening Offer. Flat 10% off on all branded medicines, up to 45% off on genuine generic alternatives, plus 5% cashback. The 5% cashback is given on your bill and is valid for 30 days." style="display:none;width:100%;height:auto;border-radius:18px;margin-top:6px" onload="this.style.display='block';document.getElementById('poTxt').style.display='none'" onerror="this.style.display='none';document.getElementById('poTxt').style.display=''">
+    <section class="card" id="poTxt" aria-label="Offers">
+      <div class="row"><span class="rtx"><span class="rt">Flat 10% off + 5% cashback*</span><span class="rs">On all branded medicines (OTC and prescription)</span></span></div>
+      <div class="row"><span class="rtx"><span class="rt">Up to 45% off + 5% cashback*</span><span class="rs">On genuine generic alternatives</span></span></div>
+      <div class="row"><span class="rtx"><span class="rs">*Cashback is given on your bill and is valid for 30 days. A valid prescription is shown at pickup or delivery for prescription medicines.</span></span></div>
+    </section>
+    <p style="text-align:center;margin-top:16px"><a href="index.html" style="display:inline-block;background:var(--teal-deep);color:#FFFFFF;font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;padding:13px 26px;border-radius:999px;text-decoration:none">Start ordering</a></p>
+  </main>
+</div>
 
 <div class="subview" id="sv-contact" style="display:none">
   <div class="topbar">
@@ -346,6 +375,17 @@
   </main>
 </div>
 
+
+<div class="botnav" id="botNav">
+  <div class="navrow">
+    <a class="nav-btn" href="index.html" aria-label="Home: show all items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></a>
+    <a class="nav-btn" href="index.html?sort=1" aria-label="Sort the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span>Sort</span></a>
+    <a class="nav-btn" href="#contact" onclick="openSV('contact'); return false;" aria-label="Call or WhatsApp the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Send</span></a>
+    <a class="nav-btn" href="index.html?search=1" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></a>
+    <a class="nav-btn" href="index.html?profile=1" aria-label="My profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profile</span></a>
+  </div>
+</div>
+
 <div id="iosInstallOverlay" class="ios-overlay" role="dialog" aria-modal="true" aria-labelledby="iosGuideTitle" onclick="if(event.target===this)closeIOSGuide();">
   <div class="ios-sheet">
     <h2 id="iosGuideTitle">Add Huda Medicals to your Home Screen</h2>
@@ -458,7 +498,7 @@
   }
 
   // ---- Sections open as their own pages (hash #contact, #stay, #partner, #services); the phone's Back button returns to the main list ----
-  const SV_IDS = ['contact','stay','partner','services'];
+  const SV_IDS = ['offers','contact','stay','partner','services'];
   function showSV(id){
     const main = document.getElementById('viewMain');
     SV_IDS.forEach(function(x){ const el = document.getElementById('sv-' + x); if (el) el.style.display = (x === id) ? '' : 'none'; });
