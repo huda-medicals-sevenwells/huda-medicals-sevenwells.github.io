@@ -2,6 +2,7 @@
 One entry per change: date, what changed, how it was tested, and whether it is live. When a chat changes anything, add its entry at the top of the current month. "Built, NOT live" means the owner has not uploaded it yet.
 
 ## Dec 2026
+- Biocetamol Syrup (Dec 5): one shop card biocetamol-syrup with sizes 125 mg (Rs 23.70) and 250 mg (DS) (Rs 28, 34% off) from the two bill items; one photo per card (the DS bottle). Bill-item photos so far: BD syringe, Bectodine, Belladonna plaster, Biocetamol.
 - AB Cotton (Dec 5): one shop card id ab-cotton with sizes S (bill item AB Cotton IP, Rs 27) and M (AB Cotton Wool IP, Rs 24, 14% off); photo images/shop/ab-cotton.jpg. L to be added when a third bill item exists.
 - Photos for bill items (Dec 5): shop card Absorbent Cotton Wool replaced by the bill item AB Cotton IP; its photo is now images/shop/b-abcottonip.jpg (photos for bill items are named by their id, b-...). 62 shop cards.
 - Form row on shop cards (Dec 5): shop-products.json can have `forms` [{f, sizes, def}] instead of `sizes`; index.html builds flat size labels ('Syrup 200 ml') in shopNormForms, shows a Form row then a Strength row (shopPickForm, shopPick). Old saved sizes ('650 mg') map to the same strength of their form (shopFixSize). Forms added for Dolo, Calpol, Zincovit, Gelusil MPS, Electral. Rx flag removed from the 'Dolo 650mg' catalog row by the owner's decision (the Wondersoft schedule column says H). Tested in Chromium at 390 px + node --check.
