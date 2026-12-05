@@ -508,9 +508,11 @@
   .pf-who{ flex:1 1 auto; min-width:0; }
   .pf-line{ overflow-wrap:anywhere; }
   .tabs{ transition:transform .22s ease; } .tabs.tabs-hidden{ transform:translateY(-110%); }
-  .sortrow{ max-width:1100px; margin:0 auto; padding:2px 14px 8px; display:flex; justify-content:flex-end; }
-  .sort-btn{ display:flex; align-items:center; gap:6px; background:var(--white); border:1.5px solid var(--teal-deep); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); padding:5px 12px; border-radius:20px; cursor:pointer; }
-  .sort-btn b{ font-weight:700; }
+  .catrow{ display:flex; align-items:stretch; max-width:480px; margin:0 auto; border-top:1px solid rgba(11,35,35,0.06); }
+  .catrow .subtabs{ flex:1 1 auto; min-width:0; max-width:none; margin:0; border-top:none; padding-left:6px; }
+  .cat-btn{ flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; width:62px; margin:6px 0 4px 8px; background:var(--white); border:1.5px solid var(--teal-deep); border-radius:12px; color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(10.5px*var(--ts,1)); line-height:1.2; cursor:pointer; padding:4px 2px; }
+  .cat-btn svg{ width:20px; height:20px; }
+  .cat-btn:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
   .srt-ov{ display:none; position:fixed; inset:0; z-index:90; background:rgba(5,15,15,0.55); align-items:flex-end; justify-content:center; }
   .srt-ov.on{ display:flex; }
   .srt-sheet{ width:100%; max-width:480px; background:var(--white); color:var(--ink); border-radius:20px 20px 0 0; padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px)); }
@@ -518,6 +520,22 @@
   .srt-opt{ display:flex; align-items:center; justify-content:space-between; width:100%; background:none; border:none; border-bottom:1px solid rgba(11,35,35,0.08); padding:14px 2px; color:var(--ink); font-family:'Inter',sans-serif; font-size:calc(15.5px*var(--ts,1)); text-align:left; cursor:pointer; }
   .srt-opt.on{ font-weight:700; color:var(--teal-deep); }
   .srt-opt .tick{ font-weight:800; }
+  .fs-sheet{ padding:0; height:min(78vh,620px); display:flex; flex-direction:column; overflow:hidden; }
+  .fs-top{ display:flex; align-items:center; justify-content:space-between; padding:16px 18px 12px; border-bottom:1px solid rgba(11,35,35,0.1); }
+  .fs-top .srt-h{ margin:0; }
+  .fs-x{ background:none; border:none; color:var(--ink); font-size:calc(26px*var(--ts,1)); line-height:1; padding:2px 8px; cursor:pointer; }
+  .fs-body{ flex:1 1 auto; min-height:0; display:flex; }
+  .fs-rail{ flex:0 0 108px; background:rgba(11,35,35,0.05); overflow-y:auto; }
+  .fs-rail button{ display:block; width:100%; text-align:left; background:none; border:none; border-left:4px solid transparent; padding:16px 10px; color:#5F7878; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); cursor:pointer; }
+  .fs-rail button small{ display:block; margin-top:3px; font-weight:500; font-size:calc(11px*var(--ts,1)); color:#5F7878; }
+  .fs-rail button.on{ background:var(--white); border-left-color:var(--teal-deep); color:var(--teal-deep); }
+  .fs-pane{ flex:1 1 auto; min-width:0; overflow-y:auto; padding:4px 16px; }
+  .fs-pane .srt-opt .em{ margin-right:10px; }
+  .fs-pane .srt-opt .ct{ margin-left:auto; padding-left:8px; font-size:calc(12px*var(--ts,1)); color:#5F7878; font-weight:500; }
+  .fs-pane .srt-opt .tick{ margin-left:8px; }
+  .fs-foot{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px)); border-top:1px solid rgba(11,35,35,0.1); }
+  .fs-clear{ background:none; border:none; color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(14px*var(--ts,1)); text-decoration:underline; cursor:pointer; padding:10px 4px; }
+  .fs-done{ flex:1 1 auto; max-width:240px; background:var(--teal-deep); color:#FFFFFF; border:none; border-radius:12px; padding:13px 14px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(14px*var(--ts,1)); cursor:pointer; }
   .pgen{ display:block; width:100%; margin-top:8px; background:none; border:1.5px dashed var(--teal-deep); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); padding:7px 8px; border-radius:12px; cursor:pointer; }
   .gen-row{ display:flex; gap:10px; align-items:flex-start; padding:12px 0; border-bottom:1px solid rgba(11,35,35,0.08); }
   .gen-k{ flex:0 0 58px; font-size:calc(11.5px*var(--ts,1)); font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#5F7878; padding-top:2px; }
@@ -609,8 +627,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 </div>
 
 <div class="tabs" id="tabsBar">
-  <div class="subtabs" id="subTabs" role="group" aria-label="Categories"></div>
-  <div class="sortrow" id="sortRow"><button type="button" class="sort-btn" id="sortBtn" onclick="openSort()" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span>Sort: <b id="sortLbl">Popular</b></span></button></div>
+  <div class="catrow"><button type="button" class="cat-btn" id="catBtn" onclick="openSort('cat')" aria-haspopup="dialog" aria-label="Filters: all categories and sorting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button>
+  <div class="subtabs" id="subTabs" role="group" aria-label="Categories"></div></div>
 </div>
 <div class="srt-ov" id="genOv" onclick="closeGen()" aria-hidden="true">
   <div class="srt-sheet" role="dialog" aria-modal="true" aria-label="Cheaper generic" onclick="event.stopPropagation()">
@@ -619,10 +637,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   </div>
 </div>
 <div class="srt-ov" id="srtOv" onclick="closeSort()" aria-hidden="true">
-  <div class="srt-sheet" role="dialog" aria-modal="true" aria-label="Sort by" onclick="event.stopPropagation()">
-    <div class="srt-h">Sort by</div>
-    <div id="srtList" role="radiogroup" aria-label="Sort by"></div>
-    <p class="srt-note">Items without a listed price come last when sorting by price or discount.</p>
+  <div class="srt-sheet fs-sheet" role="dialog" aria-modal="true" aria-label="Filters and sorting" onclick="event.stopPropagation()">
+    <div class="fs-top"><div class="srt-h">Filters and sorting</div><button type="button" class="fs-x" onclick="closeSort()" aria-label="Close">&times;</button></div>
+    <div class="fs-body"><div class="fs-rail" id="fsRail"></div><div class="fs-pane" id="srtList"></div></div>
+    <div class="fs-foot"><button type="button" class="fs-clear" onclick="fsClear()">Clear all</button><button type="button" class="fs-done" id="fsDone" onclick="closeSort()">Show items</button></div>
   </div>
 </div>
 
@@ -1906,8 +1924,32 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     return a;
   }
   function paintSort(){ const l = SORTS.filter(function(s){ return s[0] === shopSort; })[0]; const e = document.getElementById('sortLbl'); if (e) e.textContent = l ? l[1] : 'Popular'; }
-  function openSort(){
-    document.getElementById('srtList').innerHTML = SORTS.map(function(s){ const on = s[0] === shopSort; return '<button type="button" class="srt-opt' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" onclick="pickSort(\'' + s[0] + '\')"><span>' + s[1] + '</span>' + (on ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join('');
+  let fsSec = 'cat';
+  function fsCount(){ return (shopCat ? shopProducts.filter(function(p){ return p.cat === shopCat; }) : shopProducts).length; }
+  function fsPaint(){
+    const sl = SORTS.filter(function(x){ return x[0] === shopSort; })[0];
+    document.getElementById('fsRail').innerHTML =
+      '<button type="button" class="' + (fsSec === 'cat' ? 'on' : '') + '" onclick="fsShow(\'cat\')">Category<small>' + escapeHTML(shopCat || 'All') + '</small></button>'
+      + '<button type="button" class="' + (fsSec === 'sort' ? 'on' : '') + '" onclick="fsShow(\'sort\')">Sort by<small>' + escapeHTML(sl ? sl[1] : 'Popular') + '</small></button>';
+    let h = '';
+    if (fsSec === 'cat') {
+      h = [['', '\uD83D\uDECD\uFE0F']].concat(SHOP_CATS).map(function(c){
+        const on = shopCat === c[0], n = c[0] ? shopProducts.filter(function(p){ return p.cat === c[0]; }).length : shopProducts.length;
+        return '<button type="button" class="srt-opt' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" onclick="fsPickCat(this)" data-c="' + escapeHTML(c[0]) + '"><span class="em" aria-hidden="true">' + c[1] + '</span><span>' + escapeHTML(c[0] || 'All items') + '</span><span class="ct">' + n + '</span>' + (on ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>';
+      }).join('');
+    } else {
+      h = SORTS.map(function(x){ const on = x[0] === shopSort; return '<button type="button" class="srt-opt' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" onclick="fsPickSort(\'' + x[0] + '\')"><span>' + x[1] + '</span>' + (on ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join('')
+        + '<p class="srt-note">Items without a listed price come last when sorting by price or discount.</p>';
+    }
+    const pane = document.getElementById('srtList'); pane.innerHTML = h; pane.setAttribute('role', 'radiogroup');
+    document.getElementById('fsDone').textContent = 'Show ' + fsCount() + ' items';
+  }
+  function fsShow(sec){ fsSec = sec; fsPaint(); document.getElementById('srtList').scrollTop = 0; }
+  function fsPickCat(el){ setShopCat(el.getAttribute('data-c') || ''); fsPaint(); }
+  function fsPickSort(k){ shopSort = k; renderShop(); fsPaint(); }
+  function fsClear(){ shopCat = ''; shopSort = ''; renderShop(); fsPaint(); }
+  function openSort(sec){
+    fsSec = (sec === 'sort') ? 'sort' : 'cat'; fsPaint();
     const ov = document.getElementById('srtOv'); ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
     if (window.showTabsBar) window.showTabsBar();
   }
