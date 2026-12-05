@@ -1821,7 +1821,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
   fetch('shop-products.json')
     .then(r => r.ok ? r.json() : [])
-    .then(d => { shopProducts = Array.isArray(d) ? d : []; if (!shopProducts.length) shopFallback(); shopAttach(); })
+    .then(d => { shopProducts = Array.isArray(d) ? d : []; shopProducts.forEach(shopNormForms); if (!shopProducts.length) shopFallback(); shopAttach(); })
     .catch(() => { shopProducts = []; shopFallback(); });
   // if the shop list can't load, don't leave the customer on an empty Categories tab (unless they already chose a tab)
   function shopFallback(){ if (curTab === 'cat' && !tabTouched) showTab('search', false, true); }
@@ -1964,10 +1964,23 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // Size boxes (from "sizes" in shop-products.json, "def" is chosen at first) sit above Add.
   // Each size is its own line in the cart; the stepper on the card follows the size chosen on the card.
   const shopSel = {};
+  // "forms" = [{f:'Tablet', sizes:['500 mg',..], def:'650 mg'}, ...]: sizes become flat labels 'Tablet 650 mg' (or just 'Tablet' when a form has no strengths); the first form is the usual one.
+  function shopLabel(f, s){ return s ? f.f + ' ' + s : f.f; }
+  function shopNormForms(p){
+    if (!p || !p.forms || !p.forms.length) return;
+    p.sizes = []; p.forms.forEach(f => { const l = (f.sizes && f.sizes.length) ? f.sizes : ['']; l.forEach(s => p.sizes.push(shopLabel(f, s))); });
+    const f0 = p.forms[0]; p.def = shopLabel(f0, f0.def || (f0.sizes && f0.sizes[0]) || '');
+  }
+  function shopFormOf(p, lab){ return p.forms.find(f => ((f.sizes && f.sizes.length) ? f.sizes : ['']).some(s => shopLabel(f, s) === lab)) || p.forms[0]; }
+  function shopFixSize(p, s){   // an item saved before forms existed ('650 mg') counts as the same strength of its form
+    if (!p || !p.forms || p.sizes.indexOf(s) >= 0) return s;
+    for (let i = 0; i < p.forms.length; i++) { const t = p.forms[i].f + ' ' + s; if (p.sizes.indexOf(t) >= 0) return t; }
+    return s;
+  }
   function shopSize(p){ return (p && p.sizes && p.sizes.length) ? (shopSel[p.id] && p.sizes.indexOf(shopSel[p.id]) >= 0 ? shopSel[p.id] : (p.sizes.indexOf(p.def) >= 0 ? p.def : p.sizes[0])) : ''; }
   function shopFind(id, size){
     const p = shopProducts.find(x => x.id === id), d = (p && p.sizes && p.sizes.length) ? (p.def || p.sizes[0]) : '';
-    return items.findIndex(x => x.shopId === id && (x.size || d) === size);   // an item saved before sizes existed counts as the usual size
+    return items.findIndex(x => x.shopId === id && shopFixSize(p, x.size || d) === size);   // an item saved before sizes existed counts as the usual size
   }
   function shopSync(){
     const els = document.querySelectorAll('[data-ctl]');
@@ -1979,9 +1992,19 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       const q = "'" + id + "'";
       let h = spPriceHTML(shopSpecial(p, sz));
       if (sz) {
-        h += '<div class="psz-l">Size: <b>' + escapeHTML(sz) + '</b></div><div class="psz" role="group" aria-label="Choose size">'
-          + p.sizes.map((v, n) => '<button type="button" class="' + (v === sz ? 'on' : '') + '" aria-pressed="' + (v === sz) + '" onclick="shopPick(' + q + ',' + n + ')">' + escapeHTML(v) + '</button>').join('')
-          + '</div>';
+        let list = p.sizes, lab = 'Size', pre = '';
+        if (p.forms) {
+          const fm = shopFormOf(p, sz);
+          h += '<div class="psz-l">Form: <b>' + escapeHTML(fm.f) + '</b></div><div class="psz" role="group" aria-label="Choose form">'
+            + p.forms.map((f, n) => '<button type="button" class="' + (f === fm ? 'on' : '') + '" aria-pressed="' + (f === fm) + '" onclick="shopPickForm(' + q + ',' + n + ')">' + escapeHTML(f.f) + '</button>').join('') + '</div>';
+          list = (fm.sizes && fm.sizes.length) ? fm.sizes.map(v => shopLabel(fm, v)) : []; lab = 'Strength / size'; pre = fm.f + ' ';
+        }
+        if (list.length > 0 || !p.forms) {
+          const cur = sz.slice(pre.length);
+          h += '<div class="psz-l">' + lab + ': <b>' + escapeHTML(cur) + '</b></div><div class="psz" role="group" aria-label="Choose ' + lab.toLowerCase() + '">'
+            + list.map(v => '<button type="button" class="' + (v === sz ? 'on' : '') + '" aria-pressed="' + (v === sz) + '" onclick="shopPick(' + q + ',' + p.sizes.indexOf(v) + ')">' + escapeHTML(v.slice(pre.length)) + '</button>').join('')
+            + '</div>';
+        }
       }
       h += it
         ? '<div class="pstep"><button type="button" onclick="shopQty(' + q + ',-1)" aria-label="One less">&minus;</button><span>' + (it.qty || 1) + '</span><button type="button" onclick="shopQty(' + q + ',1)" aria-label="One more">+</button></div>'
@@ -1992,6 +2015,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       const sn = els[k].querySelector('.psz');
       if (sn) { if (sc) sn.scrollLeft = keep; else { const on = sn.querySelector('.on'); if (on) { const L = on.getBoundingClientRect().left - sn.getBoundingClientRect().left; if (L + on.offsetWidth > sn.clientWidth) sn.scrollLeft = L - (sn.clientWidth - on.offsetWidth) / 2; } } }
     }
+  }
+  function shopPickForm(id, n){
+    const p = shopProducts.find(x => x.id === id);
+    if (!p || !p.forms || !p.forms[n]) return;
+    const f = p.forms[n];
+    shopSel[id] = shopLabel(f, f.def || (f.sizes && f.sizes[0]) || '');
+    shopSync();
   }
   function shopPick(id, n){
     const p = shopProducts.find(x => x.id === id);
