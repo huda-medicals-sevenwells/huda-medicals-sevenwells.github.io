@@ -42,7 +42,6 @@
 {"id":"roller-bandage","name":"Roller Bandage","cat":"First aid","ref":"","sizes":["5 cm","7.5 cm","10 cm","15 cm"],"def":"10 cm","fmcg":true},
 {"id":"elastic-crepe-bandage","name":"Elastic Crepe Bandage","cat":"First aid","ref":"","sizes":["6 cm","8 cm","10 cm","15 cm"],"def":"10 cm","fmcg":true},
 {"id":"microporous-surgical-tape","name":"Microporous Surgical Tape","cat":"First aid","ref":"","sizes":["1.25 cm","2.5 cm","5 cm","7.5 cm"],"def":"2.5 cm","fmcg":true},
-{"id":"absorbent-cotton-wool","name":"Absorbent Cotton Wool","cat":"First aid","ref":"","sizes":["50 g","100 g","400 g"],"def":"100 g","fmcg":true},
 {"id":"alcohol-swabs","name":"Alcohol Swabs","cat":"First aid","ref":"","fmcg":true},
 {"id":"boroline-antiseptic-cream","name":"Boroline Antiseptic Cream","cat":"Skin care","ref":"","sizes":["21 g","40 g"],"def":"21 g"},
 {"id":"lacto-calamine-lotion","name":"Lacto Calamine Lotion","cat":"Skin care","ref":"","sizes":["30 ml","60 ml","120 ml"],"def":"60 ml","fmcg":true},
