@@ -604,6 +604,7 @@
   .gen-k{ flex:0 0 58px; font-size:calc(11.5px*var(--ts,1)); font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#5F7878; padding-top:2px; }
   .gen-v{ flex:1 1 auto; min-width:0; font-size:calc(15px*var(--ts,1)); } .gen-v small{ display:block; margin-top:2px; font-size:calc(12.5px*var(--ts,1)); color:#5F7878; }
   .gen-go{ display:block; width:100%; margin-top:14px; background:var(--teal-deep); color:#FFFFFF; border:none; border-radius:14px; padding:13px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(15px*var(--ts,1)); cursor:pointer; }
+  .gen-keep{ display:block; width:100%; margin-top:10px; background:none; border:1.5px solid var(--teal-deep); color:var(--teal-deep); border-radius:14px; padding:12px; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(14px*var(--ts,1)); cursor:pointer; }
   .srt-note{ margin:10px 0 0; font-size:calc(12.5px*var(--ts,1)); color:#5F7878; }
   .pf-hey{ margin:0; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(24px*var(--ts,1)); line-height:1.2; color:var(--ink); }
   .pf-line{ margin:4px 0 0; font-size:calc(14.5px*var(--ts,1)); color:#4F6868; }
@@ -1563,6 +1564,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       if (selectedProduct._bid) item.bid = selectedProduct._bid;
     }
     items.push(item);
+    const sp0 = selectedProduct, gl0 = sp0 ? genLookup('', '', sp0.n) : [];
     nameEl.value = '';
     packEl.value = '';
     currentQty = 1;
@@ -1571,6 +1573,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     hideSuggestions();
     nameEl.focus();
     render();
+    if (gl0.length) genPop(sp0.n, gl0, () => items.indexOf(item));
   }
 
   function removeRequest(i){
@@ -1965,27 +1968,35 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     else if (el.parentNode) el.parentNode.removeChild(el);
   }
 
-  // ---- Cheaper generic button: generic-map.json lists, for a shop product id, the generic(s) (ids from special-items.json) our pharmacist has matched to it ----
-  let GEN_MAP = {};
-  fetch('generic-map.json').then(r => r.ok ? r.json() : {}).then(d => { GEN_MAP = (d && typeof d === 'object') ? d : {}; if (shopProducts.length) renderShop(); }).catch(() => {});
-  function genFor(id){ const l = GEN_MAP[id]; if (!Array.isArray(l)) return null; for (let i = 0; i < l.length; i++) if (SP_BY_ID[l[i]]) return SP_BY_ID[l[i]]; return null; }
-  function openGen(id){
-    const p = shopProducts.find(x => x.id === id), g = genFor(id); if (!p || !g) return;
-    const bx = shopSpecial(p, shopSize(p)), inCart = items.some(y => y.shopId === id && (y.size || '') === (shopSize(p) || ''));
+  // ---- Cheaper generic pop-up (Dec 5): generic-map.json lists, for a brand, the generic(s) our pharmacist has matched (ids from special-items.json).
+  // Keys: a shop product id ("karvol-plus"), "<shop id>|<size>" when only one size matches ("shelcal-500|500 mg"), or a catalog name ("Caladryl 50ml") for items added from search.
+  // When the customer ADDS a mapped brand, a sheet offers the generic(s); "Keep" leaves the brand in the list. ----
+  let GEN_MAP = {}, GEN_N = {}, genPend = null;
+  fetch('generic-map.json').then(r => r.ok ? r.json() : {}).then(d => { GEN_MAP = (d && typeof d === 'object') ? d : {}; GEN_N = {}; Object.keys(GEN_MAP).forEach(k => { GEN_N[normalize(k)] = GEN_MAP[k]; }); }).catch(() => {});
+  function genLookup(id, size, name){
+    let l = null;
+    if (id) l = GEN_MAP[id + '|' + (size || '')] || GEN_MAP[id];
+    if (!Array.isArray(l) && name) l = GEN_N[normalize(name)];
+    return Array.isArray(l) ? l.map(x => SP_BY_ID[x]).filter(Boolean) : [];
+  }
+  function genPop(brand, gens, find){
+    if (!gens || !gens.length) return;
+    genPend = { brand: brand, gens: gens, find: find };
     document.getElementById('genBody').innerHTML =
-      '<div class="gen-row"><div class="gen-k">Brand</div><div class="gen-v">' + escapeHTML(p.name) + (bx ? spPriceHTML(bx) : '') + '</div></div>'
-      + '<div class="gen-row"><div class="gen-k">Generic</div><div class="gen-v"><b>' + escapeHTML(g.n) + '</b>' + (g.rx ? RX_MARK : '') + '<small>' + [g.pk, g.m].filter(Boolean).map(escapeHTML).join(' \u00b7 ') + '</small>' + spPriceHTML(g) + '</div></div>'
-      + (bx && bx.sp > g.sp ? '<p class="srt-note" style="color:#1B6B3A;font-weight:600">You save ' + fmtP(bx.sp - g.sp) + ' per pack.</p>' : '')
-      + '<button type="button" class="gen-go" onclick="genChoose(\'' + id + '\')">' + (inCart ? 'Switch to this generic' : 'Add this generic') + '</button>'
+      '<p class="srt-note" style="margin:0 0 4px">A cheaper generic with the same contents is available for <b>' + escapeHTML(brand) + '</b>.</p>'
+      + gens.map((g, n) => '<div class="gen-row"><div class="gen-v"><b>' + escapeHTML(g.n) + '</b>' + (g.rx ? RX_MARK : '') + '<small>' + [g.pk, g.m].filter(Boolean).map(escapeHTML).join(' \u00b7 ') + '</small>' + spPriceHTML(g) + '</div></div>'
+        + '<button type="button" class="gen-go" onclick="genSwitch(' + n + ')">Switch to ' + escapeHTML(g.n) + '</button>').join('')
+      + '<button type="button" class="gen-keep" onclick="closeGen()">Keep ' + escapeHTML(brand) + '</button>'
       + '<p class="srt-note">Our pharmacist will confirm the right match before billing.</p>';
     const ov = document.getElementById('genOv'); ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
   }
-  function closeGen(){ const ov = document.getElementById('genOv'); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); }
-  function genChoose(id){
-    const p = shopProducts.find(x => x.id === id), g = genFor(id); if (!p || !g) return;
+  function closeGen(){ const ov = document.getElementById('genOv'); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); genPend = null; }
+  function genSwitch(n){
+    const gp = genPend; if (!gp || !gp.gens[n]) return;
+    const g = gp.gens[n];
     if (items.some(y => y.bid === g.id)) { toast(g.n + ' is already in your list'); closeGen(); return; }
-    const j = shopFind(id, shopSize(p)); let qty = 1, sw = '';
-    if (j >= 0) { qty = items[j].qty || 1; sw = String(p.name || '').slice(0, 60); items.splice(j, 1); }
+    const j = gp.find(); let qty = 1, sw = '';
+    if (j >= 0 && items[j]) { qty = items[j].qty || 1; sw = String(gp.brand || '').slice(0, 60); items.splice(j, 1); }
     const it = { name: g.n, pack: '', qty: qty, bid: g.id };
     if (sw) it.swFrom = sw;
     if (g.c) it.composition = g.c;
@@ -2161,7 +2172,6 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       h += it
         ? '<div class="pstep"><button type="button" onclick="shopQty(' + q + ',-1)" aria-label="One less">&minus;</button><span>' + (it.qty || 1) + '</span><button type="button" onclick="shopQty(' + q + ',1)" aria-label="One more">+</button></div>'
         : '<button type="button" class="padd" onclick="shopQty(' + q + ',1)">Add</button>';
-      if (genFor(id)) h += '<button type="button" class="pgen" onclick="openGen(' + q + ')">Cheaper generic \u203a</button>';
       const sc = els[k].querySelector('.psz'), keep = sc ? sc.scrollLeft : 0;
       els[k].innerHTML = h;
       if (p && p.imgs) {   // a size can have its own photo (imgs: {size label: file name without .jpg}); sizes without one use the card photo
@@ -2202,6 +2212,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       if (p._m) it.manufacturer = p._m;
       if (p._p && isDef) it.p = p._p;
       items.push(it);
+      const gl = genLookup(id, sz, '');
+      if (gl.length) setTimeout(() => genPop(p.name + (sz ? ' ' + sz : ''), gl, () => shopFind(id, sz)), 0);
     } else {
       items[i].qty = Math.min(999, (items[i].qty || 1) + d);
       if (items[i].qty < 1) items.splice(i, 1);

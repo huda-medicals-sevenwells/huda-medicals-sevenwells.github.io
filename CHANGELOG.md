@@ -2,6 +2,7 @@
 One entry per change: date, what changed, how it was tested, and whether it is live. When a chat changes anything, add its entry at the top of the current month. "Built, NOT live" means the owner has not uploaded it yet.
 
 ## Dec 2026
+- Cheaper generic pop-up (Dec 5): the dashed Cheaper generic button on shop cards is removed. When a mapped brand is added (card Add or search Add to my list) a sheet offers the generic(s) with Switch / Keep. generic-map.json now has Karvol Plus to Genvol Plus, Shelcal 500 (500 mg only) to Calzac-500, Caladryl 50 and 100 ml to Calagy and Calacare. Tested in Chromium. Built on top of the owner's Dec 5 evening upload (bottom bar, filter sheet, Huda Medicals wordmark) made in another chat: that upload is not described in this log yet.
 - Photo per size (Dec 5): a shop product can have `imgs` {size label: file name without .jpg}; the card photo changes when that size is picked (shopSync); sizes without an entry use the card photo. Used by biocetamol-syrup (125 mg = biocetamol-syrup-125.jpg).
 - Biocetamol Syrup (Dec 5): one shop card biocetamol-syrup with sizes 125 mg (Rs 23.70) and 250 mg (DS) (Rs 28, 34% off) from the two bill items; one photo per card (the DS bottle). Bill-item photos so far: BD syringe, Bectodine, Belladonna plaster, Biocetamol.
 - AB Cotton (Dec 5): one shop card id ab-cotton with sizes S (bill item AB Cotton IP, Rs 27) and M (AB Cotton Wool IP, Rs 24, 14% off); photo images/shop/ab-cotton.jpg. L to be added when a third bill item exists.
