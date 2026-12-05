@@ -2012,6 +2012,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       if (genFor(id)) h += '<button type="button" class="pgen" onclick="openGen(' + q + ')">Cheaper generic \u203a</button>';
       const sc = els[k].querySelector('.psz'), keep = sc ? sc.scrollLeft : 0;
       els[k].innerHTML = h;
+      if (p && p.imgs) {   // a size can have its own photo (imgs: {size label: file name without .jpg}); sizes without one use the card photo
+        const im = els[k].closest('.pcard') && els[k].closest('.pcard').querySelector('.pimg img');
+        if (im) { const f = 'images/shop/' + (p.imgs[sz] || p.id) + '.jpg'; if (im.getAttribute('src') !== f) { im.removeAttribute('data-tried'); im.setAttribute('src', f); } }
+      }
       const sn = els[k].querySelector('.psz');
       if (sn) { if (sc) sn.scrollLeft = keep; else { const on = sn.querySelector('.on'); if (on) { const L = on.getBoundingClientRect().left - sn.getBoundingClientRect().left; if (L + on.offsetWidth > sn.clientWidth) sn.scrollLeft = L - (sn.clientWidth - on.offsetWidth) / 2; } } }
     }

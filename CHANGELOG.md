@@ -2,6 +2,7 @@
 One entry per change: date, what changed, how it was tested, and whether it is live. When a chat changes anything, add its entry at the top of the current month. "Built, NOT live" means the owner has not uploaded it yet.
 
 ## Dec 2026
+- Photo per size (Dec 5): a shop product can have `imgs` {size label: file name without .jpg}; the card photo changes when that size is picked (shopSync); sizes without an entry use the card photo. Used by biocetamol-syrup (125 mg = biocetamol-syrup-125.jpg).
 - Biocetamol Syrup (Dec 5): one shop card biocetamol-syrup with sizes 125 mg (Rs 23.70) and 250 mg (DS) (Rs 28, 34% off) from the two bill items; one photo per card (the DS bottle). Bill-item photos so far: BD syringe, Bectodine, Belladonna plaster, Biocetamol.
 - AB Cotton (Dec 5): one shop card id ab-cotton with sizes S (bill item AB Cotton IP, Rs 27) and M (AB Cotton Wool IP, Rs 24, 14% off); photo images/shop/ab-cotton.jpg. L to be added when a third bill item exists.
 - Photos for bill items (Dec 5): shop card Absorbent Cotton Wool replaced by the bill item AB Cotton IP; its photo is now images/shop/b-abcottonip.jpg (photos for bill items are named by their id, b-...). 62 shop cards.
