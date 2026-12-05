@@ -508,6 +508,7 @@
   .pf-who{ flex:1 1 auto; min-width:0; }
   .pf-line{ overflow-wrap:anywhere; }
   .tabs{ transition:top .22s ease; }
+  html.hdr-gone{ --hdr-h:0px !important; }
   #hdr{ transition:transform .22s ease; } #hdr.hdr-hide{ transform:translateY(-101%); }
   .ibtn{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; margin-left:8px; vertical-align:middle; border-radius:50%; border:1.5px solid var(--teal-deep); background:var(--white); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:700; font-style:italic; font-size:calc(13px*var(--ts,1)); line-height:1; padding:0; cursor:pointer; }
   .ibtn[aria-expanded="true"]{ background:var(--teal-deep); color:#FFFFFF; }
@@ -758,9 +759,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="botnav" id="botNav">
   <div class="navrow">
-    <button type="button" class="nav-btn home" id="homeBtn" onclick="navGo(goHome)" aria-label="Home: show all items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
     <button type="button" class="nav-btn" id="sortNavBtn" onclick="navGo(function(){ openSort('sort'); })" aria-haspopup="dialog" aria-label="Sort the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span>Sort</span></button>
     <button type="button" class="nav-btn" id="sendBtn" onclick="navGo(openContact)" aria-label="Call or WhatsApp the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Send</span></button>
+    <button type="button" class="nav-btn home" id="homeBtn" onclick="navGo(goHome)" aria-label="Home: show all items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
     <button type="button" class="nav-btn" id="searchNavBtn" onclick="navGo(focusSearch)" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
     <button type="button" class="nav-btn" id="profNavBtn" onclick="navGo(function(){ openSub('profile'); })" aria-label="My profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profile</span></button>
   </div>
@@ -2032,7 +2033,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // ---- The top bar (logo, heart) hides while scrolling down and returns when scrolling up; the category bar stays ----
   (function(){
     const hdr = document.getElementById('hdr'); let last = window.pageYOffset || 0, hid = false;
-    function setHid(h){ if (h === hid) return; hid = h; hdr.classList.toggle('hdr-hide', h); document.documentElement.style.setProperty('--hdr-h', h ? '0px' : hdr.offsetHeight + 'px'); }
+    function setHid(h){ if (h === hid) return; hid = h; hdr.classList.toggle('hdr-hide', h); document.documentElement.classList.toggle('hdr-gone', h); if (!h) document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px'); }
     window.addEventListener('scroll', function(){
       if (document.body.classList.contains('srch')) return;
       const y = window.pageYOffset || document.documentElement.scrollTop || 0, dy = y - last;
