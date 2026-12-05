@@ -39,7 +39,7 @@ Static website for Huda Medicals pharmacy, Seven Wells, George Town, Chennai. Gi
 - Messages sent to the shop (WhatsApp text, tracking text, backup text) always stay English. Never read translated DOM text in logic: use i18nEn(el).
 
 ## Screen sizes
-One page for all screens. Phones (below 700 px) are the main design. Two @media blocks at the end of <style>: 700 px+ (3 per row, 760 px page) and 1000 px+ (1100 px page and header, 5 per row, inner pages 600 px). Change product-card widths only there.
+One page for all screens. Phones (below 700 px) are the main design: 3 product cards per row (compact @media max-width 699px block). Two @media blocks at the end of <style>: 700 px+ (3 per row, 760 px page) and 1000 px+ (1100 px page and header, 5 per row, inner pages 600 px). Change product-card widths only there.
 
 ## Design tokens
 --teal-deep #0B5B5D, --teal #0F8B8D, --teal-bright #108485, --paper #F5FBFA, --ink #0B2323, --red #C1272D, WhatsApp green #19874C. Header gradient --teal-deep to #0D7072. Fonts: Poppins (headings), Inter (body), Noto Sans Tamil. Offers poster colours in the .po-* rules.

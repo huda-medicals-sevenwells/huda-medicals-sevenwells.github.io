@@ -332,8 +332,8 @@
   .shop h2{ font-family:'Poppins',sans-serif; font-size:calc(13.5px*var(--ts,1)); font-weight:700; margin-bottom:2px; }
   .shop h3{ font-family:'Poppins',sans-serif; font-size:calc(12.5px*var(--ts,1)); font-weight:700; margin:16px 0 8px; }
   .shop-sub{ font-size:calc(12px*var(--ts,1)); color:#5C7676; margin:2px 0 12px; line-height:1.5; }
-  .pgrid{ display:flex; flex-wrap:wrap; gap:10px; }
-  .pgrid .pcard{ width:calc(50% - 5px); }
+  .pgrid{ display:flex; flex-wrap:wrap; gap:8px; }
+  .pgrid .pcard{ width:calc((100% - 16px) / 3); }
   .pcard{
     background:var(--white); border:1px solid rgba(11,35,35,0.07); border-radius:14px; padding:8px;
     display:flex; flex-direction:column;
@@ -568,11 +568,11 @@
   #searchTop .sbar-wrap{ flex:1 1 auto; min-width:0; margin:0; max-width:none; }
   .srch-x{ flex:0 0 auto; background:none; border:none; color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(14px*var(--ts,1)); padding:12px 4px; cursor:pointer; }
   .fab-offers{ display:none !important; }
-  .chip{ min-width:68px; }
-  .chip .ci{ width:56px; height:56px; border:none; margin:5px 4px 2px; box-shadow:0 0 0 2px var(--white), 0 0 0 4px #E4A12B; }
+  .chip{ min-width:56px; margin-right:4px; }
+  .chip .ci{ width:44px; height:44px; border:none; margin:4px 3px 2px; box-shadow:0 0 0 2px var(--white), 0 0 0 4px #E4A12B; }
   .chip.on .ci{ border:none; box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); }
   .chip.fbtn .ci{ background:var(--teal-deep); color:#FFFFFF; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); }
-  .chip.fbtn .ci svg{ width:26px; height:26px; }
+  .chip.fbtn .ci svg{ width:22px; height:22px; }
   .sortpill{ display:inline-flex; align-items:center; gap:6px; margin:6px 14px 0; background:var(--white); border:1.5px solid var(--teal-deep); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); padding:4px 12px; border-radius:20px; cursor:pointer; }
   .sortpill svg{ width:15px; height:15px; }
   .sortbar{ max-width:480px; margin:0 auto; }
@@ -631,6 +631,18 @@
   .cart-priv{ font-size:calc(12px*var(--ts,1)); line-height:1.5; color:#4F6868; margin:10px 2px 0; text-align:center; }
   .suggest-retry{ margin-left:6px; padding:4px 10px; border:1.5px solid var(--teal-deep); border-radius:8px; background:var(--white); color:var(--teal-deep); font-weight:700; font-size:calc(12px*var(--ts,1)); cursor:pointer; }
   /* ---- Wider screens (tablet and computer): same page, more room. Phones (below 700px) are unchanged. ---- */
+  @media (max-width: 699px){
+    .pcard{ padding:5px; border-radius:11px; }
+    .pimg{ margin-bottom:5px; border-radius:8px; }
+    .pname{ font-size:calc(11px*var(--ts,1)); min-height:30px; line-height:1.25; }
+    .pcomp{ font-size:calc(9.5px*var(--ts,1)); max-height:24px; }
+    .psz-l{ font-size:calc(9.5px*var(--ts,1)); }
+    .psz button{ min-width:34px; padding:4px 6px; font-size:calc(10px*var(--ts,1)); }
+    .psz button.on{ padding:3px 5px; }
+    .padd{ padding:6px 4px; font-size:calc(11px*var(--ts,1)); }
+    .pstep button{ width:26px; }
+    .pprice{ font-size:calc(10px*var(--ts,1)); }
+  }
   @media (min-width: 700px){
     .wrap{ max-width:760px; }
     .subtabs{ max-width:760px; }
@@ -1582,7 +1594,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     // now on the page's own entry: the guard was just used up
     const sh = document.getElementById('listSheet');
     if (sh && sh.classList.contains('on')) { addGuard(); return; }                     // Back closes the list sheet (its own listener)
-    if (curTab === 'search') { clearSearch(); addGuard(); return; }                   // Back leaves search, back to Categories
+    if (document.body.classList.contains('srch') || curTab === 'search') { closeSearch(); addGuard(); return; }                   // Back leaves search, back to Categories
     if (exitArmedAt && Date.now() - exitArmedAt <= 2000) { exitArmedAt = 0; history.back(); return; }
     exitArmedAt = Date.now();
     toast('Press Back again to exit');
@@ -2075,7 +2087,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function focusSearch(){ document.body.classList.add('srch'); window.scrollTo(0, 0); setTimeout(function(){ try { document.getElementById('prodName').focus(); } catch (e) {} }, 50); }
   function closeSearch(){ document.body.classList.remove('srch'); try { clearSearch(); } catch (e) {} try { document.getElementById('prodName').blur(); } catch (e) {} }
   function goHome(){
-    if (document.getElementById('prodName').value) { try { clearSearch(); } catch (e) {} }
+    if (document.body.classList.contains('srch') || document.getElementById('prodName').value) closeSearch();
     setShopCat('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
