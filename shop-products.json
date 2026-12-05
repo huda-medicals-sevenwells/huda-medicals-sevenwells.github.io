@@ -59,4 +59,5 @@
 {"id":"pepsodent-germicheck","name":"Pepsodent Germicheck+","cat":"Daily needs","ref":"","sizes":["100 g","200 g"],"def":"100 g","fmcg":true},
 {"id":"closeup-red-hot","name":"Closeup Red Hot","cat":"Daily needs","ref":"","sizes":["100 g","150 g"],"def":"100 g","fmcg":true},
 {"id":"cadbury-dairy-milk","name":"Cadbury Dairy Milk","cat":"Daily needs","ref":"","fmcg":true},
-{"id":"durex-extra-safe-condoms","name":"Durex Extra Safe Condoms","cat":"Daily needs","ref":"","sizes":["3's","10's"],"def":"3's","fmcg":true}]
+{"id":"durex-extra-safe-condoms","name":"Durex Extra Safe Condoms","cat":"Daily needs","ref":"","sizes":["3's","10's"],"def":"3's","fmcg":true},
+{"id":"ab-cotton","name":"AB Cotton","cat":"First aid","ref":"","sizes":["S","M"],"def":"S","fmcg":true}]
