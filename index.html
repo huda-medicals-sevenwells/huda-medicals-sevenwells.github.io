@@ -513,7 +513,8 @@
   .ibtn{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; margin-left:8px; vertical-align:middle; border-radius:50%; border:1.5px solid var(--teal-deep); background:var(--white); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:700; font-style:italic; font-size:calc(13px*var(--ts,1)); line-height:1; padding:0; cursor:pointer; }
   .ibtn[aria-expanded="true"]{ background:var(--teal-deep); color:#FFFFFF; }
   .gridbar{ position:-webkit-sticky; position:sticky; top:calc(var(--hdr-h,0px) + var(--tabs-h,80px)); z-index:20; display:flex; align-items:center; background:var(--paper); padding:10px 0 8px; margin-top:6px; transition:top .22s ease; }
-  .gridbar h3{ margin:0; }
+  .gridbar h3{ margin:0; cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:6px 10px 6px 0; }
+  .gridbar h3::after{ content:''; width:7px; height:7px; border-right:2.5px solid var(--teal-deep); border-bottom:2.5px solid var(--teal-deep); transform:rotate(45deg) translate(-2px,-2px); }
   .shop-sub{ display:none; } .shop-sub.on{ display:block; }
   body{ padding-bottom:var(--bn-h,0px); }
   .fabs{ bottom:calc(var(--bn-h,0px) + 16px); }
@@ -734,7 +735,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="wrap">
   <section class="tabpanel on" id="panel-cat" role="region" aria-label="Categories and popular items">
   <div class="shop" id="shop">
-    <div class="gridbar" id="gridBar"><h3 id="gridTitle">All items</h3><button type="button" class="ibtn" id="qaInfoBtn" aria-expanded="false" aria-controls="qaInfo" aria-label="About quick add" onclick="toggleQa()">i</button></div>
+    <div class="gridbar" id="gridBar"><h3 id="gridTitle" role="button" tabindex="0" aria-haspopup="dialog" onclick="openCats(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCats(this);}">All items</h3><button type="button" class="ibtn" id="qaInfoBtn" aria-expanded="false" aria-controls="qaInfo" aria-label="About quick add" onclick="toggleQa()">i</button></div>
     <p class="shop-sub" id="qaInfo">Tap Add to put an item on your request list. We'll check availability and confirm your total bill on WhatsApp. Prices shown are our special prices.</p>
     <div class="pgrid" id="shopGrid"></div>
   </div>
@@ -2125,7 +2126,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!shopProducts.length) { sec.style.display = 'none'; return; }
     sec.style.display = 'block';
     const sub = document.getElementById('subTabs');
-    sub.innerHTML = '<button type="button" class="chip fbtn" aria-haspopup="dialog" onclick="openCats(this)"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><span class="cl">Filter</span></button>' + SHOP_CATS.map(c => {
+    sub.innerHTML = SHOP_CATS.map(c => {
       const first = shopProducts.find(p => p.cat === c[0]);
       const pic = first ? '<img src="images/shop/' + escapeHTML(first.id) + '.jpg" data-id="' + escapeHTML(first.id) + '" alt="" onerror="shopImgFail(this)">' : '';
       return '<button type="button" class="chip' + (shopCat === c[0] ? ' on' : '') + '" aria-pressed="' + (shopCat === c[0]) + '" onclick="setShopCat(\'' + c[0].replace(/'/g, "\\'") + '\')">'

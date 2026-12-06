@@ -3,6 +3,8 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 6: Filter button removed from the category bar. The All items / category heading (#gridTitle, with a small arrow) now opens the category popup (openCats).
+
 - Dec 6: "Quick add - popular items" heading removed. The i button now sits next to the All items / category heading (#gridBar), which stays under the category bar while scrolling (sticky, --tabs-h).
 
 - Dec 6: Filter button stays fixed at the left while category icons slide. Sort opens a small popup (Popular, Name A to Z, prices, discount) above the bottom bar (openSortPop). Filter and Sort popups close on outside tap, scroll or swipe; popup height fits the screen.
