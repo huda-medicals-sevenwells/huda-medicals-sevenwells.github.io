@@ -535,6 +535,7 @@
   .gridbar h3{ margin:0; cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:6px 10px 6px 0; }
   .gridbar h3::after{ content:''; width:7px; height:7px; border-right:2.5px solid var(--teal-deep); border-bottom:2.5px solid var(--teal-deep); transform:rotate(45deg) translate(-2px,-2px); }
   .shop-sub{ display:none; } .shop-sub.on{ display:block; }
+  #qaInfo.on{ position:fixed; left:12px; right:12px; z-index:125; margin:0; max-width:420px; background:var(--white); color:var(--ink); border:1.5px solid var(--teal-deep); border-radius:12px; padding:12px 14px; box-shadow:0 10px 26px rgba(11,35,35,.28); font-size:calc(13px*var(--ts,1)); }
   body{ padding-bottom:var(--bn-h,0px); }
   .fabs{ bottom:calc(var(--bn-h,0px) + 16px); }
   .toast{ bottom:calc(var(--bn-h,0px) + 24px); }
@@ -586,6 +587,7 @@
   .wordmark:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
   #searchTop{ display:none; position:fixed; left:0; right:0; top:0; z-index:80; background:var(--white); box-shadow:0 6px 14px -8px rgba(11,35,35,0.35); padding:10px 14px; align-items:flex-start; gap:10px; }
   body.srch #searchTop{ display:flex; }
+  body.srch #tabsBar{ display:none; }
   #searchTop .mic-msg{ position:absolute; left:14px; right:14px; top:100%; margin:0; padding:4px 0 6px; background:var(--white); }
   #searchTop .mic-msg:empty{ display:none; }
   #searchTop .sbar-wrap{ flex:1 1 auto; min-width:0; margin:0; max-width:none; }
@@ -797,7 +799,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="botnav" id="botNav">
   <div class="navrow">
-    <button type="button" class="nav-btn" id="reorderNavBtn" onclick="navGo(openReorder)" aria-haspopup="dialog" aria-label="Reorder: my previous orders"><span class="nav-em" aria-hidden="true">♻️</span><span>Reorder</span></button>
+    <button type="button" class="nav-btn" id="reorderNavBtn" onclick="navGo(openReorder)" aria-haspopup="dialog" aria-label="Reorder: my previously ordered items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20 3.5v4.4h-4.4"/></svg><span>Reorder</span></button>
     <button type="button" class="nav-btn" id="sendBtn" onclick="navGo(openContact)" aria-label="Call or WhatsApp the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Send</span></button>
     <button type="button" class="nav-btn home" id="homeBtn" onclick="navGo(goHome)" aria-label="Home: show all items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
     <button type="button" class="nav-btn" id="searchNavBtn" onclick="navGo(focusSearch)" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
@@ -815,6 +817,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     <button type="button" class="fab fab-cart" id="cartBtn" aria-haspopup="dialog" onclick="openCart()" aria-label="Cart, empty"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-badge" id="cartBadge" style="display:none">0</span></button>
 </div>
 
+<div class="locpage" id="reorderPage" role="dialog" aria-modal="true" aria-label="Reorder: items you ordered before" aria-hidden="true">
+  <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Reorder</h2></div>
+  <div class="lp-body"><p class="freq-note" id="roNote">Items you ordered before. Tap Add to put one back on your request list.</p><div class="pgrid" id="reorderGrid"></div><div class="add-card" id="roEmpty" style="display:none"><p class="empty-note">Your earlier orders will show here, saved only on your phone.</p></div></div>
+</div>
 <div class="locpage" id="favPage" role="dialog" aria-modal="true" aria-label="My lists and frequent items" aria-hidden="true">
   <div class="lp-view on" id="favMain">
     <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Lists &amp; frequent items</h2></div>
@@ -1797,7 +1803,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // open / close; the phone's Back button closes the page instead of leaving the site
   function setBackground(on){
     Array.prototype.forEach.call(document.body.children, function(el){
-      if (el.id === 'botNav' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'listSheet' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'listSheet' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
       if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
     });
     document.body.style.overflow = on ? 'hidden' : '';
@@ -2001,6 +2007,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   });
 
   // ---- Quick add shop: products come from shop-products.json; price/composition come from the same catalog the search uses ----
+  const ICON_ALL = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2.2"/><path d="M17.5 3.8l3.6 6.2h-7.2z"/><circle cx="7" cy="17" r="3.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.2"/></svg>';
   const SHOP_CATS = [['Fever','\uD83C\uDF21\uFE0F'],['Pain relief','\uD83D\uDCAA'],['Cold & cough','\uD83E\uDD27'],['Digestion','\uD83C\uDF4B'],['Vitamins & energy','\u26A1'],['First aid','\uD83E\uDE79'],['Skin care','\uD83E\uDDF4'],['Eye, ear & mouth','\uD83D\uDC41\uFE0F'],['Baby care','\uD83D\uDC76'],['Daily needs','\uD83D\uDED2'],['Medical supplies','\uD83E\uDE7A']];
   let shopProducts = [], shopCat = '';
 
@@ -2146,7 +2153,15 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   })();
   window.showTabsBar = function(){ if (window.showTopBar) window.showTopBar(); };
   (function(){ const q = location.search; if (!/[?&](sort|search|profile|fav)=1/.test(q)) return; try { history.replaceState(null, '', location.pathname); } catch (e) {} window.addEventListener('load', function(){ setTimeout(function(){ if (/sort=1/.test(q)) openSort('sort'); else if (/search=1/.test(q)) focusSearch(); else if (/profile=1/.test(q)) openSub('profile'); else if (/fav=1/.test(q)) openReorder(); }, 400); }); })();
-  function toggleQa(){ const p = document.getElementById('qaInfo'), b = document.getElementById('qaInfoBtn'), on = !p.classList.contains('on'); p.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  function closeQa(){ const p = document.getElementById('qaInfo'), b = document.getElementById('qaInfoBtn'); if (p.classList.contains('on')) { p.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); } }
+  function toggleQa(){
+    const p = document.getElementById('qaInfo'), b = document.getElementById('qaInfoBtn');
+    if (p.classList.contains('on')) { closeQa(); return; }
+    const r = b.getBoundingClientRect(); p.style.top = Math.round(r.bottom + 8) + 'px'; p.classList.add('on'); b.setAttribute('aria-expanded', 'true');
+  }
+  document.addEventListener('pointerdown', function(e){ if (e.target.closest && e.target.closest('#qaInfoBtn')) return; closeQa(); }, true);
+  window.addEventListener('scroll', closeQa, { passive: true });
+  document.addEventListener('touchmove', closeQa, { passive: true });
   // bottom bar buttons: close any open full-screen page first, then act
   let navAfter = null;
   function navRun(){ if (navAfter) { const f = navAfter; navAfter = null; setTimeout(f, 0); } }
@@ -2160,7 +2175,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   window.addEventListener('resize', setBn);
   if (window.ResizeObserver) new ResizeObserver(setBn).observe(document.getElementById('botNav'));
   function openCats(el){
-    const items = [['', '\uD83D\uDECD\uFE0F']].concat(SHOP_CATS);
+    const items = [['', ICON_ALL]].concat(SHOP_CATS);
     document.getElementById('cpBox').innerHTML = items.map(function(c){
       const on = shopCat === c[0], n = c[0] ? shopProducts.filter(function(p){ return p.cat === c[0]; }).length : shopProducts.length;
       return '<button type="button" class="srt-opt' + (on ? ' on' : '') + '" onclick="pickCat(this)" data-c="' + escapeHTML(c[0]) + '"><span class="em" aria-hidden="true">' + c[1] + '</span><span style="flex:1;margin-left:10px;text-align:left">' + escapeHTML(c[0] || 'All items') + '</span><span style="font-size:12px;color:#5F7878;font-weight:500">' + n + '</span></button>';
@@ -2170,7 +2185,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     box.style.maxHeight = Math.max(160, window.innerHeight - Math.round(r.bottom + 8) - ((document.getElementById('botNav') || {}).offsetHeight || 60) - 10) + 'px';
     const o = document.getElementById('cpOv'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false');
   }
-  function openReorder(){ openSub('fav'); setTimeout(function(){ const t = document.getElementById('lastOrderCard'); const pg = document.getElementById('favPage'); if (t && pg) pg.scrollTop = 0; }, 60); }
+  function openReorder(){ openSub('reorder'); return;
+    openSub('fav'); setTimeout(function(){ const t = document.getElementById('lastOrderCard'); const pg = document.getElementById('favPage'); if (t && pg) pg.scrollTop = 0; }, 60); }
   function openSortPop(el){
     const box = document.getElementById('cpBox');
     box.innerHTML = SORTS.map(function(x){ const on = x[0] === shopSort; return '<button type="button" class="srt-opt' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" onclick="pickSort(\'' + x[0] + '\')"><span>' + x[1] + '</span>' + (on ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join('');
@@ -2212,7 +2228,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!shopProducts.length) { sec.style.display = 'none'; return; }
     sec.style.display = 'block';
     const sub = document.getElementById('subTabs');
-    sub.innerHTML = [['', '\uD83D\uDECD\uFE0F']].concat(SHOP_CATS).map(c => {
+    sub.innerHTML = [['', ICON_ALL]].concat(SHOP_CATS).map(c => {
       const first = c[0] ? shopProducts.find(p => p.cat === c[0]) : null;
       const pic = first ? '<img src="images/shop/' + escapeHTML(first.id) + '.jpg" data-id="' + escapeHTML(first.id) + '" alt="" onerror="shopImgFail(this)">' : '';
       return '<button type="button" class="chip' + (shopCat === c[0] ? ' on' : '') + '" aria-pressed="' + (shopCat === c[0]) + '" onclick="setShopCat(\'' + c[0].replace(/'/g, "\\'") + '\')">'
@@ -2464,7 +2480,26 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     try { window.localStorage.removeItem(HIST_KEY); } catch (e) {}
     renderFreq();
   }
+  function renderReorder(){
+    const g = document.getElementById('reorderGrid'); if (!g) return;
+    document.getElementById('roEmpty').style.display = orderHist.length ? 'none' : 'block';
+    document.getElementById('roNote').style.display = orderHist.length ? '' : 'none';
+    g.innerHTML = orderHist.map((x, i) => {
+      const k = items.findIndex(y => itemKey(y) === x.k), q = k >= 0 ? (items[k].qty || 1) : 0;
+      const ctl = k >= 0
+        ? '<div class="pstep"><button type="button" onclick="freqQty(' + i + ',-1)" aria-label="One less">&minus;</button><span>' + q + '</span><button type="button" onclick="freqQty(' + i + ',1)" aria-label="One more">+</button></div>'
+        : '<button type="button" class="padd" onclick="freqQty(' + i + ',1)">Add</button>';
+      const sid = x.shopId ? escapeHTML(x.shopId) : '';
+      return '<div class="pcard"><div class="pimg"><div class="ph" aria-hidden="true">\uD83D\uDC8A</div>'
+        + (sid ? '<img src="images/shop/' + sid + '.jpg" data-id="' + sid + '" alt="" loading="lazy" onerror="shopImgFail(this)">' : '') + '</div>'
+        + '<div class="pname">' + escapeHTML(x.name) + (x.rx ? RX_MARK : '') + '</div>'
+        + (x.pack ? '<div class="ppack">' + escapeHTML(x.pack) + '</div>' : '')
+        + '<div class="ppack">Ordered ' + x.n + (x.n === 1 ? ' time' : ' times') + '</div>'
+        + '<div class="pctl">' + ctl + '</div></div>';
+    }).join('');
+  }
   function renderFreq(){
+    renderReorder();
     renderLastOrder();
     const has = orderHist.length > 0;
     document.getElementById('freqNote').style.display = has ? 'block' : 'none';
