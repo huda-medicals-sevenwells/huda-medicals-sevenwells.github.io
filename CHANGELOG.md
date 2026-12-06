@@ -3,6 +3,8 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 6: "Quick add - popular items" heading removed. The i button now sits next to the All items / category heading (#gridBar), which stays under the category bar while scrolling (sticky, --tabs-h).
+
 - Dec 6: Filter button stays fixed at the left while category icons slide. Sort opens a small popup (Popular, Name A to Z, prices, discount) above the bottom bar (openSortPop). Filter and Sort popups close on outside tap, scroll or swipe; popup height fits the screen.
 
 - Dec 6: Home and Back now close the search screen (even when nothing is typed). Shop cards are 3 per row on phones (compact sizes, @media max-width 699px). Category icons smaller (44 px).

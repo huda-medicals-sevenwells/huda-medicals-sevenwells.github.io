@@ -512,6 +512,8 @@
   #hdr{ transition:transform .22s ease; } #hdr.hdr-hide{ transform:translateY(-101%); }
   .ibtn{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; margin-left:8px; vertical-align:middle; border-radius:50%; border:1.5px solid var(--teal-deep); background:var(--white); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:700; font-style:italic; font-size:calc(13px*var(--ts,1)); line-height:1; padding:0; cursor:pointer; }
   .ibtn[aria-expanded="true"]{ background:var(--teal-deep); color:#FFFFFF; }
+  .gridbar{ position:-webkit-sticky; position:sticky; top:calc(var(--hdr-h,0px) + var(--tabs-h,80px)); z-index:20; display:flex; align-items:center; background:var(--paper); padding:10px 0 8px; margin-top:6px; transition:top .22s ease; }
+  .gridbar h3{ margin:0; }
   .shop-sub{ display:none; } .shop-sub.on{ display:block; }
   body{ padding-bottom:var(--bn-h,0px); }
   .fabs{ bottom:calc(var(--bn-h,0px) + 16px); }
@@ -659,7 +661,7 @@
     .pgrid{ gap:14px; }
     .pgrid .pcard{ width:calc((100% - 56px) / 5); }
     #searchTop .sbar-wrap, #panel-search{ max-width:720px; }
-    .shop h2, .shop-sub, #gridTitle{ max-width:720px; }
+    .shop h2, .shop-sub, #gridBar{ max-width:720px; }
     .fabs{ right:max(16px, calc((100% - 1100px) / 2 - 132px)); }
     .lp-view{ max-width:600px; }
   }
@@ -732,9 +734,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="wrap">
   <section class="tabpanel on" id="panel-cat" role="region" aria-label="Categories and popular items">
   <div class="shop" id="shop">
-    <h2>Quick add &mdash; popular items<button type="button" class="ibtn" id="qaInfoBtn" aria-expanded="false" aria-controls="qaInfo" aria-label="About quick add" onclick="toggleQa()">i</button></h2>
+    <div class="gridbar" id="gridBar"><h3 id="gridTitle">All items</h3><button type="button" class="ibtn" id="qaInfoBtn" aria-expanded="false" aria-controls="qaInfo" aria-label="About quick add" onclick="toggleQa()">i</button></div>
     <p class="shop-sub" id="qaInfo">Tap Add to put an item on your request list. We'll check availability and confirm your total bill on WhatsApp. Prices shown are our special prices.</p>
-    <h3 id="gridTitle">All items</h3>
     <div class="pgrid" id="shopGrid"></div>
   </div>
   </section>
@@ -2044,7 +2045,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (window.showTabsBar) window.showTabsBar();
   }
   function closeSort(){ const ov = document.getElementById('srtOv'); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); }
-  function pickSort(k){ shopSort = k; closeSort(); closeCats(); renderShop(); const t = document.getElementById('gridTitle'), lim = document.getElementById('tabsBar').offsetHeight + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 0); if (t && t.getBoundingClientRect().top < lim) window.scrollTo(0, (window.pageYOffset || 0) + t.getBoundingClientRect().top - lim - 8); }
+  function pickSort(k){ shopSort = k; closeSort(); closeCats(); renderShop(); const t = document.getElementById('shopGrid'), lim = document.getElementById('tabsBar').offsetHeight + document.getElementById('gridBar').offsetHeight + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 0); if (t && t.getBoundingClientRect().top < lim) window.scrollTo(0, (window.pageYOffset || 0) + t.getBoundingClientRect().top - lim - 8); }
   // ---- The top bar (logo, heart) hides while scrolling down and returns when scrolling up; the category bar stays ----
   (function(){
     const hdr = document.getElementById('hdr'); let last = window.pageYOffset || 0, hid = false;
@@ -2113,8 +2114,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (curTab !== 'cat') showTab('cat');  // picking a category while searching returns to the categories view
     renderShop();
     // if the list has scrolled up under the sticky bars, bring its top back into view
-    const t = document.getElementById('gridTitle');
-    const lim = document.getElementById('hdr').offsetHeight + document.getElementById('tabsBar').offsetHeight;
+    const t = document.getElementById('shopGrid');
+    const lim = document.getElementById('hdr').offsetHeight + document.getElementById('tabsBar').offsetHeight + document.getElementById('gridBar').offsetHeight;
     const top = t.getBoundingClientRect().top;
     if (top < lim) window.scrollTo(0, (window.pageYOffset || 0) + top - lim - 8);
   }
@@ -2247,7 +2248,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const sub = document.getElementById('subTabs');
     const subOn = sub.childNodes.length > 0;
     sub.classList.toggle('on', subOn); document.getElementById('tabsBar').style.display = subOn ? '' : 'none';
-    document.documentElement.style.setProperty('--stick', (document.getElementById('hdr').offsetHeight + document.getElementById('tabsBar').offsetHeight + 8) + 'px'); setBn();
+    document.documentElement.style.setProperty('--tabs-h', document.getElementById('tabsBar').offsetHeight + 'px'); document.documentElement.style.setProperty('--stick', (document.getElementById('hdr').offsetHeight + document.getElementById('tabsBar').offsetHeight + 8) + 'px'); setBn();
   }
   window.addEventListener('resize', syncSubTabs);
   function showTab(id, focusTab, auto){
