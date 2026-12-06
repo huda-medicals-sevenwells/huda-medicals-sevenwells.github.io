@@ -3,6 +3,8 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 6: Filter button stays fixed at the left while category icons slide. Sort opens a small popup (Popular, Name A to Z, prices, discount) above the bottom bar (openSortPop). Filter and Sort popups close on outside tap, scroll or swipe; popup height fits the screen.
+
 - Dec 6: Home and Back now close the search screen (even when nothing is typed). Shop cards are 3 per row on phones (compact sizes, @media max-width 699px). Category icons smaller (44 px).
 - Dec 6: category bar now goes to the very top when the top bar hides (html.hdr-gone forces --hdr-h to 0; a browser resize on the phone had reset it, leaving a gap). Bottom bar order is now Sort, Send, Home (middle), Search, Profile in index.html and home.html.
 - Layout changes (Dec 6): top bar hides on scroll down and returns on scroll up; category bar stays; Sort is now in the bottom bar (old Sort pill and floating Offers button removed); Offers moved into home.html (new row and page); bottom bar stays on every page (search, profile, cart, location) and was added to home.html; i button explains Quick add. Tested in Chromium at 390 px.

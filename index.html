@@ -545,6 +545,7 @@
   #cpOv{ align-items:flex-start; justify-content:flex-start; }
   .cp-box{ position:fixed; width:min(300px, calc(100vw - 20px)); max-height:min(62vh, 440px); overflow-y:auto; background:var(--white); color:var(--ink); border:1px solid rgba(11,35,35,0.12); border-radius:16px; box-shadow:0 14px 34px -8px rgba(11,35,35,0.45); padding:4px 14px; }
   .cp-box .srt-opt:last-child{ border-bottom:none; }
+  .cp-box.up{ top:auto; }
   .botnav{ box-shadow:none; border-top:1px solid rgba(11,35,35,0.1); }
   .navrow{ padding:6px 6px; }
   .nav-btn{ color:var(--ink); padding:10px 0; margin:0 3px; border-radius:24px; }
@@ -572,6 +573,7 @@
   .chip .ci{ width:44px; height:44px; border:none; margin:4px 3px 2px; box-shadow:0 0 0 2px var(--white), 0 0 0 4px #E4A12B; }
   .chip.on .ci{ border:none; box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); }
   .chip.fbtn .ci{ background:var(--teal-deep); color:#FFFFFF; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); }
+  .chip.fbtn{ position:sticky; left:0; z-index:3; background:var(--white); margin-right:6px; padding-left:6px; box-shadow:8px 0 8px -4px var(--white); }
   .chip.fbtn .ci svg{ width:22px; height:22px; }
   .sortpill{ display:inline-flex; align-items:center; gap:6px; margin:6px 14px 0; background:var(--white); border:1.5px solid var(--teal-deep); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); padding:4px 12px; border-radius:20px; cursor:pointer; }
   .sortpill svg{ width:15px; height:15px; }
@@ -2036,12 +2038,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function fsPickSort(k){ shopSort = k; renderShop(); fsPaint(); }
   function fsClear(){ shopCat = ''; shopSort = ''; renderShop(); fsPaint(); }
   function openSort(sec){
+    if (sec === 'sort') { openSortPop(); return; }
     fsSec = (sec === 'sort') ? 'sort' : 'cat'; fsPaint();
     const ov = document.getElementById('srtOv'); ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
     if (window.showTabsBar) window.showTabsBar();
   }
   function closeSort(){ const ov = document.getElementById('srtOv'); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); }
-  function pickSort(k){ shopSort = k; closeSort(); renderShop(); const t = document.getElementById('gridTitle'), lim = document.getElementById('tabsBar').offsetHeight + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 0); if (t && t.getBoundingClientRect().top < lim) window.scrollTo(0, (window.pageYOffset || 0) + t.getBoundingClientRect().top - lim - 8); }
+  function pickSort(k){ shopSort = k; closeSort(); closeCats(); renderShop(); const t = document.getElementById('gridTitle'), lim = document.getElementById('tabsBar').offsetHeight + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 0); if (t && t.getBoundingClientRect().top < lim) window.scrollTo(0, (window.pageYOffset || 0) + t.getBoundingClientRect().top - lim - 8); }
   // ---- The top bar (logo, heart) hides while scrolling down and returns when scrolling up; the category bar stays ----
   (function(){
     const hdr = document.getElementById('hdr'); let last = window.pageYOffset || 0, hid = false;
@@ -2076,10 +2079,23 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       const on = shopCat === c[0], n = c[0] ? shopProducts.filter(function(p){ return p.cat === c[0]; }).length : shopProducts.length;
       return '<button type="button" class="srt-opt' + (on ? ' on' : '') + '" onclick="pickCat(this)" data-c="' + escapeHTML(c[0]) + '"><span class="em" aria-hidden="true">' + c[1] + '</span><span style="flex:1;margin-left:10px;text-align:left">' + escapeHTML(c[0] || 'All items') + '</span><span style="font-size:12px;color:#5F7878;font-weight:500">' + n + '</span></button>';
     }).join('');
-    const r = el.getBoundingClientRect(), box = document.getElementById('cpBox');
+    const r = el.getBoundingClientRect(), box = document.getElementById('cpBox'); box.classList.remove('up'); box.style.bottom = ''; box.setAttribute('aria-label', 'Categories');
     box.style.top = Math.round(r.bottom + 8) + 'px'; box.style.left = Math.max(10, Math.round(r.left)) + 'px';
+    box.style.maxHeight = Math.max(160, window.innerHeight - Math.round(r.bottom + 8) - ((document.getElementById('botNav') || {}).offsetHeight || 60) - 10) + 'px';
     const o = document.getElementById('cpOv'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false');
   }
+  function openSortPop(){
+    const box = document.getElementById('cpBox');
+    box.innerHTML = SORTS.map(function(x){ const on = x[0] === shopSort; return '<button type="button" class="srt-opt' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" onclick="pickSort(\'' + x[0] + '\')"><span>' + x[1] + '</span>' + (on ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join('');
+    box.setAttribute('aria-label', 'Sort by'); box.classList.add('up'); box.style.maxHeight = '';
+    const nb = document.getElementById('botNav');
+    box.style.top = 'auto'; box.style.left = '10px'; box.style.bottom = ((nb ? nb.offsetHeight : 60) + 8) + 'px';
+    const o = document.getElementById('cpOv'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false');
+    if (window.showTabsBar) window.showTabsBar();
+  }
+  (function(){ const o = document.getElementById('cpOv'); if (!o) return;
+    ['touchmove', 'wheel', 'pointerdown'].forEach(function(t){ o.addEventListener(t, function(e){ if (e.target === o || t !== 'pointerdown') { if (!e.target.closest || !e.target.closest('.cp-box') || t !== 'touchmove') closeCats(); } }, { passive: true }); });
+    window.addEventListener('scroll', function(){ if (o.classList.contains('on')) closeCats(); }, { passive: true }); })();
   function closeCats(){ const o = document.getElementById('cpOv'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
   function pickCat(el){ closeCats(); document.body.classList.remove('srch'); setShopCat(el.getAttribute('data-c') || ''); }
   function openContact(){ const o = document.getElementById('ctOv'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false'); }
