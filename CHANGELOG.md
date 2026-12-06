@@ -3,6 +3,8 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 7: Sort and category popups now stay inside the screen (left edge clamped). The All chip (.allchip) is sticky at the left of the category bar while the other chips slide.
+
 - Dec 7: The i note is now a popup (#qaInfo, fixed under the i button); it closes on any tap, scroll or swipe. The search page hides the category bar (body.srch #tabsBar). All chip uses the four-shapes Categories icon (ICON_ALL, also in the category popup); bottom-bar Reorder uses the circular-arrow icon (also in home.html). Reorder now opens its own page (#reorderPage, renderReorder): only previously ordered items as cards with Add, no lists, family members, order info or search history.
 
 - Dec 7: All chip back at the start of the category bar. Sort button (#gridSort) beside the i button (opens the sort popup under it). Bottom bar: Sort replaced by Reorder (recycle icon, #reorderNavBtn, opens My lists page with previous orders; home.html links to index.html?fav=1). Recent searches and previously ordered items are a section at the top of the search page (#recentSec), not a popup. Search results show a category tag (shop category, Surgical items or Ayush) when known (catOfRec). "You may also need" (#relCart in the cart, #relSearch on the search page): up to 6 shop items from the same category as what is in the cart or selected; automatic, only for items whose category is a shop category.

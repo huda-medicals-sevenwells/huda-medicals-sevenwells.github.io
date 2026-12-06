@@ -597,6 +597,7 @@
   .chip .ci{ width:44px; height:44px; border:none; margin:4px 3px 2px; box-shadow:0 0 0 2px var(--white), 0 0 0 4px #E4A12B; }
   .chip.on .ci{ border:none; box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); }
   .chip.fbtn .ci{ background:var(--teal-deep); color:#FFFFFF; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); }
+  .chip.allchip{ position:sticky; left:0; z-index:3; background:var(--white); margin-right:6px; padding-left:6px; box-shadow:8px 0 8px -4px var(--white); }
   .chip.fbtn{ position:sticky; left:0; z-index:3; background:var(--white); margin-right:6px; padding-left:6px; box-shadow:8px 0 8px -4px var(--white); }
   .chip.fbtn .ci svg{ width:22px; height:22px; }
   .sortpill{ display:inline-flex; align-items:center; gap:6px; margin:6px 14px 0; background:var(--white); border:1.5px solid var(--teal-deep); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); padding:4px 12px; border-radius:20px; cursor:pointer; }
@@ -2181,7 +2182,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       return '<button type="button" class="srt-opt' + (on ? ' on' : '') + '" onclick="pickCat(this)" data-c="' + escapeHTML(c[0]) + '"><span class="em" aria-hidden="true">' + c[1] + '</span><span style="flex:1;margin-left:10px;text-align:left">' + escapeHTML(c[0] || 'All items') + '</span><span style="font-size:12px;color:#5F7878;font-weight:500">' + n + '</span></button>';
     }).join('');
     const r = el.getBoundingClientRect(), box = document.getElementById('cpBox'); box.classList.remove('up'); box.style.bottom = ''; box.setAttribute('aria-label', 'Categories');
-    box.style.top = Math.round(r.bottom + 8) + 'px'; box.style.left = Math.max(10, Math.round(r.left)) + 'px';
+    box.style.top = Math.round(r.bottom + 8) + 'px'; box.style.left = Math.max(10, Math.min(Math.round(r.left), window.innerWidth - Math.min(300, window.innerWidth - 20) - 10)) + 'px';
     box.style.maxHeight = Math.max(160, window.innerHeight - Math.round(r.bottom + 8) - ((document.getElementById('botNav') || {}).offsetHeight || 60) - 10) + 'px';
     const o = document.getElementById('cpOv'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false');
   }
@@ -2192,7 +2193,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     box.innerHTML = SORTS.map(function(x){ const on = x[0] === shopSort; return '<button type="button" class="srt-opt' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" onclick="pickSort(\'' + x[0] + '\')"><span>' + x[1] + '</span>' + (on ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join('');
     box.setAttribute('aria-label', 'Sort by'); box.classList.add('up'); box.style.maxHeight = '';
     const nb = document.getElementById('botNav');
-    if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); box.classList.remove('up'); box.style.bottom = ''; box.style.top = Math.round(r.bottom + 8) + 'px'; box.style.left = Math.max(10, Math.round(r.left)) + 'px'; box.style.maxHeight = Math.max(160, window.innerHeight - Math.round(r.bottom + 8) - (nb ? nb.offsetHeight : 60) - 10) + 'px'; }
+    if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); box.classList.remove('up'); box.style.bottom = ''; box.style.top = Math.round(r.bottom + 8) + 'px'; box.style.left = Math.max(10, Math.min(Math.round(r.left), window.innerWidth - Math.min(300, window.innerWidth - 20) - 10)) + 'px'; box.style.maxHeight = Math.max(160, window.innerHeight - Math.round(r.bottom + 8) - (nb ? nb.offsetHeight : 60) - 10) + 'px'; }
     else { box.style.top = 'auto'; box.style.left = '10px'; box.style.bottom = ((nb ? nb.offsetHeight : 60) + 8) + 'px'; }
     const o = document.getElementById('cpOv'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false');
     if (window.showTabsBar) window.showTabsBar();
@@ -2231,7 +2232,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     sub.innerHTML = [['', ICON_ALL]].concat(SHOP_CATS).map(c => {
       const first = c[0] ? shopProducts.find(p => p.cat === c[0]) : null;
       const pic = first ? '<img src="images/shop/' + escapeHTML(first.id) + '.jpg" data-id="' + escapeHTML(first.id) + '" alt="" onerror="shopImgFail(this)">' : '';
-      return '<button type="button" class="chip' + (shopCat === c[0] ? ' on' : '') + '" aria-pressed="' + (shopCat === c[0]) + '" onclick="setShopCat(\'' + c[0].replace(/'/g, "\\'") + '\')">'
+      return '<button type="button" class="chip' + (c[0] ? '' : ' allchip') + (shopCat === c[0] ? ' on' : '') + '" aria-pressed="' + (shopCat === c[0]) + '" onclick="setShopCat(\'' + c[0].replace(/'/g, "\\'") + '\')">'
         + '<span class="ci" aria-hidden="true"><span class="e">' + c[1] + '</span>' + pic + '</span>'
         + '<span class="cl">' + escapeHTML(c[0] || 'All') + '</span></button>';
     }).join('');
