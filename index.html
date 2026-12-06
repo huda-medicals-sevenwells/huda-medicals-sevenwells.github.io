@@ -2182,16 +2182,16 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         let list = p.sizes, lab = 'Size', pre = '';
         if (p.forms) {
           const fm = shopFormOf(p, sz);
-          h += '<div class="psz-l">Form: <b>' + escapeHTML(fm.f) + '</b></div><div class="psz" role="group" aria-label="Choose form">'
-            + (p.forms.length > 2
+          h += '<div class="psz-l">Form</div><div class="psz" role="group" aria-label="Choose form">'
+            + (p.forms.length > 1
               ? '<select class="psel" aria-label="Choose form" onchange="shopPickForm(' + q + ',this.value)">' + p.forms.map((f, n) => '<option value="' + n + '"' + (f === fm ? ' selected' : '') + '>' + escapeHTML(f.f) + '</option>').join('') + '</select></div>'
               : p.forms.map((f, n) => '<button type="button" class="' + (f === fm ? 'on' : '') + '" aria-pressed="' + (f === fm) + '" onclick="shopPickForm(' + q + ',' + n + ')">' + escapeHTML(f.f) + '</button>').join('') + '</div>');
           list = (fm.sizes && fm.sizes.length) ? fm.sizes.map(v => shopLabel(fm, v)) : []; lab = 'Strength / size'; pre = fm.f + ' ';
         }
         if (list.length > 0 || !p.forms) {
           const cur = sz.slice(pre.length);
-          h += '<div class="psz-l">' + lab + ': <b>' + escapeHTML(cur) + '</b></div><div class="psz" role="group" aria-label="Choose ' + lab.toLowerCase() + '">'
-            + (list.length > 2
+          h += '<div class="psz-l">' + lab + '</div><div class="psz" role="group" aria-label="Choose ' + lab.toLowerCase() + '">'
+            + (list.length > 1
               ? '<select class="psel" aria-label="Choose ' + lab.toLowerCase() + '" onchange="shopPick(' + q + ',this.value)">' + list.map(v => '<option value="' + p.sizes.indexOf(v) + '"' + (v === sz ? ' selected' : '') + '>' + escapeHTML(v.slice(pre.length)) + '</option>').join('') + '</select>'
               : list.map(v => '<button type="button" class="' + (v === sz ? 'on' : '') + '" aria-pressed="' + (v === sz) + '" onclick="shopPick(' + q + ',' + p.sizes.indexOf(v) + ')">' + escapeHTML(v.slice(pre.length)) + '</button>').join(''))
             + '</div>';
