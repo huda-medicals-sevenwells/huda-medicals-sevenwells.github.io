@@ -3,6 +3,8 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Product cards shorter: the Add button is gone; a + sits at the bottom-right of each photo (becomes - n + once added). Composition shows only after tapping the product name. Cart items no longer show composition or maker. Cart header has Location and Send (WhatsApp) icons at the top right.
+
 - Heart button on the top-right corner of every product photo: tap saves that item (and size) to the Buy later list, red when saved, tap again removes (Undo offered). Buy later list on the heart page now sits directly under My lists (one shared list).
 
 - Dec 7: Sort and category popups now stay inside the screen (left edge clamped). The All chip (.allchip) is sticky at the left of the category bar while the other chips slide.

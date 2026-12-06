@@ -352,7 +352,11 @@
   .pimg .ph{ display:flex; align-items:center; justify-content:center; font-size:calc(36px*var(--ts,1)); }
   .pimg img{ object-fit:contain; background:#FFFFFF; }
   .pname{ font-size:calc(12.5px*var(--ts,1)); font-weight:600; color:var(--ink); line-height:1.35; min-height:34px; }
-  .pcomp{ font-size:calc(10.5px*var(--ts,1)); color:#1B7A43; margin-top:2px; line-height:1.35; max-height:28px; overflow:hidden; }
+  .pcomp{ display:none; font-size:calc(10.5px*var(--ts,1)); color:#1B7A43; margin-top:2px; line-height:1.35; }
+  .pcard.open .pcomp{ display:block; }
+  .pname{ cursor:pointer; }
+  .pplus{ position:absolute; right:6px; bottom:6px; z-index:2; min-width:30px; height:30px; padding:0 4px; border-radius:9px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(17px*var(--ts,1)); line-height:1; display:flex; align-items:center; justify-content:center; gap:2px; cursor:pointer; box-shadow:0 1px 5px rgba(11,35,35,0.25); }
+  .pplus.has{ background:#0B5B5D; color:#fff; padding:0; } .pplus.has i{ font-style:normal; display:inline-flex; width:24px; height:28px; align-items:center; justify-content:center; } .pplus.has b{ font-size:calc(12.5px*var(--ts,1)); min-width:14px; text-align:center; }
   .poster{ position:relative; overflow:hidden; border-radius:22px; margin-top:16px; padding:22px 16px 18px; color:#FBF1E1; text-align:center; background:linear-gradient(170deg, #0A0F24 0%, #111B3F 100%); border:1.5px solid rgba(245,166,35,0.45); }
   .poster::before{ content:""; position:absolute; width:30px; height:84px; top:92px; right:-4px; border-radius:15px; background:linear-gradient(#F27B54 50%, #FBF1E1 50%); transform:rotate(35deg); opacity:0.3; }
   .poster::after{ content:""; position:absolute; width:78px; height:78px; border-radius:50%; bottom:70px; left:-30px; background:#FBF1E1; opacity:0.1; }
@@ -421,6 +425,9 @@
   .locpage.on{ display:block; }
   .lp-view{ display:none; max-width:480px; margin:0 auto; }
   .lp-view.on{ display:block; }
+  .lp-ico{ flex:none; width:40px; height:40px; border:none; background:transparent; color:var(--teal-deep); display:flex; align-items:center; justify-content:center; border-radius:50%; cursor:pointer; padding:0; }
+  .lp-ico:active{ background:var(--paper); } .lp-send{ color:#19874C; }
+  #cartPage .lp-title{ flex:1; }
   .lp-bar{ display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--white); border-bottom:1px solid rgba(11,35,35,0.1); position:-webkit-sticky; position:sticky; top:0; z-index:2; }
   .lp-back{ flex:0 0 40px; width:40px; height:40px; border-radius:50%; border:none; background:transparent; color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; }
   .lp-back:focus-visible, .addr-dots:focus-visible, .lp-act:focus-visible, .addr-pick:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
@@ -665,7 +672,8 @@
     .pimg{ margin-bottom:5px; border-radius:8px; }
     .pheart{ width:26px; height:26px; top:4px; right:4px; } .pheart svg{ width:14px; height:14px; }
     .pname{ font-size:calc(11px*var(--ts,1)); min-height:30px; line-height:1.25; }
-    .pcomp{ font-size:calc(9.5px*var(--ts,1)); max-height:24px; }
+    .pcomp{ font-size:calc(9.5px*var(--ts,1)); }
+    .pplus{ right:4px; bottom:4px; min-width:26px; height:26px; } .pplus.has i{ width:20px; height:24px; }
     .psz-l{ font-size:calc(9.5px*var(--ts,1)); }
     .psz button{ min-width:34px; padding:4px 6px; font-size:calc(10px*var(--ts,1)); }
     .psz button.on{ padding:3px 5px; }
@@ -937,7 +945,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="locpage" id="cartPage" role="dialog" aria-modal="true" aria-label="Your Cart" aria-hidden="true">
   <div class="lp-view on">
-    <div class="lp-bar"><button type="button" class="lp-back" onclick="closeCart()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2></div>
+    <div class="lp-bar"><button type="button" class="lp-back" onclick="closeCart()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2><button type="button" class="lp-ico" onclick="openLoc()" aria-label="Delivery location"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><button type="button" class="lp-ico lp-send" onclick="sendRequest()" aria-label="Send via WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
     <div class="lp-body">
       <div class="cart-addr" id="cartAddr"></div>
       <button type="button" class="cart-saveall" id="cartSaveAll" onclick="openSave(-1)" style="display:none">Save all to a list</button>
@@ -1929,8 +1937,6 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
             <div class="rname">${escapeHTML(it.name)}${isRxItem(it) ? RX_MARK : ''}${MARK_HTML[itemMark(it)] || ''} <span style="color:#5C7676; font-weight:600;">&times;${it.qty || 1}</span></div>
             ${it.pack ? `<div class="rpack">${escapeHTML(it.pack)}</div>` : ''}
             ${it.swFrom ? `<div class="rpack">Instead of ${escapeHTML(it.swFrom)}</div>` : ''}
-            ${it.composition ? `<div class="ci-composition">Contains: ${escapeHTML(it.composition)}</div>` : ''}
-            ${it.manufacturer ? `<div class="ci-mfr">${escapeHTML(it.manufacturer)}</div>` : ''}
             <button type="button" class="save-link" onclick="moveToLater(${i})">Buy later</button><button type="button" class="save-link" onclick="openSave(${i})">Save to list</button>
           </div>
           <div class="req-act"><div class="qty"><button type="button" onclick="changeQty(${i},-1)" aria-label="Decrease quantity">&minus;</button><span>${it.qty || 1}</span><button type="button" onclick="changeQty(${i},1)" aria-label="Increase quantity">+</button></div><button onclick="removeRequest(${i})">Remove</button></div>
@@ -2047,8 +2053,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     return '<div class="pcard">'
       + '<div class="pimg"><div class="ph" aria-hidden="true">' + shopEmoji(p.cat) + '</div>'
       + '<button type="button" class="pheart" data-h="' + escapeHTML(p.id) + '" aria-pressed="false" aria-label="Save ' + escapeHTML(p.name) + ' to Buy later" onclick="shopHeart(\'' + escapeHTML(p.id) + '\')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>'
+      + '<button type="button" class="pplus" data-pl="' + escapeHTML(p.id) + '"></button>'
       + '<img src="images/shop/' + escapeHTML(p.id) + '.jpg" data-id="' + escapeHTML(p.id) + '" alt="' + escapeHTML(p.name) + '" loading="lazy" onerror="shopImgFail(this)"></div>'
-      + '<div class="pname">' + escapeHTML(p.name) + ((p.rx || p._r) ? RX_MARK : '') + '</div>'
+      + '<div class="pname" role="button" tabindex="0" onclick="pcompTog(this)" onkeydown="if(event.key===\'Enter\')pcompTog(this)">' + escapeHTML(p.name) + ((p.rx || p._r) ? RX_MARK : '') + '</div>'
       + (p._bill && SP_BY_ID[p._bill] && SP_BY_ID[p._bill].pk ? '<div class="ppack">' + escapeHTML(SP_BY_ID[p._bill].pk) + '</div>' : '')
       + ((p._bill ? (SP_BY_ID[p._bill] || {}).c : p._c) ? '<div class="pcomp">' + escapeHTML(p._bill ? SP_BY_ID[p._bill].c : p._c) + '</div>' : '')
       + (p._p && SHOW_PRICES ? '<div class="pprice">ref. ' + fmt(p._p) + '</div>' : '')
@@ -2302,9 +2309,11 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
             + '</div>';
         }
       }
-      h += it
-        ? '<div class="pstep"><button type="button" onclick="shopQty(' + q + ',-1)" aria-label="One less">&minus;</button><span>' + (it.qty || 1) + '</span><button type="button" onclick="shopQty(' + q + ',1)" aria-label="One more">+</button></div>'
-        : '<button type="button" class="padd" onclick="shopQty(' + q + ',1)">Add</button>';
+      const pl = els[k].closest('.pcard') && els[k].closest('.pcard').querySelector('.pplus');
+      if (pl) {
+        if (it) { pl.className = 'pplus has'; pl.innerHTML = '<i role="button" aria-label="One less" onclick="event.stopPropagation();shopQty(' + q + ',-1)">&minus;</i><b>' + (it.qty || 1) + '</b><i role="button" aria-label="One more" onclick="event.stopPropagation();shopQty(' + q + ',1)">+</i>'; pl.removeAttribute('onclick'); pl.setAttribute('aria-label', 'In your list'); }
+        else { pl.className = 'pplus'; pl.textContent = '+'; pl.setAttribute('onclick', 'shopQty(' + q + ',1)'); pl.setAttribute('aria-label', 'Add ' + p.name); }
+      }
       const sc = els[k].querySelector('.psz'), keep = sc ? sc.scrollLeft : 0;
       els[k].innerHTML = h;
       if (p && p.imgs) {   // a size can have its own photo (imgs: {size label: file name without .jpg}); sizes without one use the card photo
@@ -2329,6 +2338,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     shopSync();
   }
 
+  function pcompTog(el){ const c = el.closest('.pcard'); if (c) c.classList.toggle('open'); }
   function shopLaterItem(p){
     const sz = shopSize(p);
     const it = { name: sz ? p.name + ' ' + sz : p.name, pack: '', qty: 1, shopId: p.id };
