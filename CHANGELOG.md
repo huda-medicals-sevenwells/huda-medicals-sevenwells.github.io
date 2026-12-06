@@ -3,6 +3,8 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Heart button on the top-right corner of every product photo: tap saves that item (and size) to the Buy later list, red when saved, tap again removes (Undo offered). Buy later list on the heart page now sits directly under My lists (one shared list).
+
 - Dec 7: Sort and category popups now stay inside the screen (left edge clamped). The All chip (.allchip) is sticky at the left of the category bar while the other chips slide.
 
 - Dec 7: The i note is now a popup (#qaInfo, fixed under the i button); it closes on any tap, scroll or swipe. The search page hides the category bar (body.srch #tabsBar). All chip uses the four-shapes Categories icon (ICON_ALL, also in the category popup); bottom-bar Reorder uses the circular-arrow icon (also in home.html). Reorder now opens its own page (#reorderPage, renderReorder): only previously ordered items as cards with Add, no lists, family members, order info or search history.

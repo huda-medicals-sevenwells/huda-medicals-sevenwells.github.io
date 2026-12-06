@@ -346,6 +346,8 @@
     display:flex; flex-direction:column;
   }
   .pimg{ position:relative; width:100%; padding-top:100%; background:#E9F5F4; border-radius:10px; overflow:hidden; margin-bottom:8px; }
+  .pheart{ position:absolute; top:6px; right:6px; z-index:2; width:30px; height:30px; border-radius:50%; border:none; background:rgba(255,255,255,0.93); color:#0B2323; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 5px rgba(11,35,35,0.25); cursor:pointer; padding:0; }
+  .pheart.on{ color:#C1272D; } .pheart.on svg{ fill:currentColor; }
   .pimg .ph, .pimg img{ position:absolute; top:0; left:0; width:100%; height:100%; }
   .pimg .ph{ display:flex; align-items:center; justify-content:center; font-size:calc(36px*var(--ts,1)); }
   .pimg img{ object-fit:contain; background:#FFFFFF; }
@@ -661,6 +663,7 @@
   @media (max-width: 699px){
     .pcard{ padding:5px; border-radius:11px; }
     .pimg{ margin-bottom:5px; border-radius:8px; }
+    .pheart{ width:26px; height:26px; top:4px; right:4px; } .pheart svg{ width:14px; height:14px; }
     .pname{ font-size:calc(11px*var(--ts,1)); min-height:30px; line-height:1.25; }
     .pcomp{ font-size:calc(9.5px*var(--ts,1)); max-height:24px; }
     .psz-l{ font-size:calc(9.5px*var(--ts,1)); }
@@ -826,11 +829,11 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="lp-view on" id="favMain">
     <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Lists &amp; frequent items</h2></div>
     <div class="lp-body">
-  <div id="laterWrap"></div>
   <div id="lastOrderCard"></div>
   <div class="lists-head"><h3 class="sec-h" style="margin:0">My lists</h3><button type="button" class="lists-new" onclick="newListFromPage()">+ New list</button></div>
   <p class="freq-note" id="listsNote">Save regular medicines under a name like Father or Mother, then add the whole list to your cart in one tap. Saved only on this phone.</p>
   <div id="listsWrap"></div>
+  <div id="laterWrap"></div>
   <h3 class="sec-h" id="freqMineH">Your previous orders</h3>
   <p class="freq-note" id="freqNote">Your own earlier orders, saved only on this phone. Tap Add to put one on your request list.</p>
   <div id="freqList"></div>
@@ -2043,6 +2046,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function shopCard(p){
     return '<div class="pcard">'
       + '<div class="pimg"><div class="ph" aria-hidden="true">' + shopEmoji(p.cat) + '</div>'
+      + '<button type="button" class="pheart" data-h="' + escapeHTML(p.id) + '" aria-pressed="false" aria-label="Save ' + escapeHTML(p.name) + ' to Buy later" onclick="shopHeart(\'' + escapeHTML(p.id) + '\')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>'
       + '<img src="images/shop/' + escapeHTML(p.id) + '.jpg" data-id="' + escapeHTML(p.id) + '" alt="' + escapeHTML(p.name) + '" loading="lazy" onerror="shopImgFail(this)"></div>'
       + '<div class="pname">' + escapeHTML(p.name) + ((p.rx || p._r) ? RX_MARK : '') + '</div>'
       + (p._bill && SP_BY_ID[p._bill] && SP_BY_ID[p._bill].pk ? '<div class="ppack">' + escapeHTML(SP_BY_ID[p._bill].pk) + '</div>' : '')
@@ -2270,6 +2274,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     return items.findIndex(x => x.shopId === id && shopFixSize(p, x.size || d) === size);   // an item saved before sizes existed counts as the usual size
   }
   function shopSync(){
+    paintHearts();
     const els = document.querySelectorAll('[data-ctl]');
     for (let k = 0; k < els.length; k++) {
       const id = els[k].getAttribute('data-ctl');
@@ -2322,6 +2327,41 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     n = +n; if (!p || !p.sizes || !p.sizes[n]) return;
     shopSel[id] = p.sizes[n];
     shopSync();
+  }
+
+  function shopLaterItem(p){
+    const sz = shopSize(p);
+    const it = { name: sz ? p.name + ' ' + sz : p.name, pack: '', qty: 1, shopId: p.id };
+    if (sz) it.size = sz;
+    const spx = shopSpecial(p, sz);
+    if (spx) { it.bid = spx.id; if (spx.m) it.manufacturer = spx.m; }
+    const isDef = !sz || sz === p.def;
+    if (p._c && isDef) it.composition = p._c;
+    if (p._m) it.manufacturer = p._m;
+    if (p._p && isDef) it.p = p._p;
+    return it;
+  }
+  // Heart on a shop card: saves the shown size to the one Buy later list (tap again to remove)
+  function paintHearts(){
+    try {
+      document.querySelectorAll('.pheart').forEach(function(b){
+        const p = shopProducts.find(x => x.id === b.getAttribute('data-h')); if (!p) return;
+        const k = itemKey(shopLaterItem(p)), on = later.some(x => itemKey(x) === k);
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    } catch (e) {}
+  }
+  function shopHeart(id){
+    const p = shopProducts.find(x => x.id === id); if (!p) return;
+    const it = shopLaterItem(p), k = itemKey(it), j = later.findIndex(x => itemKey(x) === k);
+    if (j >= 0) {
+      const x = later[j]; later.splice(j, 1); persistLater(); renderLater();
+      toast('Removed from Buy later', function(){ later.splice(Math.min(j, later.length), 0, x); persistLater(); renderLater(); });
+      return;
+    }
+    later.unshift(copyItem(it)); if (later.length > MAX_LATER) later.length = MAX_LATER;
+    persistLater(); renderLater();
+    toast('Saved to Buy later', function(){ const j2 = later.findIndex(x => itemKey(x) === k); if (j2 >= 0) later.splice(j2, 1); persistLater(); renderLater(); });
   }
 
   function shopQty(id, d){
@@ -3471,6 +3511,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function renderLater(){
     const h = laterHTML();
     ['laterWrap', 'laterCart'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = h; });
+    paintHearts();
   }
   function moveToLater(i){
     const it = items[i]; if (!it) return;
