@@ -106,6 +106,7 @@
   body{ padding-bottom:calc(64px + env(safe-area-inset-bottom,0px)); }
   .botnav{ position:fixed; left:0; right:0; bottom:0; z-index:120; background:var(--white); border-top:1px solid rgba(11,35,35,0.1); padding-bottom:env(safe-area-inset-bottom,0px); }
   .navrow{ display:flex; align-items:center; max-width:480px; margin:0 auto; padding:6px 6px; }
+  .nav-em{ font-size:20px; line-height:1; display:block; height:24px; }
   .nav-btn{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--ink); text-decoration:none; padding:8px 0; margin:0 3px; border-radius:24px; }
   .nav-btn svg{ width:28px; height:28px; }
   .nav-btn span{ display:none; }
@@ -378,7 +379,7 @@
 
 <div class="botnav" id="botNav">
   <div class="navrow">
-    <a class="nav-btn" href="index.html?sort=1" aria-label="Sort the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span>Sort</span></a>
+    <a class="nav-btn" href="index.html?fav=1" aria-label="Reorder: my previous orders"><span class="nav-em" aria-hidden="true">♻️</span><span>Reorder</span></a>
     <a class="nav-btn" href="#contact" onclick="openSV('contact'); return false;" aria-label="Call or WhatsApp the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Send</span></a>
     <a class="nav-btn" href="index.html" aria-label="Home: show all items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></a>
     <a class="nav-btn" href="index.html?search=1" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></a>

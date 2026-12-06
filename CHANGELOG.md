@@ -3,6 +3,8 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 7: All chip back at the start of the category bar. Sort button (#gridSort) beside the i button (opens the sort popup under it). Bottom bar: Sort replaced by Reorder (recycle icon, #reorderNavBtn, opens My lists page with previous orders; home.html links to index.html?fav=1). Recent searches and previously ordered items are a section at the top of the search page (#recentSec), not a popup. Search results show a category tag (shop category, Surgical items or Ayush) when known (catOfRec). "You may also need" (#relCart in the cart, #relSearch on the search page): up to 6 shop items from the same category as what is in the cart or selected; automatic, only for items whose category is a shop category.
+
 - Dec 7: Install bar (#instBar) shows on every visit to the page until the app is installed (Android one tap via the browser prompt; iPhone opens the steps guide); the x hides it only until the page is reloaded. Location is no longer asked when the page opens; it is asked once per visit when the cart opens and no address is saved (and delivery, not pickup, is chosen).
 
 - Dec 6: Size, strength and form choices are a dropdown whenever a card has 2 or more options (no more buttons); the label above shows only Form / Size / Strength / size, without repeating the chosen value.
