@@ -3,6 +3,9 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Heart page now has four buttons on top: Last order, My lists (with Buy later), Frequent (previous orders and Frequently bought), Suggested (items related to your last order, lists, frequent and Buy later items that you have not ordered or saved, plus season picks: winter now). Each shows only its own content.
+- Cart has two tabs: Your cart and You may need (rows look like cart rows, with + / quantity). The old You may need box in the cart is removed.
+
 - Product cards shorter: the Add button is gone; a + sits at the bottom-right of each photo (becomes - n + once added). Composition shows only after tapping the product name. Cart items no longer show composition or maker. Cart header has Location and Send (WhatsApp) icons at the top right.
 
 - Heart button on the top-right corner of every product photo: tap saves that item (and size) to the Buy later list, red when saved, tap again removes (Undo offered). Buy later list on the heart page now sits directly under My lists (one shared list).

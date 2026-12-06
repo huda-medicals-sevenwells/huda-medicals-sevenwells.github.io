@@ -428,6 +428,10 @@
   .lp-ico{ flex:none; width:40px; height:40px; border:none; background:transparent; color:var(--teal-deep); display:flex; align-items:center; justify-content:center; border-radius:50%; cursor:pointer; padding:0; }
   .lp-ico:active{ background:var(--paper); } .lp-send{ color:#19874C; }
   #cartPage .lp-title{ flex:1; }
+  .subtabs{ display:flex; gap:5px; overflow-x:auto; padding:2px 0 12px; scrollbar-width:none; } .subtabs::-webkit-scrollbar{ display:none; }
+  .subtabs button{ flex:1 1 auto; padding:8px 10px; border-radius:999px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; white-space:nowrap; }
+  #cartTabs button{ flex:1 1 0; }
+  .subtabs button.on{ background:#0B5B5D; color:#fff; }
   .lp-bar{ display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--white); border-bottom:1px solid rgba(11,35,35,0.1); position:-webkit-sticky; position:sticky; top:0; z-index:2; }
   .lp-back{ flex:0 0 40px; width:40px; height:40px; border-radius:50%; border:none; background:transparent; color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; }
   .lp-back:focus-visible, .addr-dots:focus-visible, .lp-act:focus-visible, .addr-pick:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
@@ -837,17 +841,23 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="lp-view on" id="favMain">
     <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Lists &amp; frequent items</h2></div>
     <div class="lp-body">
-  <div id="lastOrderCard"></div>
+  <div class="subtabs" id="favTabs" role="tablist" aria-label="Lists and frequent items"><button type="button" role="tab" data-t="last" onclick="favTab('last')">Last order</button><button type="button" role="tab" data-t="lists" onclick="favTab('lists')">My lists</button><button type="button" role="tab" data-t="freq" onclick="favTab('freq')">Frequent</button><button type="button" role="tab" data-t="sug" onclick="favTab('sug')">Suggested</button></div>
+  <div id="favT-last"><div id="lastOrderCard"></div><p class="empty-note" id="lastEmpty" style="display:none">Your last order will show here.</p></div>
+  <div id="favT-lists" style="display:none">
   <div class="lists-head"><h3 class="sec-h" style="margin:0">My lists</h3><button type="button" class="lists-new" onclick="newListFromPage()">+ New list</button></div>
   <p class="freq-note" id="listsNote">Save regular medicines under a name like Father or Mother, then add the whole list to your cart in one tap. Saved only on this phone.</p>
   <div id="listsWrap"></div>
   <div id="laterWrap"></div>
+  </div>
+  <div id="favT-freq" style="display:none">
   <h3 class="sec-h" id="freqMineH">Your previous orders</h3>
   <p class="freq-note" id="freqNote">Your own earlier orders, saved only on this phone. Tap Add to put one on your request list.</p>
   <div id="freqList"></div>
   <div class="add-card" id="freqEmptyCard"><p class="empty-note" id="freqEmpty"></p></div>
   <button type="button" class="freq-clear" id="freqClear" onclick="clearHistory()">Clear saved orders</button>
   <div id="freqWrap"><h3 class="sec-h">Frequently bought</h3><div class="pgrid" id="freqRow"></div></div>
+  </div>
+  <div id="favT-sug" style="display:none"><h3 class="sec-h">Suggested for you</h3><p class="freq-note">Related to your orders, lists and frequent items, plus picks for this season. Not yet ordered or saved by you.</p><div id="sugList"></div></div>
     </div>
   </div>
 
@@ -947,10 +957,11 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="lp-view on">
     <div class="lp-bar"><button type="button" class="lp-back" onclick="closeCart()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2><button type="button" class="lp-ico" onclick="openLoc()" aria-label="Delivery location"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><button type="button" class="lp-ico lp-send" onclick="sendRequest()" aria-label="Send via WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
     <div class="lp-body">
+      <div class="subtabs" id="cartTabs" role="tablist" aria-label="Cart"><button type="button" role="tab" data-t="cart" onclick="cartTab('cart')">Your cart</button><button type="button" role="tab" data-t="need" onclick="cartTab('need')">You may need</button></div>
+      <div id="cartMain">
       <div class="cart-addr" id="cartAddr"></div>
       <button type="button" class="cart-saveall" id="cartSaveAll" onclick="openSave(-1)" style="display:none">Save all to a list</button>
       <div id="listWrap"><p class="empty-note">Nothing added yet.</p></div>
-      <div class="rel-box" id="relCart"></div>
       <div class="cart-note" id="cartFulfil" style="display:none">
         <label class="fm-lbl" style="margin-top:0">How do you want it?</label>
         <div class="fm-chips ts-chips" role="group" aria-label="Home delivery or pick up"><button type="button" class="fm-chip" id="fu-delivery" onclick="setFulfil('delivery')" aria-pressed="true">Home delivery</button><button type="button" class="fm-chip" id="fu-pickup" onclick="setFulfil('pickup')" aria-pressed="false">Pick up at shop</button></div>
@@ -984,6 +995,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       <a class="cart-call" href="tel:+919962269992"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.19a2 2 0 0 1 2.11-.45c.84.29 1.72.5 2.62.62A2 2 0 0 1 22 16.92z"/></svg>Prefer to talk? Call 9962 269 992</a>
       <div id="laterCart"></div>
       <p class="rx-note" id="cartRxNote" style="margin-top:18px"><span class="rx-mark">Rx</span> Items marked Rx need a valid prescription. Send it in the WhatsApp chat so the medicine is ready for home delivery or store pickup.</p>
+      </div>
+      <div id="cartNeed" style="display:none"></div>
     </div>
   </div>
 </div>
@@ -1517,13 +1530,92 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       + list.map(p => '<div class="rc-card"><div class="nm">' + escapeHTML(p.name) + '</div><button type="button" class="rc-plus" aria-label="Add ' + escapeHTML(p.name) + '" onclick="relAdd(\'' + escapeHTML(p.id) + '\')">+</button></div>').join('') + '</div>';
   }
   function relAdd(id){ shopQty(id, 1); }
-  function renderRel(){
-    const c = document.getElementById('relCart');
-    if (c) {
-      const cats = []; items.forEach(it => { const k = shopCatOfItem(it); if (k && cats.indexOf(k) < 0) cats.push(k); });
-      const l = items.length ? relatedFor(cats, [], 6) : [];
-      c.innerHTML = l.length ? relHTML(l) : ''; c.classList.toggle('show', l.length > 0);
+
+  // ---- Suggestions (heart page Suggested tab and cart You may need tab) ----
+  function seasonPick(){
+    const m = new Date().getMonth();
+    if (m === 11 || m <= 1) return { cats: ['Cold & cough', 'Skin care', 'Vitamins & energy', 'Fever'], label: 'Winter pick' };
+    if (m <= 4) return { cats: ['Digestion', 'Skin care', 'Vitamins & energy', 'Fever'], label: 'Summer pick' };
+    if (m <= 8) return { cats: ['Fever', 'Cold & cough', 'Digestion', 'First aid'], label: 'Monsoon pick' };
+    return { cats: ['Fever', 'Cold & cough', 'Vitamins & energy', 'Skin care'], label: 'Seasonal pick' };
+  }
+  function sugBuild(sources, ownedIds, max){
+    const out = [], seen = {};
+    function add(p, why){ if (!p || seen[p.id] || ownedIds[p.id]) return; seen[p.id] = 1; out.push({ p: p, why: why }); }
+    sources.forEach(function(src){
+      const cats = [];
+      src.items.forEach(function(it){ const k = shopCatOfItem(it); if (k && cats.indexOf(k) < 0) cats.push(k); });
+      cats.forEach(function(c){
+        shopProducts.filter(p => p.cat === c && !ownedIds[p.id]).sort((a, b) => (b.freq ? 1 : 0) - (a.freq ? 1 : 0)).slice(0, 3).forEach(p => add(p, 'Goes with ' + src.label));
+      });
+    });
+    const se = seasonPick();
+    se.cats.forEach(function(c){
+      shopProducts.filter(p => p.cat === c && !ownedIds[p.id]).sort((a, b) => (b.freq ? 1 : 0) - (a.freq ? 1 : 0)).slice(0, 3).forEach(p => add(p, se.label));
+    });
+    return out.slice(0, max || 12);
+  }
+  function sugRowsCart(list){
+    return list.map(function(r){
+      const p = r.p, sz = shopSize(p), j = shopFind(p.id, sz), q = "'" + p.id + "'";
+      const ctl = j >= 0
+        ? '<div class="qty"><button type="button" onclick="shopQty(' + q + ',-1)" aria-label="Decrease quantity">&minus;</button><span>' + (items[j].qty || 1) + '</span><button type="button" onclick="shopQty(' + q + ',1)" aria-label="Increase quantity">+</button></div>'
+        : '<div class="qty"><button type="button" onclick="shopQty(' + q + ',1)" aria-label="Add ' + escapeHTML(p.name) + '">+</button></div>';
+      return '<div class="req-row"><div><div class="rname">' + escapeHTML(p.name) + (sz ? ' ' + escapeHTML(sz) : '') + ((p.rx || p._r) ? RX_MARK : '') + '</div><div class="rpack">' + escapeHTML(r.why) + '</div></div><div class="req-act">' + ctl + '</div></div>';
+    }).join('');
+  }
+  function sugRows(list){
+    return list.map(function(r){
+      const p = r.p, sz = shopSize(p), j = shopFind(p.id, sz), q = "'" + p.id + "'";
+      const ctl = j >= 0
+        ? '<div class="pstep"><button type="button" onclick="shopQty(' + q + ',-1)" aria-label="One less">&minus;</button><span>' + (items[j].qty || 1) + '</span><button type="button" onclick="shopQty(' + q + ',1)" aria-label="One more">+</button></div>'
+        : '<button type="button" class="padd" onclick="shopQty(' + q + ',1)">Add</button>';
+      return '<div class="freq-row"><div class="freq-info"><div class="rname">' + escapeHTML(p.name) + (sz ? ' ' + escapeHTML(sz) : '') + ((p.rx || p._r) ? RX_MARK : '') + '</div><div class="rpack">' + escapeHTML(r.why) + '</div></div><div class="freq-ctl">' + ctl + '</div></div>';
+    }).join('');
+  }
+  function sugOwned(withHistory){
+    const o = {};
+    items.forEach(x => { if (x.shopId) o[x.shopId] = 1; });
+    if (withHistory) {
+      later.forEach(x => { if (x.shopId) o[x.shopId] = 1; });
+      orderHist.forEach(x => { if (x.shopId) o[x.shopId] = 1; });
+      lists.forEach(l => (l.items || []).forEach(x => { if (x && x.shopId) o[x.shopId] = 1; }));
     }
+    return o;
+  }
+  function renderSug(){
+    const el = document.getElementById('sugList');
+    if (el && shopProducts.length) {
+      const lo = lastOrder(), flat = [];
+      lists.forEach(l => (l.items || []).forEach(x => flat.push(x)));
+      const src = [{ label: 'your last order', items: lo ? lo.list : [] }, { label: 'your lists', items: flat }, { label: 'your frequent items', items: orderHist }, { label: 'your Buy later items', items: later }];
+      el.innerHTML = sugRows(sugBuild(src, sugOwned(true), 14));
+    }
+    const nd = document.getElementById('cartNeed');
+    if (nd && shopProducts.length) {
+      const l = sugBuild([{ label: 'your cart', items: items }], sugOwned(false), 14);
+      nd.innerHTML = '<p class="freq-note" style="margin-top:0">Related to what is in your cart, plus picks for this season.</p>' + (l.length ? sugRowsCart(l) : '<p class="empty-note">Nothing to suggest right now.</p>');
+    }
+  }
+  let favT = 'last', cartT = 'cart';
+  function favTab(t){
+    favT = t;
+    ['last', 'lists', 'freq', 'sug'].forEach(k => { const e = document.getElementById('favT-' + k); if (e) e.style.display = k === t ? '' : 'none'; });
+    document.querySelectorAll('#favTabs button').forEach(b => { const on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    if (t === 'sug') renderSug();
+    const pg = document.getElementById('favPage'); if (pg) pg.scrollTop = 0;
+  }
+  function cartTab(t){
+    cartT = t;
+    document.getElementById('cartMain').style.display = t === 'cart' ? '' : 'none';
+    document.getElementById('cartNeed').style.display = t === 'need' ? '' : 'none';
+    document.querySelectorAll('#cartTabs button').forEach(b => { const on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    if (t === 'need') renderSug();
+    const pg = document.getElementById('cartPage'); if (pg) pg.scrollTop = 0;
+  }
+
+  function renderRel(){
+    renderSug();
     const sb = document.getElementById('relSearch');
     if (sb) {
       const k = selectedProduct ? catOfRec(selectedProduct) : '';
@@ -2425,7 +2517,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (cartOpen || locOpen) return;
     cartFocus = document.activeElement; cartOpen = true;
     const pg = document.getElementById('cartPage'); pg.classList.add('on'); pg.setAttribute('aria-hidden', 'false');
-    setBackground(true); pg.scrollTop = 0;
+    setBackground(true); pg.scrollTop = 0; cartTab('cart');
     try { history.pushState({ hudaCart: 1 }, ''); } catch (e) {}
     document.querySelector('#cartPage .lp-back').focus();
     if (!addrSel && gpsState === 'idle' && getFulfil() !== 'pickup') requestLocation(false);   // location is asked when the cart opens, only if no address is saved
@@ -2448,7 +2540,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function openSub(id){
     if (subOpen || cartOpen || locOpen) return;
     subFocus = document.activeElement; subOpen = id;
-    if (id === 'fav') showFavView('main');
+    if (id === 'fav') { showFavView('main'); favTab(lastOrder() ? 'last' : 'lists'); }
     if (id === 'profile') renderProfile();
     const pg = document.getElementById(id + 'Page'); pg.classList.add('on'); pg.setAttribute('aria-hidden', 'false');
     setBackground(true); pg.scrollTop = 0;
@@ -3495,6 +3587,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const el = document.getElementById('lastOrderCard'); if (!el) return;
     const lo = lastOrder();
     el.innerHTML = lo ? '<div class="list-card">' + lastOrderBlock(lo) + '</div>' : '';
+    const le = document.getElementById('lastEmpty'); if (le) le.style.display = lo ? 'none' : '';
   }
 
   // ---- Buy later: items moved out of the cart, kept on this phone so they can be added back in one tap ----
