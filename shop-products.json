@@ -61,4 +61,5 @@
 {"id":"cadbury-dairy-milk","name":"Cadbury Dairy Milk","cat":"Daily needs","ref":"","fmcg":true},
 {"id":"durex-extra-safe-condoms","name":"Durex Extra Safe Condoms","cat":"Daily needs","ref":"","sizes":["3's","10's"],"def":"3's","fmcg":true},
 {"id":"ab-cotton","name":"AB Cotton","cat":"First aid","ref":"","sizes":["S","M"],"def":"S","fmcg":true},
-{"id":"biocetamol-syrup","name":"Biocetamol Syrup","cat":"Fever","ref":"","sizes":["125 mg","250 mg (DS)"],"def":"250 mg (DS)","imgs":{"125 mg":"biocetamol-syrup-125"}}]
+{"id":"biocetamol-syrup","name":"Biocetamol Syrup","cat":"Fever","ref":"","sizes":["125 mg","250 mg (DS)"],"def":"250 mg (DS)","imgs":{"125 mg":"biocetamol-syrup-125"}},
+{"id":"omnigel-spray","name":"Omnigel Spray","cat":"Pain relief","ref":"Omnigel Spray 20gm","sizes":["20 gm","35 gm","55 gm","75 gm"],"def":"20 gm"}]
