@@ -3,6 +3,8 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 6: Size/strength and form choices show as a dropdown (.psel) when a card has more than 2 options; 2 or fewer stay as buttons.
+
 - Dec 6: Filter button removed from the category bar. The All items / category heading (#gridTitle, with a small arrow) now opens the category popup (openCats).
 
 - Dec 6: "Quick add - popular items" heading removed. The i button now sits next to the All items / category heading (#gridBar), which stays under the category bar while scrolling (sticky, --tabs-h).

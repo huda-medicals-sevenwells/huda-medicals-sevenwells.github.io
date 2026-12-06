@@ -395,6 +395,8 @@
   .psz{ display:flex; gap:5px; overflow-x:auto; margin:0 -8px 8px 0; padding:1px 8px 2px 1px; scrollbar-width:none; }
   .psz::-webkit-scrollbar{ display:none; }
   .psz button{ flex:0 0 auto; min-width:44px; padding:6px 8px; border-radius:8px; border:1px solid #9DB3B3; background:var(--white); color:var(--ink); font-family:'Inter',sans-serif; font-weight:600; font-size:calc(11px*var(--ts,1)); cursor:pointer; white-space:nowrap; }
+  .psz .psel{ width:100%; min-width:0; padding:6px 22px 6px 8px; border-radius:8px; border:1.5px solid var(--teal-deep); background:var(--white); color:var(--teal-deep); font-family:'Inter',sans-serif; font-weight:600; font-size:calc(11px*var(--ts,1)); }
+  .psz:has(.psel){ overflow:visible; padding-right:0; margin-right:0; }
   .psz button.on{ border:2px solid var(--teal-deep); padding:5px 7px; background:#E6F3F2; color:var(--teal-deep); }
   .padd{
     width:100%; padding:8px; border-radius:10px; border:1.5px solid var(--teal-deep); background:var(--white);
@@ -644,6 +646,7 @@
     .psz-l{ font-size:calc(9.5px*var(--ts,1)); }
     .psz button{ min-width:34px; padding:4px 6px; font-size:calc(10px*var(--ts,1)); }
     .psz button.on{ padding:3px 5px; }
+    .psz .psel{ padding:5px 16px 5px 5px; font-size:calc(10px*var(--ts,1)); }
     .padd{ padding:6px 4px; font-size:calc(11px*var(--ts,1)); }
     .pstep button{ width:26px; }
     .pprice{ font-size:calc(10px*var(--ts,1)); }
@@ -2180,13 +2183,17 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         if (p.forms) {
           const fm = shopFormOf(p, sz);
           h += '<div class="psz-l">Form: <b>' + escapeHTML(fm.f) + '</b></div><div class="psz" role="group" aria-label="Choose form">'
-            + p.forms.map((f, n) => '<button type="button" class="' + (f === fm ? 'on' : '') + '" aria-pressed="' + (f === fm) + '" onclick="shopPickForm(' + q + ',' + n + ')">' + escapeHTML(f.f) + '</button>').join('') + '</div>';
+            + (p.forms.length > 2
+              ? '<select class="psel" aria-label="Choose form" onchange="shopPickForm(' + q + ',this.value)">' + p.forms.map((f, n) => '<option value="' + n + '"' + (f === fm ? ' selected' : '') + '>' + escapeHTML(f.f) + '</option>').join('') + '</select></div>'
+              : p.forms.map((f, n) => '<button type="button" class="' + (f === fm ? 'on' : '') + '" aria-pressed="' + (f === fm) + '" onclick="shopPickForm(' + q + ',' + n + ')">' + escapeHTML(f.f) + '</button>').join('') + '</div>');
           list = (fm.sizes && fm.sizes.length) ? fm.sizes.map(v => shopLabel(fm, v)) : []; lab = 'Strength / size'; pre = fm.f + ' ';
         }
         if (list.length > 0 || !p.forms) {
           const cur = sz.slice(pre.length);
           h += '<div class="psz-l">' + lab + ': <b>' + escapeHTML(cur) + '</b></div><div class="psz" role="group" aria-label="Choose ' + lab.toLowerCase() + '">'
-            + list.map(v => '<button type="button" class="' + (v === sz ? 'on' : '') + '" aria-pressed="' + (v === sz) + '" onclick="shopPick(' + q + ',' + p.sizes.indexOf(v) + ')">' + escapeHTML(v.slice(pre.length)) + '</button>').join('')
+            + (list.length > 2
+              ? '<select class="psel" aria-label="Choose ' + lab.toLowerCase() + '" onchange="shopPick(' + q + ',this.value)">' + list.map(v => '<option value="' + p.sizes.indexOf(v) + '"' + (v === sz ? ' selected' : '') + '>' + escapeHTML(v.slice(pre.length)) + '</option>').join('') + '</select>'
+              : list.map(v => '<button type="button" class="' + (v === sz ? 'on' : '') + '" aria-pressed="' + (v === sz) + '" onclick="shopPick(' + q + ',' + p.sizes.indexOf(v) + ')">' + escapeHTML(v.slice(pre.length)) + '</button>').join(''))
             + '</div>';
         }
       }
@@ -2205,14 +2212,14 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function shopPickForm(id, n){
     const p = shopProducts.find(x => x.id === id);
-    if (!p || !p.forms || !p.forms[n]) return;
+    n = +n; if (!p || !p.forms || !p.forms[n]) return;
     const f = p.forms[n];
     shopSel[id] = shopLabel(f, f.def || (f.sizes && f.sizes[0]) || '');
     shopSync();
   }
   function shopPick(id, n){
     const p = shopProducts.find(x => x.id === id);
-    if (!p || !p.sizes || !p.sizes[n]) return;
+    n = +n; if (!p || !p.sizes || !p.sizes[n]) return;
     shopSel[id] = p.sizes[n];
     shopSync();
   }
