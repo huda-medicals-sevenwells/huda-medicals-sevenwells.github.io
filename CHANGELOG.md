@@ -3,6 +3,8 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 7: Install bar (#instBar) shows on every visit to the page until the app is installed (Android one tap via the browser prompt; iPhone opens the steps guide); the x hides it only until the page is reloaded. Location is no longer asked when the page opens; it is asked once per visit when the cart opens and no address is saved (and delivery, not pickup, is chosen).
+
 - Dec 6: Size, strength and form choices are a dropdown whenever a card has 2 or more options (no more buttons); the label above shows only Form / Size / Strength / size, without repeating the chosen value.
 
 - Dec 6: Four Omnigel Spray cards merged into one card Omnigel Spray with a size dropdown (20, 35, 55, 75 gm; shop id omnigel-spray; special items moved from cat to shop+size). No photo yet: add images/shop/omnigel-spray.jpg.
