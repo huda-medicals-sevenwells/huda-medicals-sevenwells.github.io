@@ -3,6 +3,8 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Fixes: the Terms and conditions popup now closes (button, tap outside, phone Back); it was frozen because the page behind is locked. The Rx note moved into it. Tab renamed Lists. The Delete / Buy later / Add to list actions show only on the cart items view, not on the other tabs.
+
 - Cart redesigned: four fixed tabs on top (Deleted, List, Buy later, Suggested). Cart items are a table (select-all box, Items, Qty); ticking shows Delete, Buy later and Add to list under the tabs. Deleted items are kept on the phone and can be restored (key huda_deleted_v1). Opening a tab shows a Cart back button; the phone Back button also returns to the cart items. Save all to a list button removed. Discount and delivery info moved into a Terms and conditions popup at the bottom of the cart.
 
 - Cart and heart-page tabs stay fixed while scrolling. Heart tabs are one row of icons (clock, list, repeat, star) with the tab name shown below. Cart items have checkboxes plus Select all; ticking shows Delete, Save to list and Buy later (Undo on delete). Call button moved to the cart header next to Location and Send. Send asks to confirm before opening WhatsApp. The top-left + upload button and the camera next to search ask before opening WhatsApp. The Send popup in the bottom bar has an Upload Rx button. Home button is now first (left) in the bottom bar.
