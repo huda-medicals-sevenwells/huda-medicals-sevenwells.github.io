@@ -428,12 +428,25 @@
   .lp-ico{ flex:none; width:40px; height:40px; border:none; background:transparent; color:var(--teal-deep); display:flex; align-items:center; justify-content:center; border-radius:50%; cursor:pointer; padding:0; }
   .lp-ico:active{ background:var(--paper); } .lp-send{ color:#19874C; }
   #cartPage .lp-title{ flex:1; }
-  .ptabs{ display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:2px 0 14px; }
+  .ptabs{ display:flex; gap:8px; padding:6px 0 10px; }
+  #favTabs button{ flex:1 1 0; display:flex; align-items:center; justify-content:center; padding:10px 0; }
+  #favTabs button svg{ width:22px; height:22px; }
+  .fav-title{ font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(16px*var(--ts,1)); margin:4px 2px 10px; }
   .ptabs button{ padding:11px 8px; border-radius:12px; border:1.5px solid #CFE3E3; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); cursor:pointer; text-align:center; }
   .ptabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#fff; }
-  #cartTabs{ display:flex; gap:0; padding:4px; margin-bottom:14px; background:#E3F0F0; border-radius:14px; }
+  .ptabs, #cartTabs{ position:-webkit-sticky; position:sticky; top:61px; z-index:2; background:var(--paper); }
+  #cartTabs{ display:flex; gap:0; padding:4px; margin-bottom:14px; box-shadow:0 14px 0 var(--paper); background:#E3F0F0; border-radius:14px; }
   #cartTabs button{ flex:1 1 0; border:none; background:transparent; border-radius:11px; padding:10px 6px; }
   #cartTabs button.on{ background:var(--white); color:#0B5B5D; box-shadow:0 1px 4px rgba(11,35,35,0.18); }
+  .lp-call{ color:#0B5B5D; text-decoration:none; }
+  .ck{ display:flex; align-items:center; gap:8px; cursor:pointer; flex:none; font-weight:600; font-size:calc(13px*var(--ts,1)); }
+  .ck input{ width:20px; height:20px; accent-color:#0B5B5D; margin:0; }
+  .req-row .ri{ flex:1 1 auto; min-width:0; }
+  .selbar{ display:flex; align-items:center; justify-content:space-between; padding:2px 4px 8px; }
+  .selcnt{ font-size:calc(12.5px*var(--ts,1)); color:#5F7878; font-weight:600; }
+  .selact{ display:flex; gap:8px; margin-bottom:10px; }
+  .selact button{ flex:1 1 0; padding:9px 4px; border-radius:10px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; }
+  .selact .sa-del{ border-color:#C1272D; color:#C1272D; }
   .lp-bar{ display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--white); border-bottom:1px solid rgba(11,35,35,0.1); position:-webkit-sticky; position:sticky; top:0; z-index:2; }
   .lp-back{ flex:0 0 40px; width:40px; height:40px; border-radius:50%; border:none; background:transparent; color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; }
   .lp-back:focus-visible, .addr-dots:focus-visible, .lp-act:focus-visible, .addr-pick:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
@@ -578,6 +591,7 @@
   #ctOv{ align-items:flex-end; padding-bottom:calc(var(--bn-h,0px) + 14px); }
   .ct-pop{ display:flex; flex-direction:column; align-items:center; gap:10px; }
   .ct-fab{ display:flex; align-items:center; gap:10px; border:none; border-radius:999px; padding:13px 22px; color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(15px*var(--ts,1)); text-decoration:none; box-shadow:0 10px 24px -6px rgba(11,35,35,0.5); }
+  .ct-up{ background:#0B5B5D; cursor:pointer; }
   .ct-fab svg{ width:22px; height:22px; }
   .ct-call{ background:var(--teal-deep); } .ct-wa{ background:#1FA855; }
   #cpOv{ align-items:flex-start; justify-content:flex-start; }
@@ -818,9 +832,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="botnav" id="botNav">
   <div class="navrow">
+    <button type="button" class="nav-btn home" id="homeBtn" onclick="navGo(goHome)" aria-label="Home: show all items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
     <button type="button" class="nav-btn" id="reorderNavBtn" onclick="navGo(openReorder)" aria-haspopup="dialog" aria-label="Reorder: my previously ordered items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20 3.5v4.4h-4.4"/></svg><span>Reorder</span></button>
     <button type="button" class="nav-btn" id="sendBtn" onclick="navGo(openContact)" aria-label="Call or WhatsApp the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Send</span></button>
-    <button type="button" class="nav-btn home" id="homeBtn" onclick="navGo(goHome)" aria-label="Home: show all items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
     <button type="button" class="nav-btn" id="searchNavBtn" onclick="navGo(focusSearch)" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
     <button type="button" class="nav-btn" id="profNavBtn" onclick="navGo(function(){ openSub('profile'); })" aria-label="My profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profile</span></button>
   </div>
@@ -829,6 +843,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="ct-pop" role="dialog" aria-label="Contact Huda Medicals" onclick="event.stopPropagation()">
     <a class="ct-fab ct-wa" href="https://wa.me/919962269992?text=Hi%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener" onclick="closeContact()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
     <a class="ct-fab ct-call" href="tel:+919962269992" onclick="closeContact()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a>
+    <button type="button" class="ct-fab ct-up" onclick="closeContact(); openPhotoChat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Upload Rx</span></button>
   </div>
 </div>
 <div class="srt-ov" id="cpOv" onclick="closeCats()" aria-hidden="true"><div class="cp-box" id="cpBox" role="dialog" aria-label="Categories" onclick="event.stopPropagation()"></div></div>
@@ -844,7 +859,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="lp-view on" id="favMain">
     <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Lists &amp; frequent items</h2></div>
     <div class="lp-body">
-  <div class="ptabs" id="favTabs" role="tablist" aria-label="Lists and frequent items"><button type="button" role="tab" data-t="last" onclick="favTab('last')">Last order</button><button type="button" role="tab" data-t="lists" onclick="favTab('lists')">My lists</button><button type="button" role="tab" data-t="freq" onclick="favTab('freq')">Frequent</button><button type="button" role="tab" data-t="sug" onclick="favTab('sug')">Suggested</button></div>
+  <div class="ptabs" id="favTabs" role="tablist" aria-label="Lists and frequent items"><button type="button" role="tab" data-t="last" title="Last order" aria-label="Last order" onclick="favTab('last')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><button type="button" role="tab" data-t="lists" title="My lists" aria-label="My lists" onclick="favTab('lists')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg></button><button type="button" role="tab" data-t="freq" title="Frequent" aria-label="Frequent" onclick="favTab('freq')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20 3v5h-5"/></svg></button><button type="button" role="tab" data-t="sug" title="Suggested" aria-label="Suggested" onclick="favTab('sug')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 5.6L20 10l-4.6 3.7L17 20l-5-3.3L7 20l1.6-6.3L4 10l5.9-1.4z"/></svg></button></div>
+  <div class="fav-title" id="favTitle"></div>
   <div id="favT-last"><div id="lastOrderCard"></div><p class="empty-note" id="lastEmpty" style="display:none">Your last order will show here.</p></div>
   <div id="favT-lists" style="display:none">
   <div class="lists-head"><h3 class="sec-h" style="margin:0">My lists</h3><button type="button" class="lists-new" onclick="newListFromPage()">+ New list</button></div>
@@ -860,7 +876,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <button type="button" class="freq-clear" id="freqClear" onclick="clearHistory()">Clear saved orders</button>
   <div id="freqWrap"><h3 class="sec-h">Frequently bought</h3><div class="pgrid" id="freqRow"></div></div>
   </div>
-  <div id="favT-sug" style="display:none"><h3 class="sec-h">Suggested for you</h3><p class="freq-note">Related to your orders, lists and frequent items, plus picks for this season. Not yet ordered or saved by you.</p><div id="sugList"></div></div>
+  <div id="favT-sug" style="display:none"><p class="freq-note">Related to your orders, lists and frequent items, plus picks for this season. Not yet ordered or saved by you.</p><div id="sugList"></div></div>
     </div>
   </div>
 
@@ -958,7 +974,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="locpage" id="cartPage" role="dialog" aria-modal="true" aria-label="Your Cart" aria-hidden="true">
   <div class="lp-view on">
-    <div class="lp-bar"><button type="button" class="lp-back" onclick="closeCart()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2><button type="button" class="lp-ico" onclick="openLoc()" aria-label="Delivery location"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><button type="button" class="lp-ico lp-send" onclick="sendRequest()" aria-label="Send via WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
+    <div class="lp-bar"><button type="button" class="lp-back" onclick="closeCart()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2><button type="button" class="lp-ico" onclick="openLoc()" aria-label="Delivery location"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><a class="lp-ico lp-call" href="tel:+919962269992" aria-label="Call the shop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a><button type="button" class="lp-ico lp-send" onclick="sendRequest()" aria-label="Send via WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
     <div class="lp-body">
       <div class="ptabs" id="cartTabs" role="tablist" aria-label="Cart"><button type="button" role="tab" data-t="cart" onclick="cartTab('cart')">Your cart</button><button type="button" role="tab" data-t="need" onclick="cartTab('need')">You may need</button></div>
       <div id="cartMain">
@@ -995,7 +1011,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       <div class="cart-hint" id="cartHint" style="display:none"></div>
       <button type="button" class="cart-send" id="cartSend" onclick="sendRequest()" style="display:none"><svg width="17" height="17" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.32A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> Send via WhatsApp</button>
       <p class="cart-priv" id="cartPriv" style="display:none">Sending opens WhatsApp with your list and, if you added them, your name, phone and delivery address. Your lists, addresses and past orders stay only on this phone. <a href="privacy.html" style="color:#0B5B5D; font-weight:600;">Privacy policy</a></p>
-      <a class="cart-call" href="tel:+919962269992"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.19a2 2 0 0 1 2.11-.45c.84.29 1.72.5 2.62.62A2 2 0 0 1 22 16.92z"/></svg>Prefer to talk? Call 9962 269 992</a>
+      
       <div id="laterCart"></div>
       <p class="rx-note" id="cartRxNote" style="margin-top:18px"><span class="rx-mark">Rx</span> Items marked Rx need a valid prescription. Send it in the WhatsApp chat so the medicine is ready for home delivery or store pickup.</p>
       </div>
@@ -1292,6 +1308,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // Photo: opens the phone's share menu with the picked photo, so the customer chooses WhatsApp and the Huda chat.
   // camera button: opens the Huda WhatsApp chat, where the customer attaches the photo with the paperclip
   function openPhotoChat(){
+    if (!askOK('Open WhatsApp to send a photo?')) return;
     const t = 'Hi, I am sending a photo of my prescription or product.';
     window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
   }
@@ -1611,6 +1628,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     favT = t;
     ['last', 'lists', 'freq', 'sug'].forEach(k => { const e = document.getElementById('favT-' + k); if (e) e.style.display = k === t ? '' : 'none'; });
     document.querySelectorAll('#favTabs button').forEach(b => { const on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    const ft = document.getElementById('favTitle'); if (ft) { ft.textContent = ({ last: 'Last order', lists: 'My lists', freq: 'Frequent', sug: 'Suggested' })[t]; ft.style.display = t === 'lists' ? 'none' : ''; }
     if (t === 'sug') { const e = document.getElementById('sugList'); if (e) e.removeAttribute('data-built'); renderSug(); }
     const pg = document.getElementById('favPage'); if (pg) pg.scrollTop = 0;
   }
@@ -1957,6 +1975,25 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       + '</span>';
   }
 
+  const cartSel = new Set();
+  function cartToggle(i){ const it = items[i]; if (!it) return; if (cartSel.has(it)) cartSel.delete(it); else cartSel.add(it); render(); }
+  function cartAll(){ if (cartSel.size === items.length) cartSel.clear(); else items.forEach(x => cartSel.add(x)); render(); }
+  function cartDelSel(){
+    const gone = [];
+    items.forEach((x, i) => { if (cartSel.has(x)) gone.push({ x: x, i: i }); });
+    if (!gone.length) return;
+    for (let k = gone.length - 1; k >= 0; k--) items.splice(gone[k].i, 1);
+    cartSel.clear(); render();
+    toast(gone.length === 1 ? 'Item deleted' : gone.length + ' items deleted', function(){ gone.forEach(g => items.splice(Math.min(g.i, items.length), 0, g.x)); render(); });
+  }
+  function cartLaterSel(){
+    const mv = items.filter(x => cartSel.has(x)); if (!mv.length) return;
+    mv.forEach(it => { const k = itemKey(it), j = later.findIndex(x => itemKey(x) === k); if (j >= 0) later.splice(j, 1); later.unshift(copyItem(it)); items.splice(items.indexOf(it), 1); });
+    if (later.length > MAX_LATER) later.length = MAX_LATER;
+    cartSel.clear(); persistLater(); render(); renderLater();
+    toast(mv.length === 1 ? 'Moved to Buy later' : mv.length + ' items moved to Buy later');
+  }
+  function cartSaveSel(){ const sel = items.filter(x => cartSel.has(x)); if (sel.length) openSave(sel); }
   function changeQty(i, d){ const it = items[i]; if (!it) return; it.qty = Math.min(99, Math.max(1, (it.qty || 1) + d)); render(); }
   function changeAddr(){ hideCart(); openLoc(); }
   // Delivery note on the Cart page (Dec 1): free above Rs 1,000, Rs 30 below, minimum order Rs 500, only these areas. Price lines use reference prices (items without one are not counted) and show only when SHOW_PRICES is true.
@@ -2032,15 +2069,19 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!items.length) {
       wrap.innerHTML = '<p class="empty-note">Nothing added yet.</p>' + reorderCardHTML();
     } else {
-      wrap.innerHTML = items.map((it, i) => `
+      cartSel.forEach(x => { if (items.indexOf(x) < 0) cartSel.delete(x); });
+      const ns = cartSel.size, all = ns === items.length;
+      wrap.innerHTML = '<div class="selbar"><label class="ck"><input type="checkbox" ' + (all ? 'checked' : '') + ' onchange="cartAll()" aria-label="Select all items"><span>Select all</span></label>' + (ns ? '<span class="selcnt">' + ns + ' selected</span>' : '') + '</div>'
+        + (ns ? '<div class="selact"><button type="button" class="sa-del" onclick="cartDelSel()">Delete</button><button type="button" onclick="cartSaveSel()">Save to list</button><button type="button" onclick="cartLaterSel()">Buy later</button></div>' : '')
+        + items.map((it, i) => `
         <div class="req-row">
-          <div>
-            <div class="rname">${escapeHTML(it.name)}${isRxItem(it) ? RX_MARK : ''}${MARK_HTML[itemMark(it)] || ''} <span style="color:#5C7676; font-weight:600;">&times;${it.qty || 1}</span></div>
+          <label class="ck"><input type="checkbox" ${cartSel.has(it) ? 'checked' : ''} onchange="cartToggle(${i})" aria-label="Select ${escapeHTML(it.name)}"></label>
+          <div class="ri">
+            <div class="rname">${escapeHTML(it.name)}${isRxItem(it) ? RX_MARK : ''}${MARK_HTML[itemMark(it)] || ''}</div>
             ${it.pack ? `<div class="rpack">${escapeHTML(it.pack)}</div>` : ''}
             ${it.swFrom ? `<div class="rpack">Instead of ${escapeHTML(it.swFrom)}</div>` : ''}
-            <button type="button" class="save-link" onclick="moveToLater(${i})">Buy later</button><button type="button" class="save-link" onclick="openSave(${i})">Save to list</button>
           </div>
-          <div class="req-act"><div class="qty"><button type="button" onclick="changeQty(${i},-1)" aria-label="Decrease quantity">&minus;</button><span>${it.qty || 1}</span><button type="button" onclick="changeQty(${i},1)" aria-label="Increase quantity">+</button></div><button onclick="removeRequest(${i})">Remove</button></div>
+          <div class="req-act"><div class="qty"><button type="button" onclick="changeQty(${i},-1)" aria-label="Decrease quantity">&minus;</button><span>${it.qty || 1}</span><button type="button" onclick="changeQty(${i},1)" aria-label="Increase quantity">+</button></div></div>
         </div>`).join('');
     }
     const n = items.length, cb = document.getElementById('cartBadge');
@@ -2071,6 +2112,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
   function sendRequest(){
     if (!items.length) return;
+    if (!askOK('Send your list to the shop on WhatsApp?')) return;
     // WhatsApp formatting: *bold* for medicines and labels, _italic_ for notes (WhatsApp has no underline)
     const wa = v => String(v).replace(/[*_~`]/g, '').trim();
     const out = [];
@@ -2794,7 +2836,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
   // -- Save from the Cart page (one item, or all) --
   function openSave(idx){
-    const arr = idx === -1 ? items.map(copyItem) : (items[idx] ? [copyItem(items[idx])] : []);
+    const arr = Array.isArray(idx) ? idx.map(copyItem) : idx === -1 ? items.map(copyItem) : (items[idx] ? [copyItem(items[idx])] : []);
     if (!arr.length) return;
     sheetItems = arr; sheetFocus = document.activeElement;
     document.getElementById('shSub').textContent = arr.length === 1 ? arr[0].name : arr.length + ' items from your cart';
