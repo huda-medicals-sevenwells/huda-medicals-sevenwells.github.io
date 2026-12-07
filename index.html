@@ -434,19 +434,34 @@
   .fav-title{ font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(16px*var(--ts,1)); margin:4px 2px 10px; }
   .ptabs button{ padding:11px 8px; border-radius:12px; border:1.5px solid #CFE3E3; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); cursor:pointer; text-align:center; }
   .ptabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#fff; }
-  .ptabs, #cartTabs{ position:-webkit-sticky; position:sticky; top:61px; z-index:2; background:var(--paper); }
-  #cartTabs{ display:flex; gap:0; padding:4px; margin-bottom:14px; box-shadow:0 14px 0 var(--paper); background:#E3F0F0; border-radius:14px; }
-  #cartTabs button{ flex:1 1 0; border:none; background:transparent; border-radius:11px; padding:10px 6px; }
-  #cartTabs button.on{ background:var(--white); color:#0B5B5D; box-shadow:0 1px 4px rgba(11,35,35,0.18); }
+  #favTabs, #cartSticky{ position:-webkit-sticky; position:sticky; top:61px; z-index:2; background:var(--paper); }
+  .ptabs{ display:flex; gap:8px; padding:6px 0 10px; }
+  .ptabs button{ padding:11px 8px; border-radius:12px; border:1.5px solid #CFE3E3; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); cursor:pointer; text-align:center; }
+  .ptabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#fff; }
+  #favTabs button{ flex:1 1 0; display:flex; align-items:center; justify-content:center; padding:10px 0; }
+  #favTabs button svg{ width:22px; height:22px; }
+  .ctabs{ gap:5px; padding:6px 0 8px; } .ctabs button{ flex:1 1 auto; padding:9px 4px; font-size:calc(12px*var(--ts,1)); white-space:nowrap; }
+  .fav-title{ font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(16px*var(--ts,1)); margin:4px 2px 10px; }
+  .cv-back{ display:flex; align-items:center; gap:10px; margin:2px 0 12px; }
+  .cv-back button{ display:flex; align-items:center; gap:6px; padding:8px 14px 8px 10px; border-radius:999px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); cursor:pointer; }
+  #cvTitle{ font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(16px*var(--ts,1)); }
+  .ctab{ background:var(--white); border:1px solid rgba(11,35,35,0.1); border-radius:12px; overflow:hidden; margin-bottom:12px; }
+  .ctr{ display:grid; grid-template-columns:30px minmax(0,1fr) 104px; align-items:center; gap:8px; padding:10px; border-top:1px solid rgba(11,35,35,0.08); }
+  .ctr.cth{ border-top:none; background:#EAF4F4; font-weight:700; font-size:calc(12px*var(--ts,1)); color:#0B5B5D; padding:8px 10px; }
+  .ctr .ri .rname{ font-size:calc(13px*var(--ts,1)); font-weight:600; }
+  .ctr .qty{ display:flex; align-items:center; justify-content:flex-end; gap:3px; }
+  .ctr .qty button{ width:28px; height:28px; padding:0; border-radius:50%; border:1.5px solid var(--teal-deep); background:var(--white); color:var(--teal-deep); font-size:calc(16px*var(--ts,1)); font-weight:700; cursor:pointer; }
   .lp-call{ color:#0B5B5D; text-decoration:none; }
   .ck{ display:flex; align-items:center; gap:8px; cursor:pointer; flex:none; font-weight:600; font-size:calc(13px*var(--ts,1)); }
   .ck input{ width:20px; height:20px; accent-color:#0B5B5D; margin:0; }
-  .req-row .ri{ flex:1 1 auto; min-width:0; }
-  .selbar{ display:flex; align-items:center; justify-content:space-between; padding:2px 4px 8px; }
-  .selcnt{ font-size:calc(12.5px*var(--ts,1)); color:#5F7878; font-weight:600; }
-  .selact{ display:flex; gap:8px; margin-bottom:10px; }
+  .selact{ display:flex; gap:8px; padding:0 0 8px; }
   .selact button{ flex:1 1 0; padding:9px 4px; border-radius:10px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; }
   .selact .sa-del{ border-color:#C1272D; color:#C1272D; }
+  .ctr .qty span{ min-width:20px; text-align:center; font-weight:700; font-size:calc(13px*var(--ts,1)); }
+  .tc-link{ display:block; margin:14px auto 6px; background:none; border:none; color:#0B5B5D; text-decoration:underline; font-family:'Inter',sans-serif; font-size:calc(13px*var(--ts,1)); font-weight:600; cursor:pointer; }
+  .tc-h{ font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(13.5px*var(--ts,1)); margin:12px 0 4px; }
+  .tc-p{ font-size:calc(13px*var(--ts,1)); line-height:1.5; margin:0 0 6px; color:#2B4444; }
+  #mkKey, #fuInfo{ display:none !important; }
   .lp-bar{ display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--white); border-bottom:1px solid rgba(11,35,35,0.1); position:-webkit-sticky; position:sticky; top:0; z-index:2; }
   .lp-back{ flex:0 0 40px; width:40px; height:40px; border-radius:50%; border:none; background:transparent; color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; }
   .lp-back:focus-visible, .addr-dots:focus-visible, .lp-act:focus-visible, .addr-pick:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
@@ -773,6 +788,21 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="tabs" id="tabsBar">
   <div class="subtabs" id="subTabs" role="group" aria-label="Categories"></div>
 </div>
+<div class="srt-ov" id="tcOv" onclick="closeTc()" aria-hidden="true">
+  <div class="srt-sheet" role="dialog" aria-modal="true" aria-label="Terms and conditions" onclick="event.stopPropagation()" style="max-height:80vh;overflow-y:auto">
+    <div class="srt-h">Terms and conditions</div>
+    <p class="tc-h">Offers</p>
+    <p class="tc-p"><b>Branded medicines</b> (OTC and prescription): flat 10% off + 5% cashback* on your bill.</p>
+    <p class="tc-p"><b>Special price (generic) medicines</b>: up to 45% off + 5% cashback*.</p>
+    <p class="tc-p">Daily needs get no offer. *Cashback is given on the bill and is valid for 30 days.</p>
+    <p class="tc-h">Delivery</p>
+    <p class="tc-p">Home delivery in Amman Koil, Kondithope, Mannadi and Sowcarpet. Free above &#8377;1,000, else &#8377;30. Minimum order &#8377;500. Pay by UPI or cash.</p>
+    <p class="tc-p">Pick up at shop: no minimum order. We message you when your order is ready.</p>
+    <p class="tc-h">Please note</p>
+    <p class="tc-p">We confirm availability and your total bill on WhatsApp. Items marked Rx need a valid prescription.</p>
+    <button type="button" class="le-sec" style="margin-top:10px" onclick="closeTc()">Close</button>
+  </div>
+</div>
 <div class="srt-ov" id="genOv" onclick="closeGen()" aria-hidden="true">
   <div class="srt-sheet" role="dialog" aria-modal="true" aria-label="Cheaper generic" onclick="event.stopPropagation()">
     <div class="srt-h">Cheaper generic</div>
@@ -974,12 +1004,12 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="locpage" id="cartPage" role="dialog" aria-modal="true" aria-label="Your Cart" aria-hidden="true">
   <div class="lp-view on">
-    <div class="lp-bar"><button type="button" class="lp-back" onclick="closeCart()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2><button type="button" class="lp-ico" onclick="openLoc()" aria-label="Delivery location"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><a class="lp-ico lp-call" href="tel:+919962269992" aria-label="Call the shop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a><button type="button" class="lp-ico lp-send" onclick="sendRequest()" aria-label="Send via WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
+    <div class="lp-bar"><button type="button" class="lp-back" onclick="cartBack()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2><button type="button" class="lp-ico" onclick="openLoc()" aria-label="Delivery location"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><a class="lp-ico lp-call" href="tel:+919962269992" aria-label="Call the shop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a><button type="button" class="lp-ico lp-send" onclick="sendRequest()" aria-label="Send via WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
     <div class="lp-body">
-      <div class="ptabs" id="cartTabs" role="tablist" aria-label="Cart"><button type="button" role="tab" data-t="cart" onclick="cartTab('cart')">Your cart</button><button type="button" role="tab" data-t="need" onclick="cartTab('need')">You may need</button></div>
+      <div id="cartSticky"><div class="ptabs ctabs" id="cartTabs" role="tablist" aria-label="Cart extras"><button type="button" role="tab" data-t="del" onclick="cartTab('del')">Deleted</button><button type="button" role="tab" data-t="list" onclick="cartTab('list')">List</button><button type="button" role="tab" data-t="later" onclick="cartTab('later')">Buy later</button><button type="button" role="tab" data-t="need" onclick="cartTab('need')">Suggested</button></div><div id="cartSelAct"></div></div>
       <div id="cartMain">
       <div class="cart-addr" id="cartAddr"></div>
-      <button type="button" class="cart-saveall" id="cartSaveAll" onclick="openSave(-1)" style="display:none">Save all to a list</button>
+      
       <div id="listWrap"><p class="empty-note">Nothing added yet.</p></div>
       <div class="cart-note" id="cartFulfil" style="display:none">
         <label class="fm-lbl" style="margin-top:0">How do you want it?</label>
@@ -1012,10 +1042,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       <button type="button" class="cart-send" id="cartSend" onclick="sendRequest()" style="display:none"><svg width="17" height="17" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.32A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> Send via WhatsApp</button>
       <p class="cart-priv" id="cartPriv" style="display:none">Sending opens WhatsApp with your list and, if you added them, your name, phone and delivery address. Your lists, addresses and past orders stay only on this phone. <a href="privacy.html" style="color:#0B5B5D; font-weight:600;">Privacy policy</a></p>
       
-      <div id="laterCart"></div>
       <p class="rx-note" id="cartRxNote" style="margin-top:18px"><span class="rx-mark">Rx</span> Items marked Rx need a valid prescription. Send it in the WhatsApp chat so the medicine is ready for home delivery or store pickup.</p>
+      <button type="button" class="tc-link" onclick="openTc()">Terms and conditions</button>
       </div>
-      <div id="cartNeed" style="display:none"></div>
+      <div id="cartViews" style="display:none"><div class="cv-back"><button type="button" onclick="cartTab('cart')" aria-label="Back to cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Cart</button><span id="cvTitle"></span></div><div id="cv-del"></div><div id="cv-list"></div><div id="cv-later"><p class="empty-note" id="laterEmpty">Nothing saved for later.</p><div id="laterCart"></div></div><div id="cartNeed"></div></div>
     </div>
   </div>
 </div>
@@ -1633,13 +1663,26 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const pg = document.getElementById('favPage'); if (pg) pg.scrollTop = 0;
   }
   function cartTab(t){
-    cartT = t;
-    document.getElementById('cartMain').style.display = t === 'cart' ? '' : 'none';
-    document.getElementById('cartNeed').style.display = t === 'need' ? '' : 'none';
+    const was = cartT; cartT = t;
+    const main = t === 'cart';
+    document.getElementById('cartMain').style.display = main ? '' : 'none';
+    document.getElementById('cartViews').style.display = main ? 'none' : '';
+    ['del', 'list', 'later', 'need'].forEach(k => { const e = document.getElementById(k === 'need' ? 'cartNeed' : 'cv-' + k); if (e) e.style.display = k === t ? '' : 'none'; });
     document.querySelectorAll('#cartTabs button').forEach(b => { const on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    const ttl = document.getElementById('cvTitle'); if (ttl) ttl.textContent = ({ del: 'Deleted', list: 'List', later: 'Buy later', need: 'Suggested' })[t] || '';
     if (t === 'need') { const e = document.getElementById('cartNeed'); if (e) e.removeAttribute('data-built'); renderSug(); }
+    if (t !== 'cart') renderCartViews();
+    // one extra history step while a tab view is open, so the phone Back button returns to the cart items
+    if (cartOpen) {
+      if (was === 'cart' && !main) { try { history.pushState({ hudaCart: 1, v: 1 }, ''); } catch (e) {} }
+      else if (main && was !== 'cart' && history.state && history.state.v) { cartViewPop = true; history.back(); }
+    }
     const pg = document.getElementById('cartPage'); if (pg) pg.scrollTop = 0;
   }
+  let cartViewPop = false;
+  function openTc(){ const o = document.getElementById('tcOv'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false'); }
+  function closeTc(){ const o = document.getElementById('tcOv'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
+  function cartBack(){ if (cartT !== 'cart') cartTab('cart'); else closeCart(); }
 
   function renderRel(){
     renderSug();
@@ -1978,13 +2021,52 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   const cartSel = new Set();
   function cartToggle(i){ const it = items[i]; if (!it) return; if (cartSel.has(it)) cartSel.delete(it); else cartSel.add(it); render(); }
   function cartAll(){ if (cartSel.size === items.length) cartSel.clear(); else items.forEach(x => cartSel.add(x)); render(); }
+  function paintSelAct(){
+    const el = document.getElementById('cartSelAct'); if (!el) return;
+    const n = items.length ? cartSel.size : 0;
+    el.innerHTML = n ? '<div class="selact"><button type="button" class="sa-del" onclick="cartDelSel()">Delete (' + n + ')</button><button type="button" onclick="cartLaterSel()">Buy later</button><button type="button" onclick="cartSaveSel()">Add to list</button></div>' : '';
+  }
+  // Deleted items are kept on this phone so they can be restored
+  const DEL_KEY = 'huda_deleted_v1', MAX_DEL = 30;
+  let deleted = [];
+  try { const d = JSON.parse(window.localStorage.getItem(DEL_KEY) || '[]'); if (Array.isArray(d)) deleted = d.filter(x => x && typeof x.name === 'string').slice(0, MAX_DEL); } catch (e) {}
+  function persistDel(){ try { window.localStorage.setItem(DEL_KEY, JSON.stringify(deleted)); } catch (e) {} }
   function cartDelSel(){
     const gone = [];
     items.forEach((x, i) => { if (cartSel.has(x)) gone.push({ x: x, i: i }); });
     if (!gone.length) return;
     for (let k = gone.length - 1; k >= 0; k--) items.splice(gone[k].i, 1);
-    cartSel.clear(); render();
-    toast(gone.length === 1 ? 'Item deleted' : gone.length + ' items deleted', function(){ gone.forEach(g => items.splice(Math.min(g.i, items.length), 0, g.x)); render(); });
+    const prevDel = deleted.slice();
+    gone.forEach(g => { const k = itemKey(g.x); deleted = deleted.filter(d => itemKey(d) !== k); deleted.unshift(copyItem(g.x)); });
+    if (deleted.length > MAX_DEL) deleted.length = MAX_DEL;
+    persistDel(); cartSel.clear(); render();
+    toast(gone.length === 1 ? 'Item deleted' : gone.length + ' items deleted', function(){ gone.forEach(g => items.splice(Math.min(g.i, items.length), 0, g.x)); deleted = prevDel; persistDel(); render(); });
+  }
+  function delRestore(i){
+    const x = deleted[i]; if (!x) return;
+    if (!items.some(y => itemKey(y) === itemKey(x))) items.push(copyItem(x));
+    deleted.splice(i, 1); persistDel(); render();
+  }
+  function delRestoreAll(){
+    deleted.forEach(x => { if (!items.some(y => itemKey(y) === itemKey(x))) items.push(copyItem(x)); });
+    deleted = []; persistDel(); render();
+  }
+  function delRemove(i){ deleted.splice(i, 1); persistDel(); renderCartViews(); }
+  function renderCartViews(){
+    const dv = document.getElementById('cv-del');
+    if (dv) dv.innerHTML = !deleted.length ? '<p class="empty-note">No deleted items.</p>'
+      : (deleted.length > 1 ? '<button type="button" class="le-sec" style="margin:0 0 10px" onclick="delRestoreAll()">Restore all to cart</button>' : '')
+        + deleted.map((x, i) => '<div class="freq-row"><div class="freq-info"><div class="rname">' + escapeHTML(x.name) + (x.rx ? RX_MARK : '') + ' <span style="color:#5C7676; font-weight:600;">&times;' + (x.qty || 1) + '</span></div></div><div class="freq-ctl"><button type="button" class="padd" onclick="delRestore(' + i + ')">Restore</button><button type="button" class="le-rm" onclick="delRemove(' + i + ')">Remove</button></div></div>').join('');
+    const lv = document.getElementById('cv-list');
+    if (lv) lv.innerHTML = !lists.length ? '<p class="empty-note">No lists yet. Tick items in your cart and tap Add to list.</p>'
+      : lists.map(l => { const c = l.items.length;
+          return '<div class="list-card"><div class="lc-top"><div class="lc-name">' + escapeHTML(l.name) + '</div><div class="lc-count">' + c + (c === 1 ? ' item' : ' items') + '</div></div><div class="lc-prev">' + (c ? escapeHTML(l.items.map(x => x.name).join(', ')) : 'Empty.') + '</div>'
+            + (c ? '<div class="lc-act"><button type="button" class="lc-add" onclick="addListToCart(\'' + l.id + '\')">Add all to cart</button></div>' : '') + '</div>'; }).join('');
+    const le = document.getElementById('laterEmpty'); if (le) le.style.display = later.length ? 'none' : '';
+    document.querySelectorAll('#cartTabs button').forEach(b => {
+      const t = b.getAttribute('data-t'), n = t === 'del' ? deleted.length : t === 'later' ? later.length : 0;
+      b.textContent = ({ del: 'Deleted', list: 'List', later: 'Buy later', need: 'Suggested' })[t] + (n ? ' (' + n + ')' : '');
+    });
   }
   function cartLaterSel(){
     const mv = items.filter(x => cartSel.has(x)); if (!mv.length) return;
@@ -2070,25 +2152,23 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       wrap.innerHTML = '<p class="empty-note">Nothing added yet.</p>' + reorderCardHTML();
     } else {
       cartSel.forEach(x => { if (items.indexOf(x) < 0) cartSel.delete(x); });
-      const ns = cartSel.size, all = ns === items.length;
-      wrap.innerHTML = '<div class="selbar"><label class="ck"><input type="checkbox" ' + (all ? 'checked' : '') + ' onchange="cartAll()" aria-label="Select all items"><span>Select all</span></label>' + (ns ? '<span class="selcnt">' + ns + ' selected</span>' : '') + '</div>'
-        + (ns ? '<div class="selact"><button type="button" class="sa-del" onclick="cartDelSel()">Delete</button><button type="button" onclick="cartSaveSel()">Save to list</button><button type="button" onclick="cartLaterSel()">Buy later</button></div>' : '')
+      const all = cartSel.size === items.length;
+      wrap.innerHTML = '<div class="ctab"><div class="ctr cth"><label class="ck"><input type="checkbox" ' + (all ? 'checked' : '') + ' onchange="cartAll()" aria-label="Select all items"></label><span>Items</span><span style="text-align:right">Qty</span></div>'
         + items.map((it, i) => `
-        <div class="req-row">
+        <div class="ctr">
           <label class="ck"><input type="checkbox" ${cartSel.has(it) ? 'checked' : ''} onchange="cartToggle(${i})" aria-label="Select ${escapeHTML(it.name)}"></label>
           <div class="ri">
             <div class="rname">${escapeHTML(it.name)}${isRxItem(it) ? RX_MARK : ''}${MARK_HTML[itemMark(it)] || ''}</div>
             ${it.pack ? `<div class="rpack">${escapeHTML(it.pack)}</div>` : ''}
             ${it.swFrom ? `<div class="rpack">Instead of ${escapeHTML(it.swFrom)}</div>` : ''}
           </div>
-          <div class="req-act"><div class="qty"><button type="button" onclick="changeQty(${i},-1)" aria-label="Decrease quantity">&minus;</button><span>${it.qty || 1}</span><button type="button" onclick="changeQty(${i},1)" aria-label="Increase quantity">+</button></div></div>
-        </div>`).join('');
+          <div class="qty"><button type="button" onclick="changeQty(${i},-1)" aria-label="Decrease quantity">&minus;</button><span>${it.qty || 1}</span><button type="button" onclick="changeQty(${i},1)" aria-label="Increase quantity">+</button></div>
+        </div>`).join('') + '</div>';
     }
     const n = items.length, cb = document.getElementById('cartBadge');
     cb.textContent = n > 99 ? '99+' : n; cb.style.display = n ? '' : 'none';
     document.getElementById('cartBtn').setAttribute('aria-label', n ? 'Cart, ' + n + (n === 1 ? ' item' : ' items') : 'Cart, empty');
     document.getElementById('cartSend').style.display = n ? '' : 'none';
-    document.getElementById('cartSaveAll').style.display = items.length ? '' : 'none';
     document.getElementById('cartNoteBox').style.display = items.length ? '' : 'none';
     document.getElementById('cartFulfil').style.display = items.length ? '' : 'none';
     document.getElementById('cartRemindBox').style.display = items.length ? '' : 'none';
@@ -2103,6 +2183,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         + '<p class="mk-conf">We will confirm availability and your total bill with discount on WhatsApp.</p>';
       kEl.style.display = '';
     } else kEl.style.display = 'none';
+    try { paintSelAct(); renderCartViews(); } catch (e) {}
     cartHint();
     syncHints();
     shopSync();
@@ -2575,7 +2656,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function hideCart(){
     if (!cartOpen) return;
-    cartOpen = false; cartClosing = false;
+    cartOpen = false; cartClosing = false; cartViewPop = false; if (cartT !== 'cart') cartTab('cart');
     const pg = document.getElementById('cartPage'); pg.classList.remove('on'); pg.setAttribute('aria-hidden', 'true');
     setBackground(false);
     if (cartFocus && cartFocus.focus) cartFocus.focus();
@@ -2583,9 +2664,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function closeCart(){
     if (!cartOpen || cartClosing) return;
-    if (history.state && history.state.hudaCart) { cartClosing = true; history.back(); } else hideCart();
+    if (history.state && history.state.hudaCart) { cartClosing = true; if (history.state.v) history.go(-2); else history.back(); } else hideCart();
   }
-  window.addEventListener('popstate', hideCart);
+  window.addEventListener('popstate', function(){
+    if (cartViewPop) { cartViewPop = false; return; }
+    if (cartOpen && !cartClosing && cartT !== 'cart') { cartT = 'cart'; cartTab('cart'); return; }
+    hideCart();
+  });
   // ---- Heart (Frequent items) and Offers pages: full-screen, Back arrow and the phone's Back button close them ----
   let subOpen = null, subClosing = false, subFocus = null;
   function openSub(id){
