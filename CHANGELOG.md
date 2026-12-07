@@ -3,6 +3,8 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Heart page tabs are now a fixed 2x2 grid (no scrolling). Cart tabs are a simple two-part switch. You may need (cart) and Suggested (heart page) now show home-style product cards (photo, heart, +). The list stays steady while you add, and refreshes when you reopen the tab.
+
 - Category circles back to the gold-ring style: my new heart-page and cart tab buttons had clashed with the category bar's style (renamed to ptabs). The All circle is now filled teal.
 
 - Heart page now has four buttons on top: Last order, My lists (with Buy later), Frequent (previous orders and Frequently bought), Suggested (items related to your last order, lists, frequent and Buy later items that you have not ordered or saved, plus season picks: winter now). Each shows only its own content.

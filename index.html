@@ -428,10 +428,12 @@
   .lp-ico{ flex:none; width:40px; height:40px; border:none; background:transparent; color:var(--teal-deep); display:flex; align-items:center; justify-content:center; border-radius:50%; cursor:pointer; padding:0; }
   .lp-ico:active{ background:var(--paper); } .lp-send{ color:#19874C; }
   #cartPage .lp-title{ flex:1; }
-  .ptabs{ display:flex; gap:5px; overflow-x:auto; padding:2px 0 12px; scrollbar-width:none; } .ptabs::-webkit-scrollbar{ display:none; }
-  .ptabs button{ flex:1 1 auto; padding:8px 10px; border-radius:999px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; white-space:nowrap; }
-  #cartTabs button{ flex:1 1 0; }
-  .ptabs button.on{ background:#0B5B5D; color:#fff; }
+  .ptabs{ display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:2px 0 14px; }
+  .ptabs button{ padding:11px 8px; border-radius:12px; border:1.5px solid #CFE3E3; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); cursor:pointer; text-align:center; }
+  .ptabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#fff; }
+  #cartTabs{ display:flex; gap:0; padding:4px; margin-bottom:14px; background:#E3F0F0; border-radius:14px; }
+  #cartTabs button{ flex:1 1 0; border:none; background:transparent; border-radius:11px; padding:10px 6px; }
+  #cartTabs button.on{ background:var(--white); color:#0B5B5D; box-shadow:0 1px 4px rgba(11,35,35,0.18); }
   .lp-bar{ display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--white); border-bottom:1px solid rgba(11,35,35,0.1); position:-webkit-sticky; position:sticky; top:0; z-index:2; }
   .lp-back{ flex:0 0 40px; width:40px; height:40px; border-radius:50%; border:none; background:transparent; color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; }
   .lp-back:focus-visible, .addr-dots:focus-visible, .lp-act:focus-visible, .addr-pick:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
@@ -1590,20 +1592,26 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       const lo = lastOrder(), flat = [];
       lists.forEach(l => (l.items || []).forEach(x => flat.push(x)));
       const src = [{ label: 'your last order', items: lo ? lo.list : [] }, { label: 'your lists', items: flat }, { label: 'your frequent items', items: orderHist }, { label: 'your Buy later items', items: later }];
-      el.innerHTML = sugRows(sugBuild(src, sugOwned(true), 14));
+      if (!(favT === 'sug' && el.getAttribute('data-built'))) { el.innerHTML = '<div class="pgrid">' + sugBuild(src, sugOwned(true), 14).map(r => shopCard(r.p)).join('') + '</div>'; el.setAttribute('data-built', '1'); }
+      if (favT !== 'sug') el.removeAttribute('data-built');
     }
     const nd = document.getElementById('cartNeed');
     if (nd && shopProducts.length) {
-      const l = sugBuild([{ label: 'your cart', items: items }], sugOwned(false), 14);
-      nd.innerHTML = '<p class="freq-note" style="margin-top:0">Related to what is in your cart, plus picks for this season.</p>' + (l.length ? sugRowsCart(l) : '<p class="empty-note">Nothing to suggest right now.</p>');
+      if (!(cartT === 'need' && nd.getAttribute('data-built'))) {
+        const l = sugBuild([{ label: 'your cart', items: items }], sugOwned(false), 14);
+        nd.innerHTML = '<p class="freq-note" style="margin-top:0">Related to what is in your cart, plus picks for this season.</p>' + (l.length ? '<div class="pgrid">' + l.map(r => shopCard(r.p)).join('') + '</div>' : '<p class="empty-note">Nothing to suggest right now.</p>');
+        nd.setAttribute('data-built', '1');
+      }
+      if (cartT !== 'need') nd.removeAttribute('data-built');
     }
+    shopSync();
   }
   let favT = 'last', cartT = 'cart';
   function favTab(t){
     favT = t;
     ['last', 'lists', 'freq', 'sug'].forEach(k => { const e = document.getElementById('favT-' + k); if (e) e.style.display = k === t ? '' : 'none'; });
     document.querySelectorAll('#favTabs button').forEach(b => { const on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
-    if (t === 'sug') renderSug();
+    if (t === 'sug') { const e = document.getElementById('sugList'); if (e) e.removeAttribute('data-built'); renderSug(); }
     const pg = document.getElementById('favPage'); if (pg) pg.scrollTop = 0;
   }
   function cartTab(t){
@@ -1611,7 +1619,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.getElementById('cartMain').style.display = t === 'cart' ? '' : 'none';
     document.getElementById('cartNeed').style.display = t === 'need' ? '' : 'none';
     document.querySelectorAll('#cartTabs button').forEach(b => { const on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
-    if (t === 'need') renderSug();
+    if (t === 'need') { const e = document.getElementById('cartNeed'); if (e) e.removeAttribute('data-built'); renderSug(); }
     const pg = document.getElementById('cartPage'); if (pg) pg.scrollTop = 0;
   }
 
