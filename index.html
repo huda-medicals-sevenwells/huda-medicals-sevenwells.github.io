@@ -428,10 +428,10 @@
   .lp-ico{ flex:none; width:40px; height:40px; border:none; background:transparent; color:var(--teal-deep); display:flex; align-items:center; justify-content:center; border-radius:50%; cursor:pointer; padding:0; }
   .lp-ico:active{ background:var(--paper); } .lp-send{ color:#19874C; }
   #cartPage .lp-title{ flex:1; }
-  .subtabs{ display:flex; gap:5px; overflow-x:auto; padding:2px 0 12px; scrollbar-width:none; } .subtabs::-webkit-scrollbar{ display:none; }
-  .subtabs button{ flex:1 1 auto; padding:8px 10px; border-radius:999px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; white-space:nowrap; }
+  .ptabs{ display:flex; gap:5px; overflow-x:auto; padding:2px 0 12px; scrollbar-width:none; } .ptabs::-webkit-scrollbar{ display:none; }
+  .ptabs button{ flex:1 1 auto; padding:8px 10px; border-radius:999px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; white-space:nowrap; }
   #cartTabs button{ flex:1 1 0; }
-  .subtabs button.on{ background:#0B5B5D; color:#fff; }
+  .ptabs button.on{ background:#0B5B5D; color:#fff; }
   .lp-bar{ display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--white); border-bottom:1px solid rgba(11,35,35,0.1); position:-webkit-sticky; position:sticky; top:0; z-index:2; }
   .lp-back{ flex:0 0 40px; width:40px; height:40px; border-radius:50%; border:none; background:transparent; color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; }
   .lp-back:focus-visible, .addr-dots:focus-visible, .lp-act:focus-visible, .addr-pick:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
@@ -610,6 +610,7 @@
   .chip .ci{ width:44px; height:44px; border:none; margin:4px 3px 2px; box-shadow:0 0 0 2px var(--white), 0 0 0 4px #E4A12B; }
   .chip.on .ci{ border:none; box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); }
   .chip.fbtn .ci{ background:var(--teal-deep); color:#FFFFFF; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); }
+  .chip.allchip .ci{ background:var(--teal-deep); color:#fff; box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); } .chip.allchip .ci svg{ stroke:#fff; color:#fff; }
   .chip.allchip{ position:sticky; left:0; z-index:3; background:var(--white); margin-right:6px; padding-left:6px; box-shadow:8px 0 8px -4px var(--white); }
   .chip.fbtn{ position:sticky; left:0; z-index:3; background:var(--white); margin-right:6px; padding-left:6px; box-shadow:8px 0 8px -4px var(--white); }
   .chip.fbtn .ci svg{ width:22px; height:22px; }
@@ -841,7 +842,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="lp-view on" id="favMain">
     <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Lists &amp; frequent items</h2></div>
     <div class="lp-body">
-  <div class="subtabs" id="favTabs" role="tablist" aria-label="Lists and frequent items"><button type="button" role="tab" data-t="last" onclick="favTab('last')">Last order</button><button type="button" role="tab" data-t="lists" onclick="favTab('lists')">My lists</button><button type="button" role="tab" data-t="freq" onclick="favTab('freq')">Frequent</button><button type="button" role="tab" data-t="sug" onclick="favTab('sug')">Suggested</button></div>
+  <div class="ptabs" id="favTabs" role="tablist" aria-label="Lists and frequent items"><button type="button" role="tab" data-t="last" onclick="favTab('last')">Last order</button><button type="button" role="tab" data-t="lists" onclick="favTab('lists')">My lists</button><button type="button" role="tab" data-t="freq" onclick="favTab('freq')">Frequent</button><button type="button" role="tab" data-t="sug" onclick="favTab('sug')">Suggested</button></div>
   <div id="favT-last"><div id="lastOrderCard"></div><p class="empty-note" id="lastEmpty" style="display:none">Your last order will show here.</p></div>
   <div id="favT-lists" style="display:none">
   <div class="lists-head"><h3 class="sec-h" style="margin:0">My lists</h3><button type="button" class="lists-new" onclick="newListFromPage()">+ New list</button></div>
@@ -957,7 +958,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="lp-view on">
     <div class="lp-bar"><button type="button" class="lp-back" onclick="closeCart()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2><button type="button" class="lp-ico" onclick="openLoc()" aria-label="Delivery location"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><button type="button" class="lp-ico lp-send" onclick="sendRequest()" aria-label="Send via WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
     <div class="lp-body">
-      <div class="subtabs" id="cartTabs" role="tablist" aria-label="Cart"><button type="button" role="tab" data-t="cart" onclick="cartTab('cart')">Your cart</button><button type="button" role="tab" data-t="need" onclick="cartTab('need')">You may need</button></div>
+      <div class="ptabs" id="cartTabs" role="tablist" aria-label="Cart"><button type="button" role="tab" data-t="cart" onclick="cartTab('cart')">Your cart</button><button type="button" role="tab" data-t="need" onclick="cartTab('need')">You may need</button></div>
       <div id="cartMain">
       <div class="cart-addr" id="cartAddr"></div>
       <button type="button" class="cart-saveall" id="cartSaveAll" onclick="openSave(-1)" style="display:none">Save all to a list</button>
