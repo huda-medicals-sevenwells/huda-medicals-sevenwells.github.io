@@ -3,6 +3,8 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Eucalyptus Oil: the cut-out photo was not clean, so it is now a clean stock-style picture (amber bottle with eucalyptus leaves, drawn, not the real bottle). Replace with a proper photo any time.
+
 - Eucalyptus Oil photo cleaned: background removed (white), bottle centred and square, saved as b-eucalyptusoilip.jpg (the raw 1.6 MB PNG upload was removed).
 
 - Fixes: the Terms and conditions popup now closes (button, tap outside, phone Back); it was frozen because the page behind is locked. The Rx note moved into it. Tab renamed Lists. The Delete / Buy later / Add to list actions show only on the cart items view, not on the other tabs.
