@@ -3,6 +3,8 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Eucalyptus Oil photo cleaned: background removed (white), bottle centred and square, saved as b-eucalyptusoilip.jpg (the raw 1.6 MB PNG upload was removed).
+
 - Fixes: the Terms and conditions popup now closes (button, tap outside, phone Back); it was frozen because the page behind is locked. The Rx note moved into it. Tab renamed Lists. The Delete / Buy later / Add to list actions show only on the cart items view, not on the other tabs.
 
 - Cart redesigned: four fixed tabs on top (Deleted, List, Buy later, Suggested). Cart items are a table (select-all box, Items, Qty); ticking shows Delete, Buy later and Add to list under the tabs. Deleted items are kept on the phone and can be restored (key huda_deleted_v1). Opening a tab shows a Cart back button; the phone Back button also returns to the cart items. Save all to a list button removed. Discount and delivery info moved into a Terms and conditions popup at the bottom of the cart.
