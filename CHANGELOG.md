@@ -3,6 +3,7 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Categories now run as a column down the right edge on phones (below 700 px); cards stay 3 per row but a little smaller. The top All circle (or a sideways swipe on the column) opens a new All categories page with a picture tile for every category. Profile has a new hand button (next to the Appearance button): Right hand or Left hand moves the column to the left edge. Saved as huda_hand_v1 (in Backup).
 - Eucalyptus Oil: the cut-out photo was not clean, so it is now a clean stock-style picture (amber bottle with eucalyptus leaves, drawn, not the real bottle). Replace with a proper photo any time.
 
 - Eucalyptus Oil photo cleaned: background removed (white), bottle centred and square, saved as b-eucalyptusoilip.jpg (the raw 1.6 MB PNG upload was removed).

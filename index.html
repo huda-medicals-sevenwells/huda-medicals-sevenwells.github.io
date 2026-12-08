@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Grand+Hotel&family=Noto+Sans+Tamil:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{if(window.localStorage.getItem('huda_hand_v1')==='left')document.documentElement.setAttribute('data-hand','left');}catch(e){}</script>
 <script>try{var __t=window.localStorage.getItem('huda_theme_v1')||'light';var __d=__t==='dark'||(__t==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(__d)document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <style>
   :root{
@@ -145,6 +146,28 @@
   .chip.on{ border-bottom-color:var(--teal-deep); color:var(--teal-deep); font-weight:700; }
   .chip.on .ci{ border:2px solid var(--teal-deep); }
   .chip:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
+  /* ---- Side category column (phones): right edge by default, left edge for left-handed (html[data-hand=left]) ---- */
+  .cg-grid{ display:flex; flex-wrap:wrap; gap:14px 10px; padding:6px 2px 24px; }
+  .cg-tile{ width:calc((100% - 20px) / 3); display:flex; flex-direction:column; align-items:center; gap:6px; background:none; border:none; padding:0; color:var(--ink); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(11.5px*var(--ts,1)); line-height:1.3; text-align:center; cursor:pointer; }
+  .cg-tile .cg-pic{ position:relative; width:100%; aspect-ratio:1/1; box-sizing:border-box; border-radius:16px; background:#E9F5F4; border:1px solid rgba(11,35,35,0.12); overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:calc(34px*var(--ts,1)); }
+  .cg-tile .cg-pic img{ position:absolute; top:0; left:0; width:100%; height:100%; object-fit:contain; background:#FFFFFF; }
+  .cg-tile.on .cg-pic{ border:2px solid var(--teal-deep); }
+  .cg-tile.on{ color:var(--teal-deep); }
+  .cg-n{ font-weight:500; color:#5F7878; font-size:calc(10.5px*var(--ts,1)); }
+  .cg-sec{ font-family:'Poppins',sans-serif; font-size:calc(15px*var(--ts,1)); font-weight:700; margin:4px 2px 12px; }
+  @media (max-width: 699px){
+    #tabsBar{ position:fixed; top:var(--hdr-h,0px); bottom:var(--bn-h,0px); right:0; left:auto; width:70px; z-index:30; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; border-bottom:none; border-left:1px solid rgba(11,35,35,0.1); box-shadow:-3px 0 8px -5px rgba(11,35,35,0.25); }
+    #tabsBar::-webkit-scrollbar{ display:none; }
+    html[data-hand="left"] #tabsBar{ right:auto; left:0; border-left:none; border-right:1px solid rgba(11,35,35,0.1); box-shadow:3px 0 8px -5px rgba(11,35,35,0.25); }
+    #tabsBar .subtabs{ max-width:none; white-space:normal; overflow:visible; padding:8px 3px 12px; border-top:none; text-align:center; }
+    #tabsBar .chip{ display:flex; width:100%; min-width:0; margin:0 0 8px; padding:3px 1px; border-bottom:none; border-radius:10px; font-size:calc(9.5px*var(--ts,1)); white-space:normal; word-break:break-word; }
+    #tabsBar .chip:last-child{ margin-right:0; }
+    #tabsBar .chip .ci{ width:44px; height:44px; }
+    #tabsBar .chip.on{ background:rgba(15,139,141,0.12); }
+    #shop{ padding-right:76px; }
+    html[data-hand="left"] #shop{ padding-right:0; padding-left:76px; }
+    body:not(.srch) .fabs{ right:82px; } html[data-hand="left"] body:not(.srch) .fabs{ right:16px; }
+  }
   .sec-h{ font-family:'Poppins',sans-serif; font-size:calc(12.5px*var(--ts,1)); font-weight:700; margin:16px 0 8px; }
   #freqWrap{ display:none; }
   .rx-mark{
@@ -882,6 +905,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     <button type="button" class="fab fab-cart" id="cartBtn" aria-haspopup="dialog" onclick="openCart()" aria-label="Cart, empty"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-badge" id="cartBadge" style="display:none">0</span></button>
 </div>
 
+<div class="locpage" id="catsPage" role="dialog" aria-modal="true" aria-label="All categories" aria-hidden="true">
+  <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">All categories</h2></div>
+  <div class="lp-body"><div class="cg-sec">Shop by category</div><div class="cg-grid" id="catsGrid"></div></div>
+</div>
 <div class="locpage" id="reorderPage" role="dialog" aria-modal="true" aria-label="Reorder: items you ordered before" aria-hidden="true">
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Reorder</h2></div>
   <div class="lp-body"><p class="freq-note" id="roNote">Items you ordered before. Tap Add to put one back on your request list.</p><div class="pgrid" id="reorderGrid"></div><div class="add-card" id="roEmpty" style="display:none"><p class="empty-note">Your earlier orders will show here, saved only on your phone.</p></div></div>
@@ -930,7 +957,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="locpage" id="profilePage" role="dialog" aria-modal="true" aria-label="My profile" aria-hidden="true">
   <div class="lp-view on" id="pfMain">
-    <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">My profile</h2><button type="button" class="pf-ts" id="tsBtn" onclick="cycleTextSize()" aria-label="Change text size"></button><button type="button" class="pf-th" id="thBtn" onclick="cycleTheme()" aria-label="Change appearance"></button></div>
+    <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">My profile</h2><button type="button" class="pf-ts" id="tsBtn" onclick="cycleTextSize()" aria-label="Change text size"></button><button type="button" class="pf-th" id="hdBtn" onclick="cycleHand()" aria-label="Change hand" style="margin-left:6px"></button><button type="button" class="pf-th" id="thBtn" onclick="cycleTheme()" aria-label="Change appearance" style="margin-left:6px"></button></div>
     <div class="lp-body">
       <div class="pf-head">
         <div class="pf-av" id="pfAv" aria-hidden="true"></div>
@@ -1986,7 +2013,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // open / close; the phone's Back button closes the page instead of leaving the site
   function setBackground(on){
     Array.prototype.forEach.call(document.body.children, function(el){
-      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'listSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'listSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
       if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
     });
     document.body.style.overflow = on ? 'hidden' : '';
@@ -2382,7 +2409,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (window.showTabsBar) window.showTabsBar();
   }
   function closeSort(){ const ov = document.getElementById('srtOv'); ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); }
-  function pickSort(k){ shopSort = k; closeSort(); closeCats(); renderShop(); const t = document.getElementById('shopGrid'), lim = document.getElementById('tabsBar').offsetHeight + document.getElementById('gridBar').offsetHeight + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 0); if (t && t.getBoundingClientRect().top < lim) window.scrollTo(0, (window.pageYOffset || 0) + t.getBoundingClientRect().top - lim - 8); }
+  function pickSort(k){ shopSort = k; closeSort(); closeCats(); renderShop(); const t = document.getElementById('shopGrid'), lim = tabsH() + document.getElementById('gridBar').offsetHeight + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 0); if (t && t.getBoundingClientRect().top < lim) window.scrollTo(0, (window.pageYOffset || 0) + t.getBoundingClientRect().top - lim - 8); }
   // ---- The top bar (logo, heart) hides while scrolling down and returns when scrolling up; the category bar stays ----
   (function(){
     const hdr = document.getElementById('hdr'); let last = window.pageYOffset || 0, hid = false;
@@ -2463,7 +2490,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     renderShop();
     // if the list has scrolled up under the sticky bars, bring its top back into view
     const t = document.getElementById('shopGrid');
-    const lim = document.getElementById('hdr').offsetHeight + document.getElementById('tabsBar').offsetHeight + document.getElementById('gridBar').offsetHeight;
+    const lim = document.getElementById('hdr').offsetHeight + tabsH() + document.getElementById('gridBar').offsetHeight;
     const top = t.getBoundingClientRect().top;
     if (top < lim) window.scrollTo(0, (window.pageYOffset || 0) + top - lim - 8);
   }
@@ -2476,12 +2503,12 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     sub.innerHTML = [['', ICON_ALL]].concat(SHOP_CATS).map(c => {
       const first = c[0] ? shopProducts.find(p => p.cat === c[0]) : null;
       const pic = first ? '<img src="images/shop/' + escapeHTML(first.id) + '.jpg" data-id="' + escapeHTML(first.id) + '" alt="" onerror="shopImgFail(this)">' : '';
-      return '<button type="button" class="chip' + (c[0] ? '' : ' allchip') + (shopCat === c[0] ? ' on' : '') + '" aria-pressed="' + (shopCat === c[0]) + '" onclick="setShopCat(\'' + c[0].replace(/'/g, "\\'") + '\')">'
+      return '<button type="button" class="chip' + (c[0] ? '' : ' allchip') + (shopCat === c[0] ? ' on' : '') + '" aria-pressed="' + (shopCat === c[0]) + '" onclick="' + (c[0] ? 'setShopCat(\'' + c[0].replace(/'/g, "\\'") + '\')' : 'catAllTap()') + '">'
         + '<span class="ci" aria-hidden="true"><span class="e">' + c[1] + '</span>' + pic + '</span>'
         + '<span class="cl">' + escapeHTML(c[0] || 'All') + '</span></button>';
     }).join('');
-    const on = sub.querySelector('.chip.on');
-    if (on) sub.scrollLeft = on.offsetLeft - (sub.clientWidth - on.offsetWidth) / 2;
+    const on = sub.querySelector('.chip.on'), tb = document.getElementById('tabsBar');
+    if (on) { if (sideCat()) tb.scrollTop = on.offsetTop - (tb.clientHeight - on.offsetHeight) / 2; else sub.scrollLeft = on.offsetLeft - (sub.clientWidth - on.offsetWidth) / 2; }
     syncSubTabs();
     const freq = shopProducts.filter(p => p.freq);
     document.getElementById('freqWrap').style.display = freq.length ? 'block' : 'none';
@@ -2639,7 +2666,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const sub = document.getElementById('subTabs');
     const subOn = sub.childNodes.length > 0;
     sub.classList.toggle('on', subOn); document.getElementById('tabsBar').style.display = subOn ? '' : 'none';
-    document.documentElement.style.setProperty('--tabs-h', document.getElementById('tabsBar').offsetHeight + 'px'); document.documentElement.style.setProperty('--stick', (document.getElementById('hdr').offsetHeight + document.getElementById('tabsBar').offsetHeight + 8) + 'px'); setBn();
+    document.documentElement.style.setProperty('--tabs-h', tabsH() + 'px'); document.documentElement.style.setProperty('--stick', (document.getElementById('hdr').offsetHeight + tabsH() + 8) + 'px'); setBn();
   }
   window.addEventListener('resize', syncSubTabs);
   function showTab(id, focusTab, auto){
@@ -2689,6 +2716,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     subFocus = document.activeElement; subOpen = id;
     if (id === 'fav') { showFavView('main'); favTab(lastOrder() ? 'last' : 'lists'); }
     if (id === 'profile') renderProfile();
+    if (id === 'cats') renderCatsPage();
     const pg = document.getElementById(id + 'Page'); pg.classList.add('on'); pg.setAttribute('aria-hidden', 'false');
     setBackground(true); pg.scrollTop = 0;
     try { history.pushState({ hudaSub: 1 }, ''); } catch (e) {}
@@ -3208,6 +3236,43 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       tb.setAttribute('aria-label', 'Text size: ' + nm + '. Tap to change.'); tb.title = 'Text size: ' + nm;
     }
   }
+  // ---- Side category column (phones) and the All categories page ----
+  function sideCat(){ return !!(window.matchMedia && window.matchMedia('(max-width: 699px)').matches); }
+  function tabsH(){ return sideCat() ? 0 : document.getElementById('tabsBar').offsetHeight; }
+  function catPic(c){
+    const first = c[0] ? shopProducts.find(p => p.cat === c[0]) : null;
+    return first ? '<img src="images/shop/' + escapeHTML(first.id) + '.jpg" data-id="' + escapeHTML(first.id) + '" alt="" onerror="shopImgFail(this)">' : '';
+  }
+  function renderCatsPage(){
+    document.getElementById('catsGrid').innerHTML = [['', ICON_ALL]].concat(SHOP_CATS).map(c => {
+      const n = c[0] ? shopProducts.filter(p => p.cat === c[0]).length : shopProducts.length;
+      return '<button type="button" class="cg-tile' + (shopCat === c[0] ? ' on' : '') + '" onclick="catPick(\'' + c[0].replace(/'/g, "\\'") + '\')">'
+        + '<span class="cg-pic" aria-hidden="true">' + (c[0] ? c[1] : ICON_ALL.replace('width="26" height="26"', 'width="40" height="40"')) + catPic(c) + '</span>'
+        + '<span>' + escapeHTML(c[0] || 'All items') + '</span><span class="cg-n">' + n + ' items</span></button>';
+    }).join('');
+  }
+  function catPick(name){ afterSubFn = function(){ setShopCat(name); }; closeSub(); }
+  function catAllTap(){ if (sideCat()) { openSub('cats'); } else setShopCat(''); }
+  (function(){   // swiping the column sideways opens the All categories page
+    const b = document.getElementById('tabsBar'); let x0 = 0, y0 = 0;
+    b.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    b.addEventListener('touchend', function(e){ const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; if (sideCat() && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) openSub('cats'); }, { passive: true });
+  })();
+  // Hand: right (column on the right edge) or left. Saved in huda_hand_v1.
+  const HAND_KEY = 'huda_hand_v1';
+  function getHand(){ try { return window.localStorage.getItem(HAND_KEY) === 'left' ? 'left' : 'right'; } catch (e) { return 'right'; } }
+  function applyHand(){
+    const h = getHand();
+    if (h === 'left') document.documentElement.setAttribute('data-hand', 'left'); else document.documentElement.removeAttribute('data-hand');
+    const b = document.getElementById('hdBtn');
+    if (b) {
+      b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="' + (h === 'left' ? 'M9 4v16' : 'M15 4v16') + '"/></svg>';
+      const n = h === 'left' ? 'Left hand: categories on the left' : 'Right hand: categories on the right';
+      b.setAttribute('aria-label', n + '. Tap to change.'); b.title = n;
+    }
+    if (window.syncSubTabs) syncSubTabs();
+  }
+  function cycleHand(){ try { window.localStorage.setItem(HAND_KEY, getHand() === 'left' ? 'right' : 'left'); } catch (e) {} applyHand(); gbSoon(); toast(getHand() === 'left' ? 'Categories on the left' : 'Categories on the right'); }
   // Appearance: Light, Dark or Auto (follows the phone). Saved in huda_theme_v1.
   const TH_KEY = 'huda_theme_v1', TH_NAMES = { light: 'Light', dark: 'Dark', auto: 'Auto' };
   const TH_SVG = function(p){ return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
@@ -3234,7 +3299,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   // Backup and restore without a server: one WhatsApp-able text holding the phone's saved data
   const BK_PREFIX = 'HUDA-BACKUP-1:';
-  const BK_KEYS = ['huda_profile_v1', 'huda_addresses_v1', 'huda_lists_v1', 'huda_later_v1', 'huda_prev_orders_v1', 'huda_cart_v1', 'huda_textsize_v1', 'huda_fulfil_v1', 'huda_lastreq_v1', 'huda_lang_v1', 'huda_people_v1', 'huda_forwho_v1', 'huda_theme_v1'];
+  const BK_KEYS = ['huda_profile_v1', 'huda_addresses_v1', 'huda_lists_v1', 'huda_later_v1', 'huda_prev_orders_v1', 'huda_cart_v1', 'huda_textsize_v1', 'huda_fulfil_v1', 'huda_lastreq_v1', 'huda_lang_v1', 'huda_people_v1', 'huda_forwho_v1', 'huda_theme_v1', 'huda_hand_v1'];
   function bkEncode(str){
     const bytes = new TextEncoder().encode(str);
     let bin = '';
@@ -3659,7 +3724,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.getElementById('pfMain').classList.add('on'); document.getElementById('pfBackup').classList.remove('on'); document.getElementById('pfEditV').classList.remove('on');
     paintLang();
     window.paintInstall();
-    paintTextSize(); applyTheme();
+    paintTextSize(); applyTheme(); applyHand();
     document.getElementById('pfName').value = profile.name;
     document.getElementById('pfPhone').value = profile.phone;
     document.getElementById('pfAge').value = profile.age || '';
