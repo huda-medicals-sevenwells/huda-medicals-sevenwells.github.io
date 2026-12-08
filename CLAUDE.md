@@ -62,6 +62,7 @@ One page for all screens. Phones (below 700 px) are the main design: 3 product c
 - Frequent items, lists, Buy later, orders: items are stored as copies; item identity = shop id if it has one, else lower-cased name + pack (itemKey). The order history array is orderHist; lastOrder() takes the items sharing the newest t.
 
 ## Side category column (Dec 9)
+Update: default side is LEFT (html[data-hand] is always set: left unless huda_hand_v1 = right); phones show 2 cards per row (last @media block of <style>); .allchip is sticky; body.cat-hide hides the column (swipe to the edge); #catsPage has no All tile. Heart page: #favTabs is a sticky side column inside #favPage (content in #favContent); miniCard/favQty/favRm/favDelList draw the cards and minus buttons; swiping right on #shop opens it.
 On phones (below 700 px) #tabsBar is a fixed column (70 px) at the right edge, chips stacked top to bottom; --tabs-h is 0 there (tabsH() / sideCat() helpers) and #shop gets 76 px padding. Left-handed: html[data-hand="left"] (key huda_hand_v1, early head script, applyHand/cycleHand, #hdBtn in the profile top bar, in BK_KEYS) moves the column and padding to the left. The All chip (catAllTap) and a sideways swipe on the column open openSub('cats') = #catsPage (renderCatsPage, catPick). 700 px and wider keep the old horizontal bar.
 
 ## localStorage keys (all start with huda_; wipeData() removes every huda_ key)
