@@ -596,6 +596,7 @@
   .profile-btn{ position:relative; }
   .fav-dot{ position:absolute; top:-2px; right:-2px; width:11px; height:11px; border-radius:50%; background:#F5A623; border:2px solid #0D7072; display:none; }
   .fav-dot.on{ display:block; }
+  .nav-btn .fav-dot{ top:7px; right:calc(50% - 20px); border-color:var(--white); }
   .req-row button.save-link{ margin-right:8px; }
   .cart-note{ margin:14px 0 4px; }
   .for-link{ background:none; border:none; padding:0; color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); text-decoration:underline; cursor:pointer; }
@@ -636,7 +637,7 @@
   .nav-btn.home svg{ width:28px; height:28px; }
   .nav-btn:active{ filter:brightness(0.85); }
   .nav-btn:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
-  #locBtn, #profileBtn{ display:none !important; }
+  #locBtn{ display:none !important; }
   #searchTop .suggest-box{ position:fixed; left:10px; right:10px; top:70px; margin:0; max-height:calc(100vh - 90px - var(--bn-h,0px)); overflow-y:auto; z-index:81; }
   .rc-cards{ gap:8px; padding:6px 14px 12px; }
   .rc-card{ flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:6px 6px 6px 12px; border-radius:999px; }
@@ -784,6 +785,66 @@
     .pheart{ width:30px; height:30px; } .pheart svg{ width:16px; height:16px; }
     .psz button{ font-size:calc(11px*var(--ts,1)); } .psz .psel{ font-size:calc(11px*var(--ts,1)); } .padd{ font-size:calc(12px*var(--ts,1)); }
   }
+
+  /* ---- Location strip in the top bar (hides with it), cart split 75/25 with sliding sections, order info line and popup (Dec 9) ---- */
+  #hdr{ padding-top:38px; }
+  .locstrip{ position:absolute; top:7px; left:14px; right:14px; height:26px; display:flex; align-items:center; gap:6px; padding:0 2px; background:none; border:none; border-bottom:1px solid rgba(11,35,35,0.08); color:var(--ink); font-family:'Inter',sans-serif; font-size:calc(12.5px*var(--ts,1)); text-align:left; cursor:pointer; min-width:0; -webkit-appearance:none; appearance:none; }
+  .locstrip svg{ flex:0 0 auto; color:var(--teal-deep); }
+  .locstrip .ls-t{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .locstrip .ls-t b{ font-weight:700; }
+  .locstrip .ls-t span{ color:#3F5A5A; margin-left:6px; }
+  .locstrip:focus-visible{ outline:2px solid var(--teal); outline-offset:1px; }
+  #cartPage.on{ display:flex; flex-direction:column; overflow:hidden; }
+  #cartPage .lp-view{ display:none; flex:1 1 auto; min-height:0; width:100%; }
+  #cartPage .lp-view.on{ display:flex; flex-direction:column; }
+  #cartPage .lp-bar{ flex:0 0 auto; position:static; }
+  #cartPage .lp-body{ flex:1 1 auto; min-height:0; padding:0; display:flex; flex-direction:column; position:relative; overflow:hidden; }
+  #cartMain{ flex:1 1 75%; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:12px 16px 18px; }
+  #cartSelAct{ position:sticky; top:-12px; z-index:3; background:var(--paper); }
+  #cartDock{ flex:0 0 25%; min-height:150px; max-height:210px; padding:8px 14px 12px; background:var(--white); border-top:1px solid rgba(11,35,35,0.1); box-shadow:0 -8px 18px -12px rgba(11,35,35,0.35); display:flex; flex-direction:column; justify-content:center; }
+  .dock-h{ font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(12px*var(--ts,1)); letter-spacing:.4px; text-transform:uppercase; color:#4F6868; margin:0 2px 8px; }
+  #cartTabs{ display:flex; gap:8px; }
+  #cartTabs button{ position:relative; flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:12px 2px 10px; border-radius:16px; border:1.5px solid #D5E5E5; background:var(--paper); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(11.5px*var(--ts,1)); white-space:nowrap; cursor:pointer; }
+  #cartTabs button:active{ transform:scale(0.97); }
+  #cartTabs .ct-ic{ width:40px; height:40px; border-radius:50%; background:#E3F3F1; display:flex; align-items:center; justify-content:center; }
+  #cartTabs button[data-t="del"] .ct-ic{ background:#FBE5E5; color:#C1272D; }
+  #cartTabs button[data-t="later"] .ct-ic{ background:#FDEBC8; color:#8A5600; }
+  #cartTabs button[data-t="need"] .ct-ic{ background:#E1F5E8; color:#19874C; }
+  #cartTabs .ct-ic svg{ width:21px; height:21px; }
+  #cartTabs .ct-n{ position:absolute; top:5px; right:6px; min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:#0B5B5D; color:#fff; font-size:calc(11px*var(--ts,1)); font-style:normal; line-height:20px; text-align:center; display:none; }
+  #cartTabs .ct-n.on{ display:block; }
+  #cartTabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#fff; }
+  #cartScrim{ position:absolute; top:0; right:0; bottom:0; left:0; z-index:5; background:rgba(11,35,35,0.4); opacity:0; pointer-events:none; transition:opacity .25s ease; }
+  #cartScrim.on{ opacity:1; pointer-events:auto; }
+  #cartViews{ position:absolute; left:0; right:0; bottom:0; height:76%; z-index:6; background:var(--paper); border-radius:20px 20px 0 0; box-shadow:0 -14px 34px -10px rgba(11,35,35,0.45); overflow-y:auto; overscroll-behavior:contain; padding:6px 16px 24px; transform:translateY(104%); visibility:hidden; transition:transform .27s ease, visibility 0s linear .27s; }
+  #cartViews.open{ transform:none; visibility:visible; transition:transform .27s ease, visibility 0s; }
+  #cartViews::before{ content:''; display:block; width:44px; height:5px; border-radius:3px; background:#C5D6D6; margin:4px auto 12px; }
+  .oi-line{ width:100%; display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:14px; border:1.5px dashed #0B5B5D; background:var(--white); color:var(--ink); font-family:'Inter',sans-serif; text-align:left; cursor:pointer; -webkit-appearance:none; appearance:none; }
+  .oi-line.done{ border-style:solid; border-color:#19874C; }
+  .oi-line .oi-ic{ flex:0 0 34px; width:34px; height:34px; border-radius:50%; background:#E3F3F1; color:var(--teal-deep); display:flex; align-items:center; justify-content:center; }
+  .oi-line .oi-t{ flex:1 1 auto; min-width:0; font-size:calc(13.5px*var(--ts,1)); font-weight:600; line-height:1.35; overflow-wrap:anywhere; }
+  .oi-line small{ display:block; font-weight:500; color:#4F6868; font-size:calc(11.5px*var(--ts,1)); }
+  .oi-line .oi-go{ flex:0 0 auto; font-size:24px; line-height:1; color:#0B5B5D; }
+  #infoSheet{ z-index:150; }
+  .oi-row{ display:flex; gap:10px; align-items:flex-start; }
+  .oi-sel{ appearance:auto; -webkit-appearance:menulist; }
+  .oi-same{ display:flex; align-items:center; gap:8px; margin:10px 0 2px; font-size:calc(13px*var(--ts,1)); font-weight:600; }
+  .oi-same input{ width:20px; height:20px; accent-color:#0B5B5D; margin:0; }
+  .oi-skip{ display:block; width:100%; margin-top:6px; padding:10px; background:none; border:none; color:#4F6868; font-family:'Inter',sans-serif; font-size:calc(13px*var(--ts,1)); font-weight:600; text-decoration:underline; cursor:pointer; }
+
+  /* ---- Cart button in the top bar, Favorites page with a floating Sort by button (Dec 9) ---- */
+  #hdr .cart-badge{ border-color:var(--white); top:-3px; right:-3px; }
+  .ro-fab{ position:fixed; right:14px; bottom:calc(var(--bn-h,0px) + 14px); z-index:104; display:flex; align-items:center; gap:6px; height:38px; padding:0 14px; border-radius:999px; border:none; background:var(--teal-deep); color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; box-shadow:0 8px 18px -6px rgba(11,35,35,0.5); }
+  .ro-fab:active{ filter:brightness(0.9); }
+  #roScrim{ display:none; position:fixed; top:0; right:0; bottom:0; left:0; z-index:103; }
+  #roScrim.on{ display:block; }
+  .ro-menu{ display:none; position:fixed; right:14px; bottom:calc(var(--bn-h,0px) + 60px); z-index:105; min-width:210px; padding:6px; background:var(--white); border:1px solid rgba(11,35,35,0.12); border-radius:16px; box-shadow:0 14px 34px -8px rgba(11,35,35,0.45); }
+  .ro-menu.on{ display:block; }
+  .ro-menu button{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 12px; border:none; border-radius:10px; background:none; color:var(--ink); font-family:'Inter',sans-serif; font-size:calc(14px*var(--ts,1)); font-weight:600; text-align:left; cursor:pointer; }
+  .ro-menu button.on{ background:#E3F3F1; color:#0B5B5D; }
+  .ro-menu button .tick{ font-weight:700; }
+  #reorderPage .lp-body{ padding-bottom:84px; }
+  .ro-manage{ display:inline-block; margin:0 0 10px; padding:8px 14px; border-radius:999px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; }
 </style>
 <script>
 (function(){ try { var t = window.localStorage.getItem('huda_textsize_v1'); var m = { large: 1.15, xlarge: 1.3 }; if (m[t]) document.documentElement.style.setProperty('--ts', m[t]); } catch (e) {} })();
@@ -798,6 +859,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="header" id="hdr">
   <h1 class="sr-only">Huda Medicals: Request a Product</h1>
+  <button type="button" class="locstrip" id="locStrip" aria-haspopup="dialog" onclick="openLoc()" aria-label="Choose delivery location"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="ls-t" id="locStripT"><b>Add your delivery location</b></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <button type="button" class="profile-btn" id="upTopBtn" onclick="openPhotoChat()" aria-label="Upload a prescription or product photo on WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   <a class="wordmark" href="home.html" aria-label="Huda Medicals: shop info, hours and contact"><span class="w1">Huda</span> <span class="w2">Medicals</span></a>
   <button type="button" class="loc-btn" id="locBtn" aria-haspopup="dialog" onclick="openLoc()" aria-label="Choose delivery location">
@@ -810,11 +872,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   </button>
   <div class="hdr-search" id="hdrSearch"></div>
   <div class="hdr-right">
-    <button type="button" class="profile-btn" id="favBtn" aria-haspopup="dialog" onclick="openSub('fav')" aria-label="My lists and frequent items"><i class="fav-dot" id="favDot"></i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
 
-    <button type="button" class="profile-btn" id="profileBtn" aria-haspopup="dialog" onclick="openSub('profile')" aria-label="My profile">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-  </button>
+    <button type="button" class="profile-btn cart-top" id="cartBtn" aria-haspopup="dialog" onclick="openCart()" aria-label="Cart, empty"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-badge" id="cartBadge" style="display:none">0</span></button>
   </div>
 </div>
 
@@ -912,7 +971,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="botnav" id="botNav">
   <div class="navrow">
     <button type="button" class="nav-btn home" id="homeBtn" onclick="navGo(goHome)" aria-label="Home: show all items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
-    <button type="button" class="nav-btn" id="reorderNavBtn" onclick="navGo(openReorder)" aria-haspopup="dialog" aria-label="Reorder: my previously ordered items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20 3.5v4.4h-4.4"/></svg><span>Reorder</span></button>
+    <button type="button" class="nav-btn" id="reorderNavBtn" onclick="navGo(openReorder)" aria-haspopup="dialog" aria-label="Favorites: my ordered items and lists"><i class="fav-dot" id="favDot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Favorites</span></button>
     <button type="button" class="nav-btn" id="sendBtn" onclick="navGo(openContact)" aria-label="Call or WhatsApp the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Send</span></button>
     <button type="button" class="nav-btn" id="searchNavBtn" onclick="navGo(focusSearch)" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
     <button type="button" class="nav-btn" id="profNavBtn" onclick="navGo(function(){ openSub('profile'); })" aria-label="My profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profile</span></button>
@@ -926,17 +985,17 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   </div>
 </div>
 <div class="srt-ov" id="cpOv" onclick="closeCats()" aria-hidden="true"><div class="cp-box" id="cpBox" role="dialog" aria-label="Categories" onclick="event.stopPropagation()"></div></div>
-<div class="fabs" id="fabs">
-    <button type="button" class="fab fab-cart" id="cartBtn" aria-haspopup="dialog" onclick="openCart()" aria-label="Cart, empty"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-badge" id="cartBadge" style="display:none">0</span></button>
-</div>
 
 <div class="locpage" id="catsPage" role="dialog" aria-modal="true" aria-label="All categories" aria-hidden="true">
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">All categories</h2></div>
   <div class="lp-body"><div class="cg-sec">Shop by category</div><div class="cg-grid" id="catsGrid"></div></div>
 </div>
-<div class="locpage" id="reorderPage" role="dialog" aria-modal="true" aria-label="Reorder: items you ordered before" aria-hidden="true">
-  <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Reorder</h2></div>
-  <div class="lp-body"><p class="freq-note" id="roNote">Items you ordered before. Tap Add to put one back on your request list.</p><div class="pgrid" id="reorderGrid"></div><div class="add-card" id="roEmpty" style="display:none"><p class="empty-note">Your earlier orders will show here, saved only on your phone.</p></div></div>
+<div class="locpage" id="reorderPage" role="dialog" aria-modal="true" aria-label="Favorites: items you ordered before" aria-hidden="true">
+  <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Favorites</h2></div>
+  <div class="lp-body"><p class="freq-note" id="roNote"></p><div id="reorderGrid"></div><div class="add-card" id="roEmpty" style="display:none"><p class="empty-note" id="roEmptyT">Your earlier orders will show here, saved only on your phone.</p></div></div>
+  <div id="roScrim" onclick="roMenu(false)" aria-hidden="true"></div>
+  <div class="ro-menu" id="roMenu" role="menu" aria-label="Sort by"></div>
+  <button type="button" class="ro-fab" id="roFab" aria-haspopup="menu" aria-expanded="false" onclick="roMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg><span>Sort by</span></button>
 </div>
 <div class="locpage" id="favPage" role="dialog" aria-modal="true" aria-label="My lists and frequent items" aria-hidden="true">
   <div class="lp-view on" id="favMain">
@@ -1059,8 +1118,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="lp-view on">
     <div class="lp-bar"><button type="button" class="lp-back" onclick="cartBack()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2><button type="button" class="lp-ico" onclick="openLoc()" aria-label="Delivery location"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><a class="lp-ico lp-call" href="tel:+919962269992" aria-label="Call the shop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a><button type="button" class="lp-ico lp-send" onclick="sendRequest()" aria-label="Send via WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
     <div class="lp-body">
-      <div id="cartSticky"><div class="ptabs ctabs" id="cartTabs" role="tablist" aria-label="Cart extras"><button type="button" role="tab" data-t="del" onclick="cartTab('del')">Deleted</button><button type="button" role="tab" data-t="list" onclick="cartTab('list')">Lists</button><button type="button" role="tab" data-t="later" onclick="cartTab('later')">Buy later</button><button type="button" role="tab" data-t="need" onclick="cartTab('need')">Suggested</button></div><div id="cartSelAct"></div></div>
       <div id="cartMain">
+      <div id="cartSelAct"></div>
       <div class="cart-addr" id="cartAddr"></div>
       
       <div id="listWrap"><p class="empty-note">Nothing added yet.</p></div>
@@ -1070,20 +1129,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         <p class="lp-note" id="fuInfo" style="margin:8px 0 0"></p>
       </div>
       <div class="cart-note" id="cartFor" style="display:none">
-        <label class="fm-lbl" style="margin-top:0">Who is this for?</label>
-        <div class="fm-chips" id="forChips" role="group" aria-label="Who is this for" style="flex-wrap:wrap"></div>
-        <p class="lp-note" id="forSel" style="margin:8px 0 0;display:none"></p>
-        <div class="for-form" id="forForm" style="display:none">
-          <label class="fm-lbl" for="fpName" style="margin-top:0">Short name</label>
-          <input type="text" class="fm-input" id="fpName" maxlength="20" placeholder="e.g. Mom, Dad, Son" autocomplete="off">
-          <label class="fm-lbl" for="fpAge">Age</label>
-          <input type="text" class="fm-input" id="fpAge" inputmode="numeric" maxlength="3" autocomplete="off" style="max-width:140px">
-          <label class="fm-lbl">Sex</label>
-          <div class="fm-chips" role="group" aria-label="Sex"><button type="button" class="fm-chip" id="fps-Male" onclick="setForSex('Male')" aria-pressed="false">Male</button><button type="button" class="fm-chip" id="fps-Female" onclick="setForSex('Female')" aria-pressed="false">Female</button></div>
-          <div class="fm-err" id="fpErr" role="alert"></div>
-          <div class="for-act"><button type="button" class="fm-chip on" onclick="saveFor()">Save</button><button type="button" class="fm-chip" onclick="cancelFor()">Cancel</button></div>
-          <p class="lp-note" style="margin:10px 0 0">Age and sex help our pharmacist check doses. They stay on this phone and are sent only in your WhatsApp request.</p>
-        </div>
+        <button type="button" class="oi-line" id="oiLine" onclick="openInfo()" aria-haspopup="dialog"><span class="oi-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="oi-t" id="oiText">Fill bill &amp; order info<small>Patient, doctor, age, sex and address</small></span><span class="oi-go" aria-hidden="true">&rsaquo;</span></button>
       </div>
       <label class="cart-remind" id="cartRemindBox" style="display:none"><input type="checkbox" id="cartRemind"><span>Remind me to refill these every month</span></label>
       <div class="cart-note" id="cartNoteBox" style="display:none">
@@ -1097,11 +1143,33 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       
       <button type="button" class="tc-link" onclick="openTc()">Terms and conditions</button>
       </div>
-      <div id="cartViews" style="display:none"><div class="cv-back"><button type="button" onclick="cartTab('cart')" aria-label="Back to cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Cart</button><span id="cvTitle"></span></div><div id="cv-del"></div><div id="cv-list"></div><div id="cv-later"><p class="empty-note" id="laterEmpty">Nothing saved for later.</p><div id="laterCart"></div></div><div id="cartNeed"></div></div>
+      <div id="cartDock"><p class="dock-h">More for your cart</p><div id="cartTabs" role="tablist" aria-label="Cart extras"><button type="button" role="tab" data-t="del" onclick="cartTab('del')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg></span><span class="ct-l">Deleted</span><i class="ct-n" data-n="del"></i></button><button type="button" role="tab" data-t="list" onclick="cartTab('list')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="ct-l">Lists</span><i class="ct-n" data-n="list"></i></button><button type="button" role="tab" data-t="later" onclick="cartTab('later')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ct-l">Buy later</span><i class="ct-n" data-n="later"></i></button><button type="button" role="tab" data-t="need" onclick="cartTab('need')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="ct-l">Suggested</span><i class="ct-n" data-n="need"></i></button></div></div>
+      <div id="cartScrim" onclick="cartTab('cart')"></div>
+      <div id="cartViews" aria-hidden="true"><div class="cv-back"><button type="button" onclick="cartTab('cart')" aria-label="Back to cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Cart</button><span id="cvTitle"></span></div><div id="cv-del"></div><div id="cv-list"></div><div id="cv-later"><p class="empty-note" id="laterEmpty">Nothing saved for later.</p><div id="laterCart"></div></div><div id="cartNeed"></div></div>
     </div>
   </div>
 </div>
 
+<div class="sheet-bg" id="infoSheet" aria-hidden="true" onclick="if(event.target===this)closeInfo()">
+  <div class="sheet" id="infoBox" role="dialog" aria-modal="true" aria-labelledby="oiTitle" tabindex="-1">
+    <h2 class="sh-h" id="oiTitle">Bill &amp; order info</h2>
+    <p class="sh-sub">Write exactly as on the prescription, so we can make the bill and check doses.</p>
+    <label class="fm-lbl" for="oiName" style="margin-top:0">Patient name</label>
+    <input type="text" class="fm-input" id="oiName" maxlength="50" autocomplete="off" placeholder="Full name of the patient">
+    <div class="oi-row">
+      <div style="flex:1 1 0"><label class="fm-lbl" for="oiAge">Age</label><input type="text" class="fm-input" id="oiAge" inputmode="numeric" maxlength="3" autocomplete="off"></div>
+      <div style="flex:2 1 0"><label class="fm-lbl">Sex</label><div class="fm-chips" role="group" aria-label="Sex"><button type="button" class="fm-chip" id="oiSx-Male" onclick="oiSex('Male')" aria-pressed="false">Male</button><button type="button" class="fm-chip" id="oiSx-Female" onclick="oiSex('Female')" aria-pressed="false">Female</button></div></div>
+    </div>
+    <label class="fm-lbl" for="oiDoc">Doctor name</label>
+    <input type="text" class="fm-input" id="oiDoc" maxlength="50" autocomplete="off" placeholder="Doctor's name on the prescription">
+    <label class="fm-lbl">Address</label>
+    <div id="oiAddr"></div>
+    <div class="fm-err" id="oiErr" role="alert"></div>
+    <button type="button" class="fm-save" onclick="saveInfo()">Save</button>
+    <button type="button" class="oi-skip" id="oiSkipBtn" onclick="oiSkip()" style="display:none">Skip for now and send</button>
+    <button type="button" class="sh-cancel" onclick="closeInfo()">Cancel</button>
+  </div>
+</div>
 <div class="sheet-bg" id="listSheet" aria-hidden="true" onclick="if(event.target===this)closeSheet()">
   <div class="sheet" id="sheetBox" role="dialog" aria-modal="true" aria-labelledby="shTitle" tabindex="-1">
     <h2 class="sh-h" id="shTitle">Save to list</h2>
@@ -1717,8 +1785,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function cartTab(t){
     const was = cartT; cartT = t;
     const main = t === 'cart';
-    document.getElementById('cartMain').style.display = main ? '' : 'none';
-    document.getElementById('cartViews').style.display = main ? 'none' : '';
+    const cvEl = document.getElementById('cartViews'), scr = document.getElementById('cartScrim');   // the cart stays behind; the section slides up over it
+    cvEl.classList.toggle('open', !main); cvEl.setAttribute('aria-hidden', main ? 'true' : 'false'); if (scr) scr.classList.toggle('on', !main);
     ['del', 'list', 'later', 'need'].forEach(k => { const e = document.getElementById(k === 'need' ? 'cartNeed' : 'cv-' + k); if (e) e.style.display = k === t ? '' : 'none'; });
     document.querySelectorAll('#cartTabs button').forEach(b => { const on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     const ttl = document.getElementById('cvTitle'); if (ttl) ttl.textContent = ({ del: 'Deleted', list: 'Lists', later: 'Buy later', need: 'Suggested' })[t] || '';
@@ -1730,7 +1798,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       if (was === 'cart' && !main) { try { history.pushState({ hudaCart: 1, v: 1 }, ''); } catch (e) {} }
       else if (main && was !== 'cart' && history.state && history.state.v) { cartViewPop = true; history.back(); }
     }
-    const pg = document.getElementById('cartPage'); if (pg) pg.scrollTop = 0;
+    cvEl.scrollTop = 0;
   }
   let cartViewPop = false;
   let tcOpen = false, tcPop = false;
@@ -1848,6 +1916,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function selectSuggestion(idx){
     const r = catalog[idx];
     selectedProduct = r; rcAdd(r.n);
+    try { logSearch({ name: r.n, composition: r.c, manufacturer: r.m, p: r.p, rx: isRxRec(r) }); } catch (e) {}
     document.getElementById('prodName').value = r.n;
     // the box "Anything specific we should know?" is left for the customer's own words (the catalog unit, such as TABS, is not filled in)
     hideSuggestions();
@@ -1875,6 +1944,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const pack = packEl.value.trim();
     if (!name) { nameEl.focus(); return; }
     const item = { name, pack, qty: readQty() };
+    if (!selectedProduct) { try { logSearch({ name: name, pack: pack }); } catch (e) {} }
     if (selectedProduct) {
       if (selectedProduct.c) item.composition = selectedProduct.c;
       if (selectedProduct.m) item.manufacturer = selectedProduct.m;
@@ -1949,6 +2019,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     else if (gpsState === 'asking') { name = 'Locating\u2026'; sub = 'Checking your location'; }
     else { name = 'Add your location'; none = true; }
     lab.textContent = 'Location'; ad.textContent = name;
+    const lst = document.getElementById('locStripT'); if (lst) lst.innerHTML = none ? '<b>Add your delivery location</b>' : '<b>Deliver to ' + escapeHTML(name === 'Current' ? 'current location' : name) + '</b>' + (sub ? '<span>' + escapeHTML(sub) + '</span>' : '');
     document.getElementById('cartAddr').innerHTML = '<div class="ca-t"><div class="ca-l">' + (none ? 'No delivery address yet' : 'Deliver to ' + escapeHTML(name === 'Current' ? 'current location' : name)) + '</div>' + (none || !sub ? '' : '<div class="ca-a">' + escapeHTML(sub) + '</div>') + '</div><button type="button" class="ca-c" onclick="changeAddr()">' + (none ? 'Add' : 'Change') + '</button>';
   }
   function renderLoc(){ renderHeader(); if (locOpen) renderPage(); }
@@ -2038,7 +2109,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // open / close; the phone's Back button closes the page instead of leaving the site
   function setBackground(on){
     Array.prototype.forEach.call(document.body.children, function(el){
-      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'listSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'listSheet' || el.id === 'infoSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
       if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
     });
     document.body.style.overflow = on ? 'hidden' : '';
@@ -2124,9 +2195,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
           return '<div class="list-card"><div class="lc-top"><div class="lc-name">' + escapeHTML(l.name) + '</div><div class="lc-count">' + c + (c === 1 ? ' item' : ' items') + '</div></div><div class="lc-prev">' + (c ? escapeHTML(l.items.map(x => x.name).join(', ')) : 'Empty.') + '</div>'
             + (c ? '<div class="lc-act"><button type="button" class="lc-add" onclick="addListToCart(\'' + l.id + '\')">Add all to cart</button></div>' : '') + '</div>'; }).join('');
     const le = document.getElementById('laterEmpty'); if (le) le.style.display = later.length ? 'none' : '';
-    document.querySelectorAll('#cartTabs button').forEach(b => {
-      const t = b.getAttribute('data-t'), n = t === 'del' ? deleted.length : t === 'later' ? later.length : 0;
-      b.textContent = ({ del: 'Deleted', list: 'Lists', later: 'Buy later', need: 'Suggested' })[t] + (n ? ' (' + n + ')' : '');
+    document.querySelectorAll('#cartTabs .ct-n').forEach(b => {
+      const t = b.getAttribute('data-n'), n = t === 'del' ? deleted.length : t === 'later' ? later.length : t === 'list' ? lists.length : 0;
+      b.textContent = n > 99 ? '99+' : n; b.classList.toggle('on', n > 0);
     });
   }
   function cartLaterSel(){
@@ -2234,7 +2305,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.getElementById('cartFulfil').style.display = items.length ? '' : 'none';
     document.getElementById('cartRemindBox').style.display = items.length ? '' : 'none';
     document.getElementById('cartFor').style.display = items.length ? '' : 'none';
-    paintFor();
+    paintFor(); paintInfo();
     paintFulfil();
     document.getElementById('cartPriv').style.display = items.length ? '' : 'none';
     const mks = items.map(itemMark), kEl = document.getElementById('mkKey');
@@ -2254,6 +2325,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
   function sendRequest(){
     if (!items.length) return;
+    if (!oiSkipped && !getInfo().name) { openInfo(true); return; }   // ask for the bill and order info first
+    oiSkipped = false;
     if (!askOK('Send your list to the shop on WhatsApp?')) return;
     // WhatsApp formatting: *bold* for medicines and labels, _italic_ for notes (WhatsApp has no underline)
     const wa = v => String(v).replace(/[*_~`]/g, '').trim();
@@ -2277,13 +2350,17 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (document.getElementById('cartRemind').checked) info.push('*Refill reminder:* please remind me every month');
     if (profile.name) info.push('*Name:* ' + wa(profile.name));
     if (profile.phone) info.push('*Phone:* ' + wa(profile.phone));
-    const fp = people.filter(function(p){ return p.id === forWho; })[0];
-    if (fp) info.push('*Medicines for:* ' + wa(fp.name) + ' (' + ageSex(fp.age, fp.sex) + ')');
+    const oi = getInfo();
+    if (oi.name) info.push('*Patient:* ' + wa(oi.name) + (ageSex(oi.age, oi.sex) ? ' (' + ageSex(oi.age, oi.sex) + ')' : ''));
     else if (ageSex(profile.age, profile.sex)) info.push('*Age / Sex:* ' + ageSex(profile.age, profile.sex));
-    const dest = chosenAddr();
-    if (pickup) { /* no address needed for pickup */ }
+    if (oi.doc) info.push('*Doctor:* ' + wa(oi.doc));
+    const dest = chosenAddr(), pAddr = oi.pat ? addrById(oi.p) : null, bAddr = oi.bil ? addrById((oi.pat && oi.same) ? oi.p : (oi.pat ? oi.b : (oi.b || oi.p))) : null;
+    const addrTxt = function(a){ return a.text.replace(/[*_~`]/g, ''); };
+    if (pickup) { /* no delivery address needed for pickup */ }
+    else if (pAddr) info.push('*Deliver to patient (' + wa(pAddr.label) + '):*\n' + addrTxt(pAddr));
     else if (useGps && capturedLocation) info.push('*Location:* https://www.google.com/maps?q=' + capturedLocation.lat + ',' + capturedLocation.lng);
-    else if (dest) info.push('*Deliver to (' + wa(dest.label) + '):*\n' + dest.text.replace(/[*_~`]/g, ''));
+    else if (dest) info.push('*Deliver to (' + wa(dest.label) + '):*\n' + addrTxt(dest));
+    if (bAddr) info.push(oi.pat && oi.same ? '*Billing address:* same as the patient address' : '*Billing address (' + wa(bAddr.label) + '):*\n' + addrTxt(bAddr));
     if (info.length) out.push('', ...info);
     const text = out.join('\n');
     saveOrder(items);
@@ -2710,14 +2787,14 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (cartOpen || locOpen) return;
     cartFocus = document.activeElement; cartOpen = true;
     const pg = document.getElementById('cartPage'); pg.classList.add('on'); pg.setAttribute('aria-hidden', 'false');
-    setBackground(true); pg.scrollTop = 0; cartTab('cart');
+    setBackground(true); pg.scrollTop = 0; document.getElementById('cartMain').scrollTop = 0; cartTab('cart');
     try { history.pushState({ hudaCart: 1 }, ''); } catch (e) {}
     document.querySelector('#cartPage .lp-back').focus();
     if (!addrSel && gpsState === 'idle' && getFulfil() !== 'pickup') requestLocation(false);   // location is asked when the cart opens, only if no address is saved
   }
   function hideCart(){
     if (!cartOpen) return;
-    cartOpen = false; cartClosing = false; cartViewPop = false; if (cartT !== 'cart') cartTab('cart');
+    cartOpen = false; cartClosing = false; cartViewPop = false; if (cartT !== 'cart') cartTab('cart'); closeInfo();
     const pg = document.getElementById('cartPage'); pg.classList.remove('on'); pg.setAttribute('aria-hidden', 'true');
     setBackground(false);
     if (cartFocus && cartFocus.focus) cartFocus.focus();
@@ -2740,6 +2817,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (subOpen || cartOpen || locOpen) return;
     subFocus = document.activeElement; subOpen = id;
     if (id === 'fav') { showFavView('main'); favTab(lastOrder() ? 'last' : 'lists'); }
+    if (id === 'reorder') { roMenu(false); renderReorder(); }
     if (id === 'profile') renderProfile();
     if (id === 'cats') renderCatsPage();
     const pg = document.getElementById(id + 'Page'); pg.classList.add('on'); pg.setAttribute('aria-hidden', 'false');
@@ -2823,23 +2901,89 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     try { window.localStorage.removeItem(HIST_KEY); } catch (e) {}
     renderFreq();
   }
+  // ---- Favorites page: one grid, sorted by Frequently ordered / Last ordered / Saved lists / Most searched (key huda_rosort_v1). Searches are logged only on this phone (huda_searches_v1). ----
+  const ROSORTS = [['freq', 'Frequently ordered'], ['last', 'Last ordered'], ['lists', 'Saved lists'], ['searched', 'Most searched']];
+  const ROSORT_KEY = 'huda_rosort_v1', SRCH_KEY = 'huda_searches_v1', MAX_SRCH = 60;
+  let roSort = 'freq', searchLog = [];
+  try { const v = window.localStorage.getItem(ROSORT_KEY); if (ROSORTS.some(function(x){ return x[0] === v; })) roSort = v; } catch (e) {}
+  try { const d = JSON.parse(window.localStorage.getItem(SRCH_KEY) || '[]'); if (Array.isArray(d)) searchLog = d.filter(function(x){ return x && typeof x.name === 'string' && x.name; }).slice(0, MAX_SRCH); } catch (e) {}
+  function logSearch(r){
+    const name = String(r.name || '').replace(/\s+/g, ' ').trim().slice(0, 80); if (name.length < 2) return;
+    const rec = { name: name, pack: String(r.pack || '').slice(0, 60) }, k = itemKey(rec);
+    let x = searchLog.find(function(y){ return itemKey(y) === k; });
+    if (!x) { x = rec; x.sn = 0; searchLog.push(x); }
+    x.sn = (x.sn || 0) + 1; x.st = Date.now();
+    if (r.composition) x.composition = String(r.composition).slice(0, 160);
+    if (r.manufacturer) x.manufacturer = String(r.manufacturer).slice(0, 80);
+    if (r.p > 0) x.p = r.p;
+    if (r.rx) x.rx = true;
+    searchLog.sort(function(a, b){ return (b.sn - a.sn) || (b.st - a.st); });
+    if (searchLog.length > MAX_SRCH) searchLog.length = MAX_SRCH;
+    try { window.localStorage.setItem(SRCH_KEY, JSON.stringify(searchLog)); } catch (e) {}
+    try { gbSoon(); } catch (e) {}
+  }
+  function roMenu(force){
+    const m = document.getElementById('roMenu'), sc = document.getElementById('roScrim'), f = document.getElementById('roFab');
+    const on = (typeof force === 'boolean') ? force : !m.classList.contains('on');
+    if (on) m.innerHTML = ROSORTS.map(function(x){ const sel = x[0] === roSort; return '<button type="button" role="menuitemradio" aria-checked="' + sel + '" class="' + (sel ? 'on' : '') + '" onclick="roPick(\'' + x[0] + '\')"><span>' + x[1] + '</span>' + (sel ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join('');
+    m.classList.toggle('on', on); sc.classList.toggle('on', on); f.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  function roPick(k){ roSort = k; try { window.localStorage.setItem(ROSORT_KEY, k); } catch (e) {} roMenu(false); renderReorder(); const pg = document.getElementById('reorderPage'); if (pg) pg.scrollTop = 0; }
+  function roManage(){ afterSubFn = function(){ openSub('fav'); favTab('lists'); }; closeSub(); }
+  function roQty(i, d){
+    const x = searchLog[i]; if (!x) return;
+    const k = itemKey(x), j = items.findIndex(function(y){ return itemKey(y) === k; });
+    if (j < 0) { if (d < 0) return; if (items.length >= 50) { toast('Your list is full'); return; } items.push(histToItem(x)); }
+    else { items[j].qty = Math.min(999, (items[j].qty || 1) + d); if (items[j].qty < 1) items.splice(j, 1); }
+    render();
+  }
+  function roCard(x, fn, i, sub){
+    const k = itemKey(x), j = items.findIndex(function(y){ return itemKey(y) === k; }), q = j >= 0 ? (items[j].qty || 1) : 0;
+    const ctl = j >= 0
+      ? '<div class="pstep"><button type="button" onclick="' + fn + '(' + i + ',-1)" aria-label="One less">&minus;</button><span>' + q + '</span><button type="button" onclick="' + fn + '(' + i + ',1)" aria-label="One more">+</button></div>'
+      : '<button type="button" class="padd" onclick="' + fn + '(' + i + ',1)">Add</button>';
+    const sid = x.shopId ? escapeHTML(x.shopId) : '';
+    return '<div class="pcard"><div class="pimg"><div class="ph" aria-hidden="true">\uD83D\uDC8A</div>'
+      + (sid ? '<img src="images/shop/' + sid + '.jpg" data-id="' + sid + '" alt="" loading="lazy" onerror="shopImgFail(this)">' : '') + '</div>'
+      + '<div class="pname">' + escapeHTML(x.name) + (x.rx ? RX_MARK : '') + '</div>'
+      + (x.pack ? '<div class="ppack">' + escapeHTML(x.pack) + '</div>' : '')
+      + '<div class="ppack">' + sub + '</div>'
+      + '<div class="pctl">' + ctl + '</div></div>';
+  }
   function renderReorder(){
     const g = document.getElementById('reorderGrid'); if (!g) return;
-    document.getElementById('roEmpty').style.display = orderHist.length ? 'none' : 'block';
-    document.getElementById('roNote').style.display = orderHist.length ? '' : 'none';
-    g.innerHTML = orderHist.map((x, i) => {
-      const k = items.findIndex(y => itemKey(y) === x.k), q = k >= 0 ? (items[k].qty || 1) : 0;
-      const ctl = k >= 0
-        ? '<div class="pstep"><button type="button" onclick="freqQty(' + i + ',-1)" aria-label="One less">&minus;</button><span>' + q + '</span><button type="button" onclick="freqQty(' + i + ',1)" aria-label="One more">+</button></div>'
-        : '<button type="button" class="padd" onclick="freqQty(' + i + ',1)">Add</button>';
-      const sid = x.shopId ? escapeHTML(x.shopId) : '';
-      return '<div class="pcard"><div class="pimg"><div class="ph" aria-hidden="true">\uD83D\uDC8A</div>'
-        + (sid ? '<img src="images/shop/' + sid + '.jpg" data-id="' + sid + '" alt="" loading="lazy" onerror="shopImgFail(this)">' : '') + '</div>'
-        + '<div class="pname">' + escapeHTML(x.name) + (x.rx ? RX_MARK : '') + '</div>'
-        + (x.pack ? '<div class="ppack">' + escapeHTML(x.pack) + '</div>' : '')
-        + '<div class="ppack">Ordered ' + x.n + (x.n === 1 ? ' time' : ' times') + '</div>'
-        + '<div class="pctl">' + ctl + '</div></div>';
-    }).join('');
+    const empty = document.getElementById('roEmpty'), note = document.getElementById('roNote'), et = document.getElementById('roEmptyT');
+    const label = (ROSORTS.filter(function(x){ return x[0] === roSort; })[0] || ROSORTS[0])[1];
+    let html = '', has = false;
+    if (roSort === 'lists') {
+      has = lists.length > 0;
+      note.textContent = 'Sorted by: ' + label + '. Add a whole list to your cart in one tap.';
+      html = '<button type="button" class="ro-manage" onclick="roManage()">Manage lists</button>' + lists.map(function(l){
+        const c = l.items.length;
+        return '<div class="list-card"><div class="lc-top"><div class="lc-name">' + escapeHTML(l.name) + '</div><div class="lc-count">' + c + (c === 1 ? ' item' : ' items') + '</div></div>'
+          + (c ? '<div class="pgrid lc-grid">' + l.items.map(function(x, n){ return miniCard(x, 'l:' + l.id, n); }).join('') + '</div><div class="lc-act"><button type="button" class="lc-add" onclick="addListToCart(\'' + l.id + '\')">Add all to cart</button></div>' : '<div class="lc-prev">Empty.</div>') + '</div>';
+      }).join('');
+      et.textContent = 'No saved lists yet. Tap Manage lists to make one, like Father or Mother.';
+    } else if (roSort === 'searched') {
+      has = searchLog.length > 0;
+      note.textContent = 'Sorted by: ' + label + '. Tap Add to put an item on your list.';
+      html = '<div class="pgrid">' + searchLog.map(function(x, i){ return roCard(x, 'roQty', i, 'Searched ' + x.sn + (x.sn === 1 ? ' time' : ' times')); }).join('') + '</div>';
+      et.textContent = 'Medicines you search for will show here, saved only on your phone.';
+    } else {
+      has = orderHist.length > 0;
+      const rows = orderHist.map(function(x, i){ return { x: x, i: i }; });
+      if (roSort === 'last') rows.sort(function(a, b){ return (b.x.t || 0) - (a.x.t || 0); });
+      else rows.sort(function(a, b){ return (b.x.n - a.x.n) || ((b.x.t || 0) - (a.x.t || 0)); });
+      note.textContent = 'Sorted by: ' + label + '. Tap Add to put an item back on your list.';
+      html = '<div class="pgrid">' + rows.map(function(r){
+        const sub = roSort === 'last' ? 'Ordered ' + (r.x.t ? new Date(r.x.t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '') : 'Ordered ' + r.x.n + (r.x.n === 1 ? ' time' : ' times');
+        return roCard(r.x, 'freqQty', r.i, sub);
+      }).join('') + '</div>';
+      et.textContent = 'Your earlier orders will show here, saved only on your phone.';
+    }
+    g.innerHTML = has || roSort === 'lists' && lists.length ? html : '';
+    empty.style.display = has ? 'none' : 'block';
+    note.style.display = has ? '' : 'none';
   }
   function renderFreq(){
     renderReorder();
@@ -3056,7 +3200,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     lists = lists.filter(x => x.id !== id); persistLists(); renderLists(); toast('List deleted');
   }
   function renderLists(){
-    updateFavDot();
+    updateFavDot(); try { renderReorder(); } catch (e) {}
     const w = document.getElementById('listsWrap');
     if (!lists.length) {
       w.innerHTML = '<div class="add-card"><p class="empty-note">' + (listsOK ? 'No lists yet. Tap New list, or use Save to list in your cart.' : "This browser can't save lists.") + '</p></div>';
@@ -3269,6 +3413,80 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!askOK('Remove ' + p.name + ' from your family members?')) return;
     people = people.filter(function(x){ return x.id !== forWho; }); forWho = ''; persistPeople(); paintFor();
   }
+  // ---- Bill & order info: patient, doctor, age, sex and the patient / billing address (key huda_orderinfo_v1; replaces "Who is this for?") ----
+  const OI_KEY = 'huda_orderinfo_v1';
+  let oiS = null, oiPending = false, oiSkipped = false;
+  function getInfo(){
+    let d = {};
+    try { d = JSON.parse(window.localStorage.getItem(OI_KEY) || '{}') || {}; } catch (e) {}
+    return { name: String(d.name || '').slice(0, 50), age: String(d.age || '').replace(/\D/g, '').slice(0, 3), sex: d.sex === 'Female' ? 'Female' : (d.sex === 'Male' ? 'Male' : ''), doc: String(d.doc || '').slice(0, 50),
+      pat: d.pat !== false, bil: d.bil !== false, same: d.same !== false, p: String(d.p || ''), b: String(d.b || '') };
+  }
+  function addrById(id){ return id ? (addrs.find(function(a){ return a.id === id; }) || null) : null; }
+  function paintInfo(){
+    const t = document.getElementById('oiText'), b = document.getElementById('oiLine'); if (!t || !b) return;
+    const o = getInfo(), as = ageSex(o.age, o.sex).replace(', ', ' \u00b7 ');
+    if (o.name) {
+      const sub = []; if (as) sub.push(as); if (o.doc) sub.push('Dr. ' + o.doc.replace(/^dr\.?\s*/i, ''));
+      t.innerHTML = escapeHTML(o.name) + '<small>' + escapeHTML(sub.join(' \u00b7 ') || 'Tap to edit bill & order info') + '</small>';
+      b.classList.add('done');
+    } else { t.innerHTML = 'Fill bill &amp; order info<small>Patient, doctor, age, sex and address</small>'; b.classList.remove('done'); }
+  }
+  function oiSex(k){ oiS.sex = k; paintOiSex(); }
+  function paintOiSex(){ ['Male', 'Female'].forEach(function(k){ const b = document.getElementById('oiSx-' + k), on = oiS.sex === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+  function oiSelHTML(key){
+    if (!addrs.length) return '<p class="lp-note" style="margin:6px 0 0">No saved address yet. <button type="button" class="for-link" onclick="oiAddAddr()">Add an address</button></p>';
+    let h = '<select class="fm-input oi-sel" aria-label="Choose address" onchange="oiPick(\'' + key + '\', this.value)"><option value="">Choose an address</option>';
+    addrs.forEach(function(a){ h += '<option value="' + escapeHTML(a.id) + '"' + (oiS[key] === a.id ? ' selected' : '') + '>' + escapeHTML(a.label + ' - ' + oneLine(a.text).slice(0, 60)) + '</option>'; });
+    return h + '</select><p class="lp-note" style="margin:6px 0 0"><button type="button" class="for-link" onclick="oiAddAddr()">+ Add a new address</button></p>';
+  }
+  function paintOiAddr(){
+    const s = oiS, chip = function(l, on, fn){ return '<button type="button" class="fm-chip' + (on ? ' on' : '') + '" onclick="' + fn + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + l + '</button>'; };
+    let h = '<div class="fm-chips">' + chip('Patient address', s.pat, "oiTog('pat')") + chip('Billing address', s.bil, "oiTog('bil')") + '</div>';
+    if (s.pat && s.bil) h += '<label class="oi-same"><input type="checkbox"' + (s.same ? ' checked' : '') + ' onchange="oiSame(this.checked)">Both are the same address</label>';
+    if (s.pat && s.bil && !s.same) h += '<label class="fm-lbl">Patient address</label>' + oiSelHTML('p') + '<label class="fm-lbl">Billing address</label>' + oiSelHTML('b');
+    else if (s.pat || s.bil) h += '<label class="fm-lbl">' + (s.pat && s.bil ? 'Patient and billing address' : (s.pat ? 'Patient address' : 'Billing address')) + '</label>' + oiSelHTML(s.pat ? 'p' : 'b');
+    else h += '<p class="lp-note" style="margin:8px 0 0">No address will be added.</p>';
+    document.getElementById('oiAddr').innerHTML = h;
+  }
+  function oiTog(k){ oiS[k] = !oiS[k]; paintOiAddr(); }
+  function oiSame(v){ oiS.same = !!v; paintOiAddr(); }
+  function oiPick(k, v){ oiS[k] = v; }
+  function oiAddAddr(){ closeInfo(); changeAddr(); }
+  function openInfo(pend){
+    oiPending = !!pend; oiS = getInfo();
+    if (!addrById(oiS.p)) { const c = chosenAddr(); oiS.p = c ? c.id : ''; }
+    if (!addrById(oiS.b)) oiS.b = '';
+    document.getElementById('oiName').value = oiS.name; document.getElementById('oiAge').value = oiS.age; document.getElementById('oiDoc').value = oiS.doc;
+    document.getElementById('oiErr').style.display = 'none';
+    document.getElementById('oiSkipBtn').style.display = oiPending ? '' : 'none';
+    paintOiSex(); paintOiAddr();
+    const sh = document.getElementById('infoSheet'); sh.classList.add('on'); sh.setAttribute('aria-hidden', 'false');
+    if (!oiS.name) setTimeout(function(){ try { document.getElementById('oiName').focus(); } catch (e) {} }, 60);
+  }
+  function closeInfo(){
+    const sh = document.getElementById('infoSheet'); if (!sh || !sh.classList.contains('on')) return;
+    sh.classList.remove('on'); sh.setAttribute('aria-hidden', 'true'); oiPending = false;
+  }
+  function saveInfo(){
+    const nm = document.getElementById('oiName').value.replace(/\s+/g, ' ').trim().slice(0, 50), ag = document.getElementById('oiAge').value.replace(/\D/g, '').slice(0, 3), dc = document.getElementById('oiDoc').value.replace(/\s+/g, ' ').trim().slice(0, 50), err = document.getElementById('oiErr');
+    const bad = function(m){ err.textContent = m; err.style.display = 'block'; };
+    if (!nm) return bad('Please type the patient name.');
+    if (!ag || Number(ag) < 1 || Number(ag) > 120) return bad('Please type the age (1 to 120).');
+    if (!oiS.sex) return bad('Please choose Male or Female.');
+    if (!dc && items.some(function(it){ return isRxItem(it); })) return bad('Please type the doctor name (needed for prescription medicines).');
+    if (addrs.length) {
+      if (oiS.pat && !addrById(oiS.p)) return bad('Please choose the patient address.');
+      if (oiS.bil && !(oiS.pat && oiS.same) && !addrById(oiS.pat ? oiS.b : (oiS.b || oiS.p))) return bad('Please choose the billing address.');
+    }
+    const out = { name: nm, age: String(Number(ag)), sex: oiS.sex, doc: dc, pat: oiS.pat, bil: oiS.bil, same: oiS.same, p: oiS.p, b: oiS.b };
+    if (!oiS.pat && oiS.bil) out.b = oiS.b || oiS.p;
+    try { window.localStorage.setItem(OI_KEY, JSON.stringify(out)); } catch (e) {}
+    try { gbSoon(); } catch (e) {}
+    const go = oiPending; closeInfo(); paintInfo();
+    if (go) sendRequest();
+  }
+  function oiSkip(){ oiSkipped = true; closeInfo(); sendRequest(); }
   // Text size (bigger text for older customers): key huda_textsize_v1, scales every font through --ts
   const TS_KEY = 'huda_textsize_v1', TS_MAP = { normal: 1, large: 1.15, xlarge: 1.3 };
   function getTextSize(){ try { const t = window.localStorage.getItem(TS_KEY); return TS_MAP[t] ? t : 'normal'; } catch (e) { return 'normal'; } }
@@ -3363,7 +3581,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   // Backup and restore without a server: one WhatsApp-able text holding the phone's saved data
   const BK_PREFIX = 'HUDA-BACKUP-1:';
-  const BK_KEYS = ['huda_profile_v1', 'huda_addresses_v1', 'huda_lists_v1', 'huda_later_v1', 'huda_prev_orders_v1', 'huda_cart_v1', 'huda_textsize_v1', 'huda_fulfil_v1', 'huda_lastreq_v1', 'huda_lang_v1', 'huda_people_v1', 'huda_forwho_v1', 'huda_theme_v1', 'huda_hand_v1'];
+  const BK_KEYS = ['huda_profile_v1', 'huda_addresses_v1', 'huda_lists_v1', 'huda_later_v1', 'huda_prev_orders_v1', 'huda_cart_v1', 'huda_textsize_v1', 'huda_fulfil_v1', 'huda_lastreq_v1', 'huda_lang_v1', 'huda_people_v1', 'huda_forwho_v1', 'huda_orderinfo_v1', 'huda_searches_v1', 'huda_theme_v1', 'huda_hand_v1'];
   function bkEncode(str){
     const bytes = new TextEncoder().encode(str);
     let bin = '';
