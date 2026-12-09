@@ -842,7 +842,11 @@
   .ro-menu button{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 12px; border:none; border-radius:10px; background:none; color:var(--ink); font-family:'Inter',sans-serif; font-size:calc(14px*var(--ts,1)); font-weight:600; text-align:left; cursor:pointer; }
   .ro-menu button.on{ background:#E3F3F1; color:#0B5B5D; }
   .ro-menu button .tick{ font-weight:700; }
-  #reorderPage .lp-body{ padding-bottom:84px; }
+  #reorderPage .lp-body{ padding-bottom:100px; }
+  .ro-tabs{ position:fixed; left:0; right:0; bottom:var(--bn-h,0px); z-index:110; display:flex; gap:6px; padding:6px 10px; background:var(--white); border-top:1px solid rgba(11,35,35,0.1); box-shadow:0 -3px 8px -5px rgba(11,35,35,0.25); }
+  .ro-tabs button{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 2px; border-radius:12px; border:1.5px solid #CFE3E3; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(10px*var(--ts,1)); line-height:1.2; cursor:pointer; }
+  .ro-tabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#fff; }
+
   .ro-manage{ display:inline-block; margin:0 0 10px; padding:8px 14px; border-radius:999px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; }
 </style>
 <script>
@@ -992,9 +996,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="locpage" id="reorderPage" role="dialog" aria-modal="true" aria-label="Favorites: items you ordered before" aria-hidden="true">
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Favorites</h2></div>
   <div class="lp-body"><p class="freq-note" id="roNote"></p><div id="reorderGrid"></div><div class="add-card" id="roEmpty" style="display:none"><p class="empty-note" id="roEmptyT">Your earlier orders will show here, saved only on your phone.</p></div></div>
-  <div id="roScrim" onclick="roMenu(false)" aria-hidden="true"></div>
-  <div class="ro-menu" id="roMenu" role="menu" aria-label="Sort by"></div>
-  <button type="button" class="ro-fab" id="roFab" aria-haspopup="menu" aria-expanded="false" onclick="roMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg><span>Sort by</span></button>
+  <div class="ro-tabs" id="roTabs" role="tablist" aria-label="Favorites"><button type="button" role="tab" data-t="freq" onclick="roPick('freq')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20 3v5h-5"/></svg><span>Frequent</span></button><button type="button" role="tab" data-t="last" onclick="roPick('last')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Last ordered</span></button><button type="button" role="tab" data-t="lists" onclick="roPick('lists')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Lists</span></button><button type="button" role="tab" data-t="searched" onclick="roPick('searched')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Most searched</span></button></div>
 </div>
 <div class="locpage" id="favPage" role="dialog" aria-modal="true" aria-label="My lists and frequent items" aria-hidden="true">
   <div class="lp-view on" id="favMain">
@@ -2922,12 +2924,12 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     try { gbSoon(); } catch (e) {}
   }
   function roMenu(force){
-    const m = document.getElementById('roMenu'), sc = document.getElementById('roScrim'), f = document.getElementById('roFab');
+    const m = document.getElementById('roMenu'), sc = document.getElementById('roScrim'), f = document.getElementById('roFab'); if (!m || !sc || !f) return;
     const on = (typeof force === 'boolean') ? force : !m.classList.contains('on');
     if (on) m.innerHTML = ROSORTS.map(function(x){ const sel = x[0] === roSort; return '<button type="button" role="menuitemradio" aria-checked="' + sel + '" class="' + (sel ? 'on' : '') + '" onclick="roPick(\'' + x[0] + '\')"><span>' + x[1] + '</span>' + (sel ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join('');
     m.classList.toggle('on', on); sc.classList.toggle('on', on); f.setAttribute('aria-expanded', on ? 'true' : 'false');
   }
-  function roPick(k){ roSort = k; try { window.localStorage.setItem(ROSORT_KEY, k); } catch (e) {} roMenu(false); renderReorder(); const pg = document.getElementById('reorderPage'); if (pg) pg.scrollTop = 0; }
+  function roPick(k){ roSort = k; try { window.localStorage.setItem(ROSORT_KEY, k); } catch (e) {} renderReorder(); const pg = document.getElementById('reorderPage'); if (pg) pg.scrollTop = 0; }
   function roManage(){ afterSubFn = function(){ openSub('fav'); favTab('lists'); }; closeSub(); }
   function roQty(i, d){
     const x = searchLog[i]; if (!x) return;
@@ -2951,6 +2953,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function renderReorder(){
     const g = document.getElementById('reorderGrid'); if (!g) return;
+    document.querySelectorAll('#roTabs button').forEach(function(b){ const on = b.getAttribute('data-t') === roSort; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     const empty = document.getElementById('roEmpty'), note = document.getElementById('roNote'), et = document.getElementById('roEmptyT');
     const label = (ROSORTS.filter(function(x){ return x[0] === roSort; })[0] || ROSORTS[0])[1];
     let html = '', has = false;
