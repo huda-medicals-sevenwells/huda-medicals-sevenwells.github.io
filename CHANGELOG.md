@@ -3,6 +3,7 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 9 (night): Use current location now asks for a short place name (street or landmark optional) and saves it as an address with its map point, so the pin and name stay after a refresh. The WhatsApp message adds a Map link for such an address. Saved addresses may carry ll {lat,lng}.
 - Dec 9 (night): Favorites page (the bottom-bar heart, #reorderPage): the floating Sort by button is gone; Frequent, Last ordered, Lists and Most searched are now tabs in a row just above the bottom bar (#roTabs, roPick).
 - Dec 9 (evening): the location line under the top bar shows only the pin and the place name (Add location when none). Heart page tabs (Last order, My lists, Frequent, Suggested) moved from the side column to a row just above the bottom bar.
 - Dec 9 (later): category column now on the LEFT by default (Profile hand button switches). Phones show 2 cards per row, a little bigger. All categories page has no All items tile. The All circle stays fixed at the top of the column. Swipe the column toward its edge to hide it (a thin strip stays), swipe back or tap the strip to show it; swipe toward the middle opens All categories. Heart page: tabs are now a side column (same side as categories) with names; Last order, My lists and Frequent show home-style cards with a small minus (erases the item from that list or from saved orders; minus beside a list name deletes the list). Swiping right on the product area opens the heart page.

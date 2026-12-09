@@ -1979,7 +1979,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   const PIN_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
   const DOTS_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>';
   let addrs = [], addrSel = null, addrOK = true;       // addrSel = id of the chosen saved address
-  let capturedLocation = null, useGps = false, gpsState = 'idle', gpsTok = 0;   // gpsState: idle | asking | shared | off | unsupported
+  let pendingLL = null, capturedLocation = null, useGps = false, gpsState = 'idle', gpsTok = 0;   // gpsState: idle | asking | shared | off | unsupported
   // ---- Back on the main page (Nov 30): first Back shows "Press Back again to exit", a second Back within 2 s leaves.
   // A guard entry (hudaGuard) sits on top of the page's own entry; it is added on the customer's first tap (Chrome skips
   // entries added without a tap) and again after each first Back. Inner pages (cart, profile, location) stack on top of it.
@@ -2029,7 +2029,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!navigator.geolocation) { gpsState = 'unsupported'; renderLoc(); return; }
     const tok = ++gpsTok; gpsState = 'asking'; renderLoc();
     navigator.geolocation.getCurrentPosition(
-      function(pos){ if (tok !== gpsTok) return; capturedLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude }; gpsState = 'shared'; useGps = true; renderLoc(); if (closeAfter && locOpen) closeLoc(); },
+      function(pos){ if (tok !== gpsTok) return; capturedLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude }; gpsState = 'shared'; useGps = true; renderLoc(); if (locOpen) { if (addrs.length < ADDR_MAX) { pendingLL = { lat: Math.round(capturedLocation.lat * 1e5) / 1e5, lng: Math.round(capturedLocation.lng * 1e5) / 1e5 }; openForm(null, '', true); } else if (closeAfter) closeLoc(); } },
       function(){ if (tok !== gpsTok) return; capturedLocation = null; gpsState = 'off'; useGps = false; renderLoc(); },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
     );
@@ -2080,11 +2080,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (v === 'list') renderPage();
   }
   function setLabel(t){ document.getElementById('fmLabel').value = t; document.getElementById('fmLabelErr').style.display = 'none'; }
-  function openForm(id, prefill){
+  function openForm(id, prefill, gps){
     if (!id && addrs.length >= ADDR_MAX) return;
+    if (!gps) pendingLL = null;
     const a = id ? addrs.find(x => x.id === id) : null;
     editId = a ? a.id : null;
-    document.getElementById('fmTitle').textContent = a ? 'Edit Address' : 'Add New Address';
+    document.getElementById('fmTitle').textContent = a ? 'Edit Address' : (gps ? 'Name this place' : 'Add New Address');
+    document.getElementById('fmText').placeholder = gps ? 'Street or landmark (optional)' : 'House or flat no., street, area, landmark';
     document.getElementById('fmText').value = a ? a.text : (prefill ? oneLine(prefill) : '');
     document.getElementById('fmLabel').value = a ? a.label : '';
     document.getElementById('fmLabelErr').style.display = 'none';
@@ -2094,14 +2096,15 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function saveForm(){
     const text = document.getElementById('fmText').value.replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
-    if (text.length < 5) { document.getElementById('fmErr').style.display = 'block'; document.getElementById('fmText').focus(); return; }
+    if (text.length < 5 && !(pendingLL && !editId && !text)) { document.getElementById('fmErr').style.display = 'block'; document.getElementById('fmText').focus(); return; }
     const label = oneLine(document.getElementById('fmLabel').value).slice(0, 24);
     if (!label) { document.getElementById('fmLabelErr').style.display = 'block'; document.getElementById('fmLabel').focus(); return; }
     if (editId) {
       const a = addrs.find(x => x.id === editId); if (a) { a.label = label; a.text = text; }
       persistAddrs(); renderLoc(); showView('list');
     } else {
-      const a = { id: 'a' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), label: label, text: text };
+      const a = { id: 'a' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), label: label, text: text || 'Live position shared' };
+      if (pendingLL) { a.ll = pendingLL; pendingLL = null; }
       addrs.unshift(a); gpsTok++; capturedLocation = null; useGps = false; gpsState = 'idle'; addrSel = a.id;
       persistAddrs(); renderLoc(); closeLoc();
     }
@@ -2356,7 +2359,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     else if (ageSex(profile.age, profile.sex)) info.push('*Age / Sex:* ' + ageSex(profile.age, profile.sex));
     if (oi.doc) info.push('*Doctor:* ' + wa(oi.doc));
     const dest = chosenAddr(), pAddr = oi.pat ? addrById(oi.p) : null, bAddr = oi.bil ? addrById((oi.pat && oi.same) ? oi.p : (oi.pat ? oi.b : (oi.b || oi.p))) : null;
-    const addrTxt = function(a){ return a.text.replace(/[*_~`]/g, ''); };
+    const addrTxt = function(a){ return a.text.replace(/[*_~`]/g, '') + (a.ll && isFinite(a.ll.lat) && isFinite(a.ll.lng) ? '\nMap: https://www.google.com/maps?q=' + a.ll.lat + ',' + a.ll.lng : ''); };
     if (pickup) { /* no delivery address needed for pickup */ }
     else if (pAddr) info.push('*Deliver to patient (' + wa(pAddr.label) + '):*\n' + addrTxt(pAddr));
     else if (useGps && capturedLocation) info.push('*Location:* https://www.google.com/maps?q=' + capturedLocation.lat + ',' + capturedLocation.lng);
