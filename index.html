@@ -174,12 +174,11 @@
     body:not(.srch) .fabs{ right:82px; } html[data-hand="left"] body:not(.srch) .fabs{ right:16px; }
   }
   /* ---- Heart page: side column of tabs (same side as the category column), contents as cards ---- */
-  #favPage .lp-body{ display:flex; gap:8px; align-items:flex-start; padding:10px 8px 28px; }
-  #favContent{ flex:1 1 0; min-width:0; }
-  #favPage #favTabs{ flex:0 0 64px; width:64px; flex-direction:column; gap:6px; padding:2px 0; position:-webkit-sticky; position:sticky; top:68px; order:0; background:transparent; }
-  html[data-hand="right"] #favPage #favTabs{ order:2; }
-  #favPage #favTabs button{ flex:0 0 auto; flex-direction:column; gap:4px; padding:8px 2px; width:100%; font-size:calc(9.5px*var(--ts,1)); line-height:1.2; font-weight:600; }
-  #favPage #favTabs button svg{ width:22px; height:22px; }
+  #favPage .lp-body{ display:block; padding:10px 12px 96px; }
+  #favContent{ min-width:0; }
+  #favPage #favTabs{ position:fixed; top:auto; height:auto; left:0; right:0; bottom:var(--bn-h,0px); z-index:110; display:flex; flex-direction:row; gap:6px; padding:6px 10px; margin:0; background:var(--white); border-top:1px solid rgba(11,35,35,0.1); box-shadow:0 -3px 8px -5px rgba(11,35,35,0.25); }
+  #favPage #favTabs button{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 2px; font-size:calc(10px*var(--ts,1)); line-height:1.2; font-weight:600; }
+  #favPage #favTabs button svg{ width:20px; height:20px; }
   .pminus{ position:absolute; top:4px; left:4px; z-index:2; width:26px; height:26px; border-radius:50%; border:1.5px solid #C1272D; background:rgba(255,255,255,0.95); color:#C1272D; font-size:calc(18px*var(--ts,1)); line-height:1; display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer; font-weight:700; }
   .lc-minus{ flex:0 0 auto; width:26px; height:26px; border-radius:50%; border:1.5px solid #C1272D; background:var(--white); color:#C1272D; font-size:calc(18px*var(--ts,1)); line-height:1; display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer; font-weight:700; }
   .lc-row{ display:flex; align-items:center; gap:8px; justify-content:space-between; }
@@ -2019,7 +2018,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     else if (gpsState === 'asking') { name = 'Locating\u2026'; sub = 'Checking your location'; }
     else { name = 'Add your location'; none = true; }
     lab.textContent = 'Location'; ad.textContent = name;
-    const lst = document.getElementById('locStripT'); if (lst) lst.innerHTML = none ? '<b>Add your delivery location</b>' : '<b>Deliver to ' + escapeHTML(name === 'Current' ? 'current location' : name) + '</b>' + (sub ? '<span>' + escapeHTML(sub) + '</span>' : '');
+    const lst = document.getElementById('locStripT'); if (lst) lst.innerHTML = '<b>' + escapeHTML(none ? 'Add location' : (name === 'Current' ? 'Current location' : name)) + '</b>';
     document.getElementById('cartAddr').innerHTML = '<div class="ca-t"><div class="ca-l">' + (none ? 'No delivery address yet' : 'Deliver to ' + escapeHTML(name === 'Current' ? 'current location' : name)) + '</div>' + (none || !sub ? '' : '<div class="ca-a">' + escapeHTML(sub) + '</div>') + '</div><button type="button" class="ca-c" onclick="changeAddr()">' + (none ? 'Add' : 'Change') + '</button>';
   }
   function renderLoc(){ renderHeader(); if (locOpen) renderPage(); }
