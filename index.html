@@ -646,9 +646,9 @@
   #ctOv{ align-items:flex-end; padding-bottom:calc(var(--bn-h,0px) + 14px); }
   .ct-pop{ display:flex; flex-direction:column; align-items:center; gap:10px; }
   .ct-fab{ display:flex; align-items:center; gap:10px; border:none; border-radius:999px; padding:13px 22px; color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(15px*var(--ts,1)); text-decoration:none; box-shadow:0 10px 24px -6px rgba(11,35,35,0.5); }
-  .ct-up{ background:#0B5B5D; cursor:pointer; }
+  .ct-up{ background:#C62828; cursor:pointer; }
   .ct-fab svg{ width:22px; height:22px; }
-  .ct-call{ background:var(--teal-deep); } .ct-wa{ background:#1FA855; }
+  .ct-call{ background:#2563B8; } .ct-wa{ background:#1FA855; }
   #cpOv{ align-items:flex-start; justify-content:flex-start; }
   .cp-box{ position:fixed; width:min(300px, calc(100vw - 20px)); max-height:min(62vh, 440px); overflow-y:auto; background:var(--white); color:var(--ink); border:1px solid rgba(11,35,35,0.12); border-radius:16px; box-shadow:0 14px 34px -8px rgba(11,35,35,0.45); padding:4px 14px; }
   .cp-box .srt-opt:last-child{ border-bottom:none; }
@@ -792,6 +792,7 @@
   .locstrip .ls-t{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .locstrip .ls-t b{ font-weight:700; }
   .locstrip .ls-t span{ color:#3F5A5A; margin-left:6px; }
+  .locstrip .ls-t .ls-d{ margin:0; font-weight:500; }
   .locstrip:focus-visible{ outline:2px solid var(--teal); outline-offset:1px; }
   #cartPage.on{ display:flex; flex-direction:column; overflow:hidden; }
   #cartPage .lp-view{ display:none; flex:1 1 auto; min-height:0; width:100%; }
@@ -878,6 +879,18 @@
   .wm-menu .wm-ic svg{ width:18px; height:18px; }
   .wm-menu b{ display:block; font-size:calc(14.5px*var(--ts,1)); font-weight:600; line-height:1.25; }
   .wm-menu small{ display:block; font-size:calc(11.5px*var(--ts,1)); color:#4F6868; line-height:1.35; margin-top:1px; }
+  /* Shop info at the bottom of the logo drop-down (Dec 11): location under the title, then icon-only buttons */
+  .wm-menu{ max-height:calc(100vh - 96px); overflow-y:auto; }
+  .wm-menu .wm-info{ margin:6px 4px 4px; padding:12px 6px 6px; border-top:1px solid rgba(11,35,35,0.1); }
+  .wm-menu .wm-info-t{ margin:0 0 6px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(14px*var(--ts,1)); color:var(--ink); }
+  .wm-menu .si-loc{ align-items:flex-start; gap:8px; padding:4px 2px; font-size:calc(12.5px*var(--ts,1)); line-height:1.45; }
+  .wm-menu .si-loc svg{ flex:0 0 auto; width:20px; height:20px; color:#C2410C; margin-top:1px; }
+  .wm-menu .si-btns{ display:flex; gap:6px; margin-top:10px; }
+  .wm-menu .si-b{ flex:1 1 0; min-width:0; height:44px; padding:0; border-radius:13px; justify-content:center; color:#FFFFFF; border:1.5px solid transparent; box-shadow:0 2px 0 rgba(11,35,35,0.14), 0 8px 14px -10px rgba(11,35,35,0.5); }
+  .wm-menu .si-b svg{ width:21px; height:21px; }
+  .wm-menu .si-b:active{ transform:translateY(1px); box-shadow:none; }
+  .wm-menu .si-call{ background:#2563B8; } .wm-menu .si-wa{ background:#1FA855; } .wm-menu .si-map{ background:#C2410C; } .wm-menu .si-save{ background:#0B5B5D; }
+  .wm-menu .si-mail{ background:#FFFFFF; color:#0B2323; border-color:#D5E5E5; }
   .nt-sec{ margin:4px 2px 10px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(12px*var(--ts,1)); letter-spacing:.5px; text-transform:uppercase; color:#4F6868; }
   .nt-poster{ display:block; width:100%; height:auto; border-radius:18px; margin-bottom:12px; }
   .nt-item{ display:flex; align-items:flex-start; gap:12px; padding:13px 14px; margin-bottom:10px; background:var(--white); border:1px solid rgba(11,35,35,0.1); border-radius:16px; }
@@ -888,7 +901,7 @@
   .nt-note{ margin:4px 2px 14px; font-size:calc(11.5px*var(--ts,1)); color:#5F7878; line-height:1.5; }
   .nt-go{ display:block; width:100%; min-height:46px; border:none; border-radius:14px; background:var(--teal-deep); color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(15px*var(--ts,1)); cursor:pointer; box-shadow:0 6px 14px -6px rgba(11,35,35,0.5); }
   .ct-pop .ct-fab{ width:min(250px,80vw); justify-content:flex-start; cursor:pointer; }
-  .ct-mail{ background:#2563B8; } .ct-map{ background:#C2410C; }
+  .ct-mail{ background:#FFFFFF; color:#0B2323; border:1.5px solid #D5E5E5; }
   .footer-note .fn-q{ display:block; margin-top:6px; font-style:italic; }
 </style>
 <script>
@@ -912,6 +925,17 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     <a role="menuitem" href="home.html#partner"><span class="wm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><b>Partner with us</b><small>Suppliers, clinics, health camps</small></span></a>
     <a role="menuitem" href="home.html#stay"><span class="wm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span><b>Stay connected</b><small>Install app, share, save contact, feedback, rate us</small></span></a>
     <a role="menuitem" href="home.html#about"><span class="wm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span><b>About us</b><small>Address, licences, privacy policy</small></span></a>
+    <div class="wm-info" role="group" aria-labelledby="wmInfoT">
+      <p class="wm-info-t" id="wmInfoT">Shop info</p>
+      <a class="si-loc" role="menuitem" href="https://maps.app.goo.gl/MUbMRhBBVutyp8mb8" target="_blank" rel="noopener" onclick="wmSet(false)" aria-label="Shop location, open in Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>109(52), St. Xavier Street, Seven Wells, George Town, Chennai 600001</span></a>
+      <div class="si-btns">
+        <a class="si-b si-call" role="menuitem" href="tel:+919962269992" onclick="wmSet(false)" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+        <a class="si-b si-wa" role="menuitem" href="https://wa.me/919962269992?text=Hi%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener" onclick="wmSet(false)" aria-label="Message on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+        <a class="si-b si-mail" role="menuitem" href="mailto:hudamedicals.sevenwells@gmail.com?subject=Huda%20Medicals%20enquiry" onclick="wmSet(false)" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        <a class="si-b si-map" role="menuitem" href="https://maps.app.goo.gl/MUbMRhBBVutyp8mb8" target="_blank" rel="noopener" onclick="wmSet(false)" aria-label="Locate us in Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        <a class="si-b si-save" role="menuitem" href="huda-medicals.vcf" onclick="wmSet(false)" aria-label="Save contact number"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg></a>
+      </div>
+    </div>
   </div>
   <button type="button" class="loc-btn" id="locBtn" aria-haspopup="dialog" onclick="openLoc()" aria-label="Choose delivery location">
     <span class="loc-top">
@@ -1034,7 +1058,6 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     <a class="ct-fab ct-call" href="tel:+919962269992" onclick="closeContact()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a>
     <a class="ct-fab ct-wa" href="https://wa.me/919962269992?text=Hi%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener" onclick="closeContact()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span>Message</span></a>
     <a class="ct-fab ct-mail" href="mailto:hudamedicals.sevenwells@gmail.com?subject=Huda%20Medicals%20enquiry" onclick="closeContact()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
-    <a class="ct-fab ct-map" href="https://maps.app.goo.gl/MUbMRhBBVutyp8mb8" target="_blank" rel="noopener" onclick="closeContact()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Locate us</span></a>
     <button type="button" class="ct-fab ct-up" onclick="closeContact(); openPhotoChat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Upload Rx</span></button>
   </div>
 </div>
@@ -2070,7 +2093,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     else if (gpsState === 'asking') { name = 'Locating\u2026'; sub = 'Checking your location'; }
     else { name = 'Add your location'; none = true; }
     lab.textContent = 'Location'; ad.textContent = name;
-    const lst = document.getElementById('locStripT'); if (lst) lst.innerHTML = '<b>' + escapeHTML(none ? 'Add location' : (name === 'Current' ? 'Current location' : name)) + '</b>';
+    const lst = document.getElementById('locStripT'); if (lst) lst.innerHTML = none ? '<b>Add your delivery location</b>' : '<span class="ls-d">Delivering to</span> <b>' + escapeHTML(name === 'Current' ? 'current location' : name) + '</b>';
     document.getElementById('cartAddr').innerHTML = '<div class="ca-t"><div class="ca-l">' + (none ? 'No delivery address yet' : 'Deliver to ' + escapeHTML(name === 'Current' ? 'current location' : name)) + '</div>' + (none || !sub ? '' : '<div class="ca-a">' + escapeHTML(sub) + '</div>') + '</div><button type="button" class="ca-c" onclick="changeAddr()">' + (none ? 'Add' : 'Change') + '</button>';
   }
   function renderLoc(){ renderHeader(); if (locOpen) renderPage(); }
