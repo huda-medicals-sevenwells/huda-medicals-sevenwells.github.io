@@ -1,0 +1,200 @@
+--- a/index.html
++++ b/index.html
+@@ -804,11 +804,11 @@
+   #cartTabs{ display:flex; gap:6px; }
+   #cartTabs button{ position:relative; flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 2px 5px; border-radius:12px; border:1.5px solid #D5E5E5; background:var(--paper); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(11px*var(--ts,1)); white-space:nowrap; cursor:pointer; }
+   #cartTabs button:active{ transform:scale(0.97); }
+-  #cartTabs .ct-ic{ width:26px; height:26px; border-radius:50%; background:#E3F3F1; display:flex; align-items:center; justify-content:center; }
++  #cartTabs .ct-ic, .ro-tabs .ct-ic{ width:26px; height:26px; border-radius:50%; background:#E3F3F1; display:flex; align-items:center; justify-content:center; }
+   #cartTabs button[data-t="del"] .ct-ic{ background:#FBE5E5; color:#C1272D; }
+   #cartTabs button[data-t="later"] .ct-ic{ background:#FDEBC8; color:#8A5600; }
+   #cartTabs button[data-t="need"] .ct-ic{ background:#E1F5E8; color:#19874C; }
+-  #cartTabs .ct-ic svg{ width:15px; height:15px; }
++  #cartTabs .ct-ic svg, .ro-tabs .ct-ic svg{ width:15px; height:15px; }
+   #cartTabs .ct-n{ position:absolute; top:2px; right:4px; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:#0B5B5D; color:#fff; font-size:calc(10px*var(--ts,1)); font-style:normal; line-height:16px; text-align:center; display:none; }
+   #cartTabs .ct-n.on{ display:block; }
+   #cartTabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#fff; }
+@@ -832,8 +832,6 @@
+   #infoSheet{ z-index:150; }
+   .oi-row{ display:flex; gap:10px; align-items:flex-start; }
+   .oi-sel{ appearance:auto; -webkit-appearance:menulist; }
+-  .oi-same{ display:flex; align-items:center; gap:8px; margin:10px 0 2px; font-size:calc(13px*var(--ts,1)); font-weight:600; }
+-  .oi-same input{ width:20px; height:20px; accent-color:#0B5B5D; margin:0; }
+   .oi-skip{ display:block; width:100%; margin-top:6px; padding:10px; background:none; border:none; color:#4F6868; font-family:'Inter',sans-serif; font-size:calc(13px*var(--ts,1)); font-weight:600; text-decoration:underline; cursor:pointer; }
+ 
+   /* ---- Cart button in the top bar, Favorites page with a floating Sort by button (Dec 9) ---- */
+@@ -852,6 +850,18 @@
+   .ro-tabs button{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 2px; border-radius:12px; border:1.5px solid #CFE3E3; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(10px*var(--ts,1)); line-height:1.2; cursor:pointer; }
+   .ro-tabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#fff; }
+ 
++  /* Look and feel pass 1 (Dec 10): Quick order tabs use the same icon-in-circle look as the cart tabs; one primary and one secondary button style */
++  .ro-tabs button{ border-color:#D5E5E5; background:var(--paper); padding:6px 2px 5px; }
++  .ro-tabs button[data-t="last"] .ct-ic{ background:#FDEBC8; color:#8A5600; }
++  .ro-tabs button[data-t="lists"] .ct-ic{ background:#E1ECFB; color:#1F55A8; }
++  .ro-tabs button[data-t="searched"] .ct-ic{ background:#E1F5E8; color:#19874C; }
++  .ro-tabs button.on .ct-ic{ background:rgba(255,255,255,0.2); color:#fff; }
++  .fm-save, .cart-send, .lc-add{ min-height:46px; border-radius:12px; box-shadow:0 2px 0 rgba(11,35,35,0.14), 0 8px 14px -10px rgba(11,35,35,0.5); }
++  .fm-save:active, .cart-send:active, .lc-add:active{ transform:translateY(1px); box-shadow:none; }
++  .lc-edit, .ro-manage{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:40px; border-radius:12px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; }
++  .ts-chips .fm-chip{ display:inline-flex; align-items:center; gap:6px; border-radius:12px; border-color:#D5E5E5; background:var(--paper); }
++  .ts-chips .fm-chip.on{ background:var(--teal-deep); border-color:var(--teal-deep); }
++  .ts-chips .fm-chip svg{ width:16px; height:16px; flex:0 0 auto; }
+   .ro-manage{ display:inline-block; margin:0 0 10px; padding:8px 14px; border-radius:999px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; }
+ </style>
+ <script>
+@@ -1001,7 +1011,7 @@
+ <div class="locpage" id="reorderPage" role="dialog" aria-modal="true" aria-label="Quick order: items you ordered before" aria-hidden="true">
+   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Quick order</h2></div>
+   <div class="lp-body"><p class="freq-note" id="roNote"></p><div id="reorderGrid"></div><div class="add-card" id="roEmpty" style="display:none"><p class="empty-note" id="roEmptyT">Your earlier orders will show here, saved only on your phone.</p></div></div>
+-  <div class="ro-tabs" id="roTabs" role="tablist" aria-label="Quick order"><button type="button" role="tab" data-t="freq" onclick="roPick('freq')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20 3v5h-5"/></svg><span>Frequent</span></button><button type="button" role="tab" data-t="last" onclick="roPick('last')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Last ordered</span></button><button type="button" role="tab" data-t="lists" onclick="roPick('lists')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Lists</span></button><button type="button" role="tab" data-t="searched" onclick="roPick('searched')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Most searched</span></button></div>
++  <div class="ro-tabs" id="roTabs" role="tablist" aria-label="Quick order"><button type="button" role="tab" data-t="freq" onclick="roPick('freq')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20 3v5h-5"/></svg></span><span>Frequent</span></button><button type="button" role="tab" data-t="last" onclick="roPick('last')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Last ordered</span></button><button type="button" role="tab" data-t="lists" onclick="roPick('lists')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg></span><span>Lists</span></button><button type="button" role="tab" data-t="searched" onclick="roPick('searched')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span>Most searched</span></button></div>
+ </div>
+ <div class="locpage" id="favPage" role="dialog" aria-modal="true" aria-label="My lists and frequent items" aria-hidden="true">
+   <div class="lp-view on" id="favMain">
+@@ -1131,7 +1141,7 @@
+       <div id="listWrap"><p class="empty-note">Nothing added yet.</p></div>
+       <div class="cart-note" id="cartFulfil" style="display:none">
+         <label class="fm-lbl" style="margin-top:0">How do you want it?</label>
+-        <div class="fm-chips ts-chips" role="group" aria-label="Home delivery or pick up"><button type="button" class="fm-chip" id="fu-delivery" onclick="setFulfil('delivery')" aria-pressed="true">Home delivery</button><button type="button" class="fm-chip" id="fu-pickup" onclick="setFulfil('pickup')" aria-pressed="false">Pick up at shop</button></div>
++        <div class="fm-chips ts-chips" role="group" aria-label="Home delivery or pick up"><button type="button" class="fm-chip" id="fu-delivery" onclick="setFulfil('delivery')" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Home delivery</button><button type="button" class="fm-chip" id="fu-pickup" onclick="setFulfil('pickup')" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Pick up at shop</button></div>
+         <p class="lp-note" id="fuInfo" style="margin:8px 0 0"></p>
+       </div>
+       <div class="cart-note" id="cartFor" style="display:none">
+@@ -1167,7 +1177,7 @@
+     </div>
+     <label class="fm-lbl" for="oiDoc">Doctor name</label>
+     <input type="text" class="fm-input" id="oiDoc" maxlength="50" autocomplete="off" placeholder="Doctor's name on the prescription">
+-    <label class="fm-lbl">Address</label>
++    <label class="fm-lbl">Patient address</label>
+     <div id="oiAddr"></div>
+     <div class="fm-err" id="oiErr" role="alert"></div>
+     <button type="button" class="fm-save" onclick="saveInfo()">Save</button>
+@@ -2374,13 +2384,12 @@
+     if (oi.name) info.push('*Patient:* ' + wa(oi.name) + (ageSex(oi.age, oi.sex) ? ' (' + ageSex(oi.age, oi.sex) + ')' : ''));
+     else if (ageSex(profile.age, profile.sex)) info.push('*Age / Sex:* ' + ageSex(profile.age, profile.sex));
+     if (oi.doc) info.push('*Doctor:* ' + wa(oi.doc));
+-    const dest = chosenAddr(), pAddr = oi.pat ? addrById(oi.p) : null, bAddr = oi.bil ? addrById((oi.pat && oi.same) ? oi.p : (oi.pat ? oi.b : (oi.b || oi.p))) : null;
++    const dest = chosenAddr(), pAddr = oi.p ? addrById(oi.p) : null;
+     const addrTxt = function(a){ return a.text.replace(/[*_~`]/g, '') + (a.ll && isFinite(a.ll.lat) && isFinite(a.ll.lng) ? '\nMap: https://www.google.com/maps?q=' + a.ll.lat + ',' + a.ll.lng : ''); };
+     if (pickup) { /* no delivery address needed for pickup */ }
+     else if (pAddr) info.push('*Deliver to patient (' + wa(pAddr.label) + '):*\n' + addrTxt(pAddr));
+     else if (useGps && capturedLocation) info.push('*Location:* https://www.google.com/maps?q=' + capturedLocation.lat + ',' + capturedLocation.lng);
+     else if (dest) info.push('*Deliver to (' + wa(dest.label) + '):*\n' + addrTxt(dest));
+-    if (bAddr) info.push(oi.pat && oi.same ? '*Billing address:* same as the patient address' : '*Billing address (' + wa(bAddr.label) + '):*\n' + addrTxt(bAddr));
+     if (info.length) out.push('', ...info);
+     const text = out.join('\n');
+     saveOrder(items);
+@@ -2975,13 +2984,11 @@
+     const label = (ROSORTS.filter(function(x){ return x[0] === roSort; })[0] || ROSORTS[0])[1];
+     let html = '', has = false;
+     if (roSort === 'lists') {
+-      has = lists.length > 0;
+-      note.textContent = 'Sorted by: ' + label + '. Add a whole list to your cart in one tap.';
+-      html = '<button type="button" class="ro-manage" onclick="roManage()">Manage lists</button>' + lists.map(function(l){
+-        const c = l.items.length;
+-        return '<div class="list-card"><div class="lc-top"><div class="lc-name">' + escapeHTML(l.name) + '</div><div class="lc-count">' + c + (c === 1 ? ' item' : ' items') + '</div></div>'
+-          + (c ? '<div class="pgrid lc-grid">' + l.items.map(function(x, n){ return miniCard(x, 'l:' + l.id, n); }).join('') + '</div><div class="lc-act"><button type="button" class="lc-add" onclick="addListToCart(\'' + l.id + '\')">Add all to cart</button></div>' : '<div class="lc-prev">Empty.</div>') + '</div>';
+-      }).join('');
++      const seenK = {}, cards = [];
++      lists.forEach(function(l){ l.items.forEach(function(x, n){ const k = x.k || itemKey(x); if (seenK[k]) return; seenK[k] = 1; cards.push(miniCard(x, 'l:' + l.id, n)); }); });
++      has = cards.length > 0;
++      note.textContent = 'Sorted by: ' + label + '. Tap + to add an item to your cart.';
++      html = '<button type="button" class="ro-manage" onclick="roManage()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Manage lists</button>' + (cards.length ? '<div class="pgrid">' + cards.join('') + '</div>' : '');
+       et.textContent = 'No saved lists yet. Tap Manage lists to make one, like Father or Mother.';
+     } else if (roSort === 'searched') {
+       has = searchLog.length > 0;
+@@ -3000,7 +3007,7 @@
+       }).join('') + '</div>';
+       et.textContent = 'Your earlier orders will show here, saved only on your phone.';
+     }
+-    g.innerHTML = has || roSort === 'lists' && lists.length ? html : '';
++    g.innerHTML = (has || roSort === 'lists') ? html : '';
+     empty.style.display = has ? 'none' : 'block';
+     note.style.display = has ? '' : 'none';
+   }
+@@ -3439,7 +3446,7 @@
+     let d = {};
+     try { d = JSON.parse(window.localStorage.getItem(OI_KEY) || '{}') || {}; } catch (e) {}
+     return { name: String(d.name || '').slice(0, 50), age: String(d.age || '').replace(/\D/g, '').slice(0, 3), sex: d.sex === 'Female' ? 'Female' : (d.sex === 'Male' ? 'Male' : ''), doc: String(d.doc || '').slice(0, 50),
+-      pat: d.pat !== false, bil: d.bil !== false, same: d.same !== false, p: String(d.p || ''), b: String(d.b || '') };
++      p: String(d.p || '') };
+   }
+   function addrById(id){ return id ? (addrs.find(function(a){ return a.id === id; }) || null) : null; }
+   function paintInfo(){
+@@ -3453,29 +3460,29 @@
+   }
+   function oiSex(k){ oiS.sex = k; paintOiSex(); }
+   function paintOiSex(){ ['Male', 'Female'].forEach(function(k){ const b = document.getElementById('oiSx-' + k), on = oiS.sex === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+-  function oiSelHTML(key){
+-    if (!addrs.length) return '<p class="lp-note" style="margin:6px 0 0">No saved address yet. <button type="button" class="for-link" onclick="oiAddAddr()">Add an address</button></p>';
+-    let h = '<select class="fm-input oi-sel" aria-label="Choose address" onchange="oiPick(\'' + key + '\', this.value)"><option value="">Choose an address</option>';
+-    addrs.forEach(function(a){ h += '<option value="' + escapeHTML(a.id) + '"' + (oiS[key] === a.id ? ' selected' : '') + '>' + escapeHTML(a.label + ' - ' + oneLine(a.text).slice(0, 60)) + '</option>'; });
+-    return h + '</select><p class="lp-note" style="margin:6px 0 0"><button type="button" class="for-link" onclick="oiAddAddr()">+ Add a new address</button></p>';
+-  }
++  function oiNorm(t){ return String(t || '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim(); }
+   function paintOiAddr(){
+-    const s = oiS, chip = function(l, on, fn){ return '<button type="button" class="fm-chip' + (on ? ' on' : '') + '" onclick="' + fn + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + l + '</button>'; };
+-    let h = '<div class="fm-chips">' + chip('Patient address', s.pat, "oiTog('pat')") + chip('Billing address', s.bil, "oiTog('bil')") + '</div>';
+-    if (s.pat && s.bil) h += '<label class="oi-same"><input type="checkbox"' + (s.same ? ' checked' : '') + ' onchange="oiSame(this.checked)">Both are the same address</label>';
+-    if (s.pat && s.bil && !s.same) h += '<label class="fm-lbl">Patient address</label>' + oiSelHTML('p') + '<label class="fm-lbl">Billing address</label>' + oiSelHTML('b');
+-    else if (s.pat || s.bil) h += '<label class="fm-lbl">' + (s.pat && s.bil ? 'Patient and billing address' : (s.pat ? 'Patient address' : 'Billing address')) + '</label>' + oiSelHTML(s.pat ? 'p' : 'b');
+-    else h += '<p class="lp-note" style="margin:8px 0 0">No address will be added.</p>';
++    const a = addrById(oiS.p), pk = getFulfil() === 'pickup';
++    let h = '';
++    if (addrs.length) {
++      h += '<label class="fm-lbl" for="oiUse" style="margin-top:0">Use a saved address</label><select class="fm-input oi-sel" id="oiUse" onchange="oiUse(this.value)"><option value="">Choose a saved address, or type below</option>';
++      addrs.forEach(function(x){ h += '<option value="' + escapeHTML(x.id) + '"' + (oiS.p === x.id ? ' selected' : '') + '>' + escapeHTML(x.label + ' - ' + oneLine(x.text).slice(0, 60)) + '</option>'; });
++      h += '</select>';
++    }
++    h += '<label class="fm-lbl" for="oiAdText"' + (addrs.length ? '' : ' style="margin-top:0"') + '>House or flat no., street, area, landmark' + (pk ? ' (not needed for pick up)' : '') + '</label>'
++      + '<textarea class="fm-input" id="oiAdText" maxlength="250" autocomplete="street-address" placeholder="Full address of the patient"></textarea>'
++      + '<label class="fm-lbl" for="oiAdLabel">Short name for this place</label>'
++      + '<input type="text" class="fm-input" id="oiAdLabel" maxlength="24" autocomplete="off" placeholder="e.g. Home, Office, Mom">'
++      + '<div class="fm-chips"><button type="button" class="fm-chip" onclick="oiLbl(\'Home\')">Home</button><button type="button" class="fm-chip" onclick="oiLbl(\'Office\')">Office</button><button type="button" class="fm-chip" onclick="oiLbl(\'Mom\')">Mom</button></div>';
+     document.getElementById('oiAddr').innerHTML = h;
++    document.getElementById('oiAdText').value = a ? a.text : '';
++    document.getElementById('oiAdLabel').value = a ? a.label : (addrs.length ? '' : 'Home');
+   }
+-  function oiTog(k){ oiS[k] = !oiS[k]; paintOiAddr(); }
+-  function oiSame(v){ oiS.same = !!v; paintOiAddr(); }
+-  function oiPick(k, v){ oiS[k] = v; }
+-  function oiAddAddr(){ closeInfo(); changeAddr(); }
++  function oiUse(id){ oiS.p = id; const a = addrById(id); document.getElementById('oiAdText').value = a ? a.text : ''; document.getElementById('oiAdLabel').value = a ? a.label : ''; }
++  function oiLbl(v){ document.getElementById('oiAdLabel').value = v; }
+   function openInfo(pend){
+     oiPending = !!pend; oiS = getInfo();
+     if (!addrById(oiS.p)) { const c = chosenAddr(); oiS.p = c ? c.id : ''; }
+-    if (!addrById(oiS.b)) oiS.b = '';
+     document.getElementById('oiName').value = oiS.name; document.getElementById('oiAge').value = oiS.age; document.getElementById('oiDoc').value = oiS.doc;
+     document.getElementById('oiErr').style.display = 'none';
+     document.getElementById('oiSkipBtn').style.display = oiPending ? '' : 'none';
+@@ -3494,12 +3501,24 @@
+     if (!ag || Number(ag) < 1 || Number(ag) > 120) return bad('Please type the age (1 to 120).');
+     if (!oiS.sex) return bad('Please choose Male or Female.');
+     if (!dc && items.some(function(it){ return isRxItem(it); })) return bad('Please type the doctor name (needed for prescription medicines).');
+-    if (addrs.length) {
+-      if (oiS.pat && !addrById(oiS.p)) return bad('Please choose the patient address.');
+-      if (oiS.bil && !(oiS.pat && oiS.same) && !addrById(oiS.pat ? oiS.b : (oiS.b || oiS.p))) return bad('Please choose the billing address.');
++    // Patient address only (no billing address): typed here, or picked from the saved ones; a new one is saved to the list
++    const pk = getFulfil() === 'pickup', at = oiNorm(document.getElementById('oiAdText').value), lb = oneLine(document.getElementById('oiAdLabel').value).slice(0, 24);
++    let pid = '';
++    if (!pk && at.length < 5) return bad('Please type the patient address (house or flat no., street, area).');
++    if (at) {
++      if (!lb) return bad('Please give this place a short name, like Home or Office.');
++      const cur = addrById(oiS.p), dup = addrs.find(function(x){ return oiNorm(x.text) === at; });
++      if (cur && oiNorm(cur.text) === at) { if (cur.label !== lb) cur.label = lb; pid = cur.id; }
++      else if (dup) { pid = dup.id; }
++      else {
++        if (addrs.length >= ADDR_MAX) return bad('You have ' + ADDR_MAX + ' saved addresses. Pick one above, or remove one on the Location page.');
++        const na = { id: 'a' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), label: lb, text: at };
++        addrs.unshift(na); pid = na.id;
++      }
++      addrSel = pid; useGps = false; capturedLocation = null; gpsState = 'idle'; gpsTok++;
++      persistAddrs(); try { renderLoc(); } catch (e) {} try { renderHeader(); } catch (e) {}
+     }
+-    const out = { name: nm, age: String(Number(ag)), sex: oiS.sex, doc: dc, pat: oiS.pat, bil: oiS.bil, same: oiS.same, p: oiS.p, b: oiS.b };
+-    if (!oiS.pat && oiS.bil) out.b = oiS.b || oiS.p;
++    const out = { name: nm, age: String(Number(ag)), sex: oiS.sex, doc: dc, p: pid };
+     try { window.localStorage.setItem(OI_KEY, JSON.stringify(out)); } catch (e) {}
+     try { gbSoon(); } catch (e) {}
+     const go = oiPending; closeInfo(); paintInfo();
