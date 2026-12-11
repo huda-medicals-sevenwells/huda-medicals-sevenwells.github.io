@@ -924,7 +924,7 @@
   #fbThumb{ width:48px; height:48px; object-fit:cover; border-radius:10px; border:1px solid rgba(11,35,35,0.15); }
   .fb-x{ width:34px; height:34px; border-radius:50%; border:1.5px solid #D5E5E5; background:var(--paper); color:#4F6868; font-size:20px; line-height:1; cursor:pointer; }
   .fb-send{ display:flex; gap:10px; margin-top:20px; }
-  .fb-b{ flex:1 1 0; min-width:0; min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:0 8px; border-radius:12px; border:1.5px solid transparent; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); cursor:pointer; box-shadow:0 2px 0 rgba(11,35,35,0.14), 0 8px 14px -10px rgba(11,35,35,0.5); }
+  .fb-b{ text-decoration:none; flex:1 1 0; min-width:0; min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:0 8px; border-radius:12px; border:1.5px solid transparent; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); cursor:pointer; box-shadow:0 2px 0 rgba(11,35,35,0.14), 0 8px 14px -10px rgba(11,35,35,0.5); }
   .fb-b svg{ width:19px; height:19px; flex:0 0 auto; }
   .fb-wa{ background:#1FA855; color:#FFFFFF; }
   .fb-em{ background:#FFFFFF; color:#0B2323; border-color:#D5E5E5; }
@@ -1096,9 +1096,6 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     <div class="nt-tabs" id="ntTabs" role="tablist" aria-label="Updates and notifications"><button type="button" role="tab" data-t="offers" onclick="ntTab('offers')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span>Offers</span></button><button type="button" role="tab" data-t="wa" aria-haspopup="dialog" onclick="openWaPop()"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span>WhatsApp Channel</span></button><button type="button" role="tab" data-t="promo" onclick="ntTab('promo')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span><span>Promotions</span></button></div>
     <div id="ntP-offers" role="tabpanel">
     <img class="nt-poster" src="offer-poster.webp" alt="Huda Medicals Grand Opening Offer. Flat 10% off on all branded medicines, up to 45% off on genuine generic alternatives, plus 5% cashback. The 5% cashback is given on your bill and is valid for 30 days." loading="lazy" onerror="this.style.display='none'">
-    <div class="nt-item"><span class="nt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><div><b>Flat 10% off + 5% cashback*</b><small>On all branded medicines (OTC and prescription)</small></div></div>
-    <div class="nt-item"><span class="nt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><div><b>Up to 45% off + 5% cashback*</b><small>On genuine generic alternatives (special price)</small></div></div>
-    <p class="nt-note">*Cashback is given on your bill and is valid for 30 days. Daily needs get no offer. For prescription medicines, show a valid prescription at pickup or delivery.</p>
     <button type="button" class="nt-go" onclick="closeSub()">Start ordering</button>
     </div>
     <div id="ntP-promo" role="tabpanel" style="display:none">
@@ -1253,7 +1250,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       <div class="fb-box"><textarea class="fm-input" id="fbText" maxlength="1000" placeholder="Type here, or tap the microphone and speak"></textarea><button type="button" class="fb-mic" id="fbMic" onclick="fbMic()" aria-label="Speak your message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button></div>
       <label class="fm-lbl">Screenshot (optional)</label>
       <div class="fb-shot"><label class="fb-add" for="fbShot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span id="fbShotT">Add a screenshot</span></label><input type="file" id="fbShot" accept="image/*" onchange="fbPick(this)" hidden><img id="fbThumb" alt="Screenshot you added" hidden><button type="button" class="fb-x" id="fbX" onclick="fbClear()" aria-label="Remove screenshot" hidden>&times;</button></div>
-      <div class="fb-send"><button type="button" class="fb-b fb-wa" onclick="fbSend('wa')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Send on WhatsApp</button><button type="button" class="fb-b fb-em" onclick="fbSend('mail')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send by email</button></div>
+      <div class="fb-send"><a class="fb-b fb-wa" id="fbWaLink" href="https://wa.me/919962269992" target="_blank" rel="noopener" onclick="return fbSend(this, 'wa')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Send on WhatsApp</a><a class="fb-b fb-em" id="fbMailLink" href="mailto:hudamedicals.sevenwells@gmail.com" onclick="return fbSend(this, 'mail')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send by email</a></div>
       <p class="lp-note">With a screenshot, your phone asks where to send it: choose WhatsApp or your email app, then Huda Medicals.</p>
     </div>
   </div>
@@ -2245,7 +2242,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // open / close; the phone's Back button closes the page instead of leaving the site
   function setBackground(on){
     Array.prototype.forEach.call(document.body.children, function(el){
-      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'listSheet' || el.id === 'infoSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'listSheet' || el.id === 'infoSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
       if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
     });
     document.body.style.overflow = on ? 'hidden' : '';
@@ -4070,8 +4067,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const url = 'https://huda-medicals-sevenwells.github.io/';
     const text = 'Huda Medicals: order medicines on WhatsApp, search, add to cart and send. ' + url;
     if (navigator.share) {
-      navigator.share({ title: 'Huda Medicals', text: 'Huda Medicals: order medicines on WhatsApp.', url: url }).catch(function(err){ if (!err || err.name !== 'AbortError') window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); });
-    } else { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); }
+      navigator.share({ title: 'Huda Medicals', text: 'Huda Medicals: order medicines on WhatsApp.', url: url }).catch(function(err){ if (!err || err.name !== 'AbortError') window.location.href = 'https://wa.me/?text=' + encodeURIComponent(text); });
+    } else { window.location.href = 'https://wa.me/?text=' + encodeURIComponent(text); }
   }
   // ---- Language (English, Tamil, Hindi). Screen text is matched to a word list and swapped on the page;
   // the WhatsApp message to the shop always stays in English. LANG_SWITCH_ON=false: the choice only shows to
@@ -4216,21 +4213,29 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     r.onend = function(){ fbRec = null; btn.classList.remove('on'); };
     try { r.start(); fbRec = r; btn.classList.add('on'); } catch (e) { fbRec = null; toast('Voice typing is not available. Use the microphone on your keyboard.'); }
   }
-  function fbSend(how){
+  function fbSend(a, how){
     const msg = document.getElementById('fbText').value.trim();
-    if (!msg && !fbFile) { toast('Please write your message first.'); document.getElementById('fbText').focus(); return; }
+    if (!msg && !fbFile) { toast('Please write your message first.'); document.getElementById('fbText').focus(); return false; }
     const topic = document.getElementById('fbTopic').value, text = 'Huda Medicals feedback (' + topic + '):\n' + (msg || '(screenshot attached)');
     if (fbFile && navigator.canShare && navigator.share) {
       let ok = false; try { ok = navigator.canShare({ files: [fbFile] }); } catch (e) {}
       if (ok) {
         toast(how === 'wa' ? 'Choose WhatsApp, then Huda Medicals.' : 'Choose your email app and send to ' + SHOP_MAIL + '.');
         navigator.share({ files: [fbFile], text: text, title: 'Huda Medicals feedback' }).catch(function(err){ if (!err || err.name !== 'AbortError') toast('Could not share the screenshot. Please try again.'); });
-        return;
+        return false;
       }
     }
     if (fbFile) toast(how === 'wa' ? 'Add the screenshot in WhatsApp with the clip icon.' : 'Add the screenshot in your email with the clip icon.');
-    if (how === 'wa') window.open('https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-    else window.location.href = 'mailto:' + SHOP_MAIL + '?subject=' + encodeURIComponent('Huda Medicals feedback: ' + topic) + '&body=' + encodeURIComponent(msg);
+    // the link itself opens WhatsApp or the email app (more reliable than opening it from script)
+    a.href = how === 'wa' ? 'https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(text)
+      : 'mailto:' + SHOP_MAIL + '?subject=' + encodeURIComponent('Huda Medicals feedback: ' + topic) + '&body=' + encodeURIComponent(msg);
+    // if nothing opened after a moment, tell the customer what to do
+    setTimeout(function(){
+      if (document.visibilityState !== 'visible') return;
+      if (how === 'mail') { try { navigator.clipboard.writeText(SHOP_MAIL); } catch (e) {} toast('No email app opened? Write to ' + SHOP_MAIL + ' (address copied).'); }
+      else toast('WhatsApp did not open? Message us on +91 99622 69992.');
+    }, 1800);
+    return true;
   }
   function showPfView(v){
     document.getElementById('pfMain').classList.toggle('on', v === 'main');
