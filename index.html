@@ -805,11 +805,11 @@
   #cartTabs{ display:flex; gap:6px; }
   #cartTabs button{ position:relative; flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 2px 5px; border-radius:12px; border:1.5px solid #D5E5E5; background:var(--paper); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(11px*var(--ts,1)); white-space:nowrap; cursor:pointer; }
   #cartTabs button:active{ transform:scale(0.97); }
-  #cartTabs .ct-ic, .ro-tabs .ct-ic{ width:26px; height:26px; border-radius:50%; background:#E3F3F1; display:flex; align-items:center; justify-content:center; }
+  #cartTabs .ct-ic, .ro-tabs .ct-ic, .nt-tabs .ct-ic{ width:26px; height:26px; border-radius:50%; background:#E3F3F1; display:flex; align-items:center; justify-content:center; }
   #cartTabs button[data-t="del"] .ct-ic{ background:#FBE5E5; color:#C1272D; }
   #cartTabs button[data-t="later"] .ct-ic{ background:#FDEBC8; color:#8A5600; }
   #cartTabs button[data-t="need"] .ct-ic{ background:#E1F5E8; color:#19874C; }
-  #cartTabs .ct-ic svg, .ro-tabs .ct-ic svg{ width:15px; height:15px; }
+  #cartTabs .ct-ic svg, .ro-tabs .ct-ic svg, .nt-tabs .ct-ic svg{ width:15px; height:15px; }
   #cartTabs .ct-n{ position:absolute; top:2px; right:4px; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:#0B5B5D; color:#fff; font-size:calc(10px*var(--ts,1)); font-style:normal; line-height:16px; text-align:center; display:none; }
   #cartTabs .ct-n.on{ display:block; }
   #cartTabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#fff; }
@@ -882,10 +882,7 @@
   /* Shop info at the bottom of the logo drop-down (Dec 11): location under the title, then icon-only buttons */
   .wm-menu{ max-height:calc(100vh - 96px); overflow-y:auto; }
   .wm-menu .wm-info{ margin:6px 4px 4px; padding:12px 6px 6px; border-top:1px solid rgba(11,35,35,0.1); }
-  .wm-menu .wm-info-t{ margin:0 0 6px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(14px*var(--ts,1)); color:var(--ink); }
-  .wm-menu .si-loc{ align-items:flex-start; gap:8px; padding:4px 2px; font-size:calc(12.5px*var(--ts,1)); line-height:1.45; }
-  .wm-menu .si-loc svg{ flex:0 0 auto; width:20px; height:20px; color:#C2410C; margin-top:1px; }
-  .wm-menu .si-btns{ display:flex; gap:6px; margin-top:10px; }
+  .wm-menu .si-btns{ display:flex; gap:6px; }
   .wm-menu .si-b{ flex:1 1 0; min-width:0; height:44px; padding:0; border-radius:13px; justify-content:center; color:#FFFFFF; border:1.5px solid transparent; box-shadow:0 2px 0 rgba(11,35,35,0.14), 0 8px 14px -10px rgba(11,35,35,0.5); }
   .wm-menu .si-b svg{ width:21px; height:21px; }
   .wm-menu .si-b:active{ transform:translateY(1px); box-shadow:none; }
@@ -898,6 +895,15 @@
   .nt-ic svg{ width:19px; height:19px; }
   .nt-item b{ display:block; font-size:calc(14.5px*var(--ts,1)); font-weight:600; line-height:1.3; }
   .nt-item small{ display:block; font-size:calc(12.5px*var(--ts,1)); color:#4F6868; margin-top:2px; line-height:1.4; }
+  .nt-tabs{ display:flex; gap:6px; padding:2px 0 12px; }
+  .nt-tabs button{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:3px; padding:7px 2px 6px; border-radius:12px; border:1.5px solid #D5E5E5; background:var(--paper); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(11.5px*var(--ts,1)); line-height:1.2; text-align:center; cursor:pointer; }
+  .nt-tabs button:active{ transform:scale(0.97); }
+  .nt-tabs button[data-t="offers"] .ct-ic{ background:#FDEBC8; color:#8A5600; }
+  .nt-tabs button[data-t="wa"] .ct-ic{ background:#E1F5E8; color:#19874C; }
+  .nt-tabs button[data-t="promo"] .ct-ic{ background:#E1ECFB; color:#1F55A8; }
+  .nt-tabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#FFFFFF; }
+  .nt-tabs button.on .ct-ic{ background:rgba(255,255,255,0.2); color:#FFFFFF; }
+  .nt-go.nt-wa{ background:#1FA855; text-align:center; text-decoration:none; line-height:46px; }
   .nt-note{ margin:4px 2px 14px; font-size:calc(11.5px*var(--ts,1)); color:#5F7878; line-height:1.5; }
   .nt-go{ display:block; width:100%; min-height:46px; border:none; border-radius:14px; background:var(--teal-deep); color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(15px*var(--ts,1)); cursor:pointer; box-shadow:0 6px 14px -6px rgba(11,35,35,0.5); }
   .ct-pop .ct-fab{ width:min(250px,80vw); justify-content:flex-start; cursor:pointer; }
@@ -918,16 +924,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="header" id="hdr">
   <h1 class="sr-only">Huda Medicals: Request a Product</h1>
   <button type="button" class="locstrip" id="locStrip" aria-haspopup="dialog" onclick="openLoc()" aria-label="Choose delivery location"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="ls-t" id="locStripT"><b>Add your delivery location</b></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-  <button type="button" class="profile-btn" id="notifBtn" aria-haspopup="dialog" onclick="openSub('notif')" aria-label="Notifications and offers"><i class="fav-dot" id="notifDot"></i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+  <button type="button" class="profile-btn" id="notifBtn" aria-haspopup="dialog" onclick="openSub('notif')" aria-label="Updates and notifications"><i class="fav-dot" id="notifDot"></i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
   <a class="wordmark" href="home.html" id="wmBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="wmMenu" aria-label="Huda Medicals: menu" onclick="return toggleWm(event)"><span class="w1">Huda</span> <span class="w2">Medicals</span><span class="wm-c" aria-hidden="true"></span></a>
   <div class="wm-menu" id="wmMenu" role="menu" aria-label="Huda Medicals">
     <a role="menuitem" href="home.html#services"><span class="wm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v4H3zM5 7v14h14V7M10 12h4"/></svg></span><span><b>Products &amp; services</b><small>What we offer</small></span></a>
     <a role="menuitem" href="home.html#partner"><span class="wm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><b>Partner with us</b><small>Suppliers, clinics, health camps</small></span></a>
-    <a role="menuitem" href="home.html#stay"><span class="wm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span><b>Stay connected</b><small>Install app, share, save contact, feedback, rate us</small></span></a>
     <a role="menuitem" href="home.html#about"><span class="wm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span><b>About us</b><small>Address, licences, privacy policy</small></span></a>
-    <div class="wm-info" role="group" aria-labelledby="wmInfoT">
-      <p class="wm-info-t" id="wmInfoT">Shop info</p>
-      <a class="si-loc" role="menuitem" href="https://maps.app.goo.gl/MUbMRhBBVutyp8mb8" target="_blank" rel="noopener" onclick="wmSet(false)" aria-label="Shop location, open in Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>109(52), St. Xavier Street, Seven Wells, George Town, Chennai 600001</span></a>
+    <div class="wm-info" role="group" aria-label="Contact the shop">
       <div class="si-btns">
         <a class="si-b si-call" role="menuitem" href="tel:+919962269992" onclick="wmSet(false)" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
         <a class="si-b si-wa" role="menuitem" href="https://wa.me/919962269992?text=Hi%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener" onclick="wmSet(false)" aria-label="Message on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
@@ -1063,15 +1066,24 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 </div>
 <div class="srt-ov" id="cpOv" onclick="closeCats()" aria-hidden="true"><div class="cp-box" id="cpBox" role="dialog" aria-label="Categories" onclick="event.stopPropagation()"></div></div>
 
-<div class="locpage" id="notifPage" role="dialog" aria-modal="true" aria-label="Notifications and offers" aria-hidden="true">
-  <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Notifications</h2></div>
+<div class="locpage" id="notifPage" role="dialog" aria-modal="true" aria-label="Updates and notifications" aria-hidden="true">
+  <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Updates &amp; notifications</h2></div>
   <div class="lp-body">
-    <p class="nt-sec">Offers</p>
+    <div class="nt-tabs" id="ntTabs" role="tablist" aria-label="Updates and notifications"><button type="button" role="tab" data-t="offers" onclick="ntTab('offers')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span>Offers</span></button><button type="button" role="tab" data-t="wa" onclick="ntTab('wa')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span>WhatsApp Channel</span></button><button type="button" role="tab" data-t="promo" onclick="ntTab('promo')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span><span>Promotions</span></button></div>
+    <div id="ntP-offers" role="tabpanel">
     <img class="nt-poster" src="offer-poster.webp" alt="Huda Medicals Grand Opening Offer. Flat 10% off on all branded medicines, up to 45% off on genuine generic alternatives, plus 5% cashback. The 5% cashback is given on your bill and is valid for 30 days." loading="lazy" onerror="this.style.display='none'">
     <div class="nt-item"><span class="nt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><div><b>Flat 10% off + 5% cashback*</b><small>On all branded medicines (OTC and prescription)</small></div></div>
     <div class="nt-item"><span class="nt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><div><b>Up to 45% off + 5% cashback*</b><small>On genuine generic alternatives (special price)</small></div></div>
     <p class="nt-note">*Cashback is given on your bill and is valid for 30 days. Daily needs get no offer. For prescription medicines, show a valid prescription at pickup or delivery.</p>
     <button type="button" class="nt-go" onclick="closeSub()">Start ordering</button>
+    </div>
+    <div id="ntP-wa" role="tabpanel" style="display:none">
+      <div class="nt-item"><span class="nt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><div><b>Follow us on WhatsApp Channel for updates</b><small>Quick updates from Huda Medicals, right in your WhatsApp.</small></div></div>
+      <a class="nt-go nt-wa" href="https://whatsapp.com/channel/0029VbDvf8f2phHOg4wji82i" target="_blank" rel="noopener">Follow on WhatsApp</a>
+    </div>
+    <div id="ntP-promo" role="tabpanel" style="display:none">
+      <div class="add-card"><p class="empty-note">No promotions right now. They will show here when we have one.</p></div>
+    </div>
   </div>
 </div>
 <div class="locpage" id="catsPage" role="dialog" aria-modal="true" aria-label="All categories" aria-hidden="true">
@@ -1152,6 +1164,11 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       <h3 class="lp-h">Backup</h3>
       <div class="lp-actions" style="margin-top:0"><div class="lp-row"><button type="button" class="lp-act" onclick="showPfView('backup')"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 9.6 4.5 4.5 0 0 1 17 19z"/><path d="M12 16v-5"/><path d="M9.5 13.5 12 11l2.5 2.5"/></svg></span><span class="tx"><span class="tt">Back up and restore</span><span class="st" id="pfBackupSub">Google Drive or WhatsApp</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
       <p class="lp-note">All of this is saved only on this phone. Clearing the browser data removes it.</p>
+      <div class="lp-actions">
+        <div class="lp-row"><button type="button" class="lp-act" onclick="shareShop()"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="tx"><span class="tt">Share app</span><span class="st">Send the Huda Medicals link to family and friends</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        <div class="lp-row"><a class="lp-act" href="https://g.page/r/CaUdogdMEBtbECE/review" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#B8860B" stroke="#B8860B"/></svg></span><span class="tx"><span class="tt">Rate us on Google</span><span class="st">Your review helps others find us</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+        <div class="lp-row"><button type="button" class="lp-act" onclick="showPfView('feedback')"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="tx"><span class="tt">Suggestions &amp; feedback</span><span class="st">Tell us what we can do better</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      </div>
       <div class="lp-actions"><div class="lp-row"><a class="lp-act" href="privacy.html" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span class="tx"><span class="tt">Privacy policy</span><span class="st">How we handle your information</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></div>
       <button type="button" class="le-del" onclick="wipeData()">Remove my data from this phone</button>
     </div>
@@ -1196,6 +1213,19 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         <button type="button" class="sh-cancel" onclick="restoreToggle(false)">Cancel</button>
       </div>
       <p class="lp-note">The backup holds your name, phone, addresses, lists and orders. Send it only to yourself. Restoring replaces what is on this phone.</p>
+    </div>
+  </div>
+  <div class="lp-view" id="pfFeedback">
+    <div class="lp-bar"><button type="button" class="lp-back" onclick="showPfView('main')" aria-label="Back to my profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Suggestions &amp; feedback</h2></div>
+    <div class="lp-body">
+      <p class="lp-note" style="margin-top:0">What is it about? Pick one and WhatsApp opens with your message ready to write.</p>
+      <div class="lp-actions" style="margin-top:12px">
+        <div class="lp-row"><a class="lp-act" href="https://wa.me/919962269992?text=Hi%20Huda%20Medicals%2C%20my%20feedback%20about%20products%3A%20" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><span class="tx"><span class="tt">About products</span><span class="st">Medicines, stock, brands, prices</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+        <div class="lp-row"><a class="lp-act" href="https://wa.me/919962269992?text=Hi%20Huda%20Medicals%2C%20my%20feedback%20about%20your%20services%3A%20" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="tx"><span class="tt">About services</span><span class="st">Our staff, counter, billing, timings</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+        <div class="lp-row"><a class="lp-act" href="https://wa.me/919962269992?text=Hi%20Huda%20Medicals%2C%20my%20feedback%20about%20the%20app%3A%20" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><span class="tx"><span class="tt">About the app</span><span class="st">Ordering, search, cart, anything not working</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+        <div class="lp-row"><a class="lp-act" href="https://wa.me/919962269992?text=Hi%20Huda%20Medicals%2C%20my%20feedback%20about%20delivery%3A%20" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span class="tx"><span class="tt">About delivery</span><span class="st">Delivery time, packing, rider</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+        <div class="lp-row"><a class="lp-act" href="https://wa.me/919962269992?text=Hi%20Huda%20Medicals%2C%20my%20feedback%3A%20" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="tx"><span class="tt">Something else</span><span class="st">Anything else you want to tell us</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+      </div>
     </div>
   </div>
 </div>
@@ -2690,6 +2720,11 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function markNotifSeen(){ try { window.localStorage.setItem(NOTIF_KEY, NOTIF_VER); } catch (e) {} paintNotifDot(); }
   paintNotifDot();
+  function ntTab(t){
+    ['offers', 'wa', 'promo'].forEach(k => { const e = document.getElementById('ntP-' + k); if (e) e.style.display = k === t ? '' : 'none'; });
+    document.querySelectorAll('#ntTabs button').forEach(b => { const on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    const pg = document.getElementById('notifPage'); if (pg) pg.scrollTop = 0;
+  }
   function openContact(){ const o = document.getElementById('ctOv'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false'); }
   function closeContact(){ const o = document.getElementById('ctOv'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
   function focusSearch(){ document.body.classList.add('srch'); window.scrollTo(0, 0); setTimeout(function(){ try { document.getElementById('prodName').focus(); } catch (e) {} }, 50); }
@@ -2930,7 +2965,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     subFocus = document.activeElement; subOpen = id;
     if (id === 'fav') { showFavView('main'); favTab(lastOrder() ? 'last' : 'lists'); }
     if (id === 'reorder') { roMenu(false); renderReorder(); }
-    if (id === 'notif') markNotifSeen();
+    if (id === 'notif') { markNotifSeen(); ntTab('offers'); }
     if (id === 'profile') renderProfile();
     if (id === 'cats') renderCatsPage();
     const pg = document.getElementById(id + 'Page'); pg.classList.add('on'); pg.setAttribute('aria-hidden', 'false');
@@ -4121,13 +4156,14 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.getElementById('pfMain').classList.toggle('on', v === 'main');
     document.getElementById('pfBackup').classList.toggle('on', v === 'backup');
     document.getElementById('pfEditV').classList.toggle('on', v === 'edit');
+    document.getElementById('pfFeedback').classList.toggle('on', v === 'feedback');
     document.getElementById('profilePage').scrollTop = 0;
     if (v === 'main') paintPfHead();
     if (v === 'backup') { paintGb(); gbLoad().catch(function(){}); }
-    const b = document.querySelector((v === 'backup' ? '#pfBackup' : v === 'edit' ? '#pfEditV' : '#pfMain') + ' .lp-back'); if (b) b.focus();
+    const b = document.querySelector((v === 'backup' ? '#pfBackup' : v === 'edit' ? '#pfEditV' : v === 'feedback' ? '#pfFeedback' : '#pfMain') + ' .lp-back'); if (b) b.focus();
   }
   function renderProfile(){
-    document.getElementById('pfMain').classList.add('on'); document.getElementById('pfBackup').classList.remove('on'); document.getElementById('pfEditV').classList.remove('on');
+    document.getElementById('pfMain').classList.add('on'); document.getElementById('pfBackup').classList.remove('on'); document.getElementById('pfEditV').classList.remove('on'); document.getElementById('pfFeedback').classList.remove('on');
     paintLang();
     window.paintInstall();
     paintTextSize(); applyTheme(); applyHand();
