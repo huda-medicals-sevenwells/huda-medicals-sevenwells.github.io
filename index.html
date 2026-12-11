@@ -166,7 +166,7 @@
     #tabsBar .chip.on{ background:rgba(15,139,141,0.12); }
     #shop{ padding-right:76px; }
     html[data-hand="left"] #shop{ padding-right:0; padding-left:76px; }
-    #tabsBar .allchip{ position:-webkit-sticky; position:sticky; top:0; z-index:3; background:var(--white); border-radius:0 0 12px 12px; box-shadow:0 4px 6px -5px rgba(11,35,35,0.35); }
+    #tabsBar .allchip{ position:-webkit-sticky; position:sticky; top:auto; bottom:0; z-index:3; background:var(--white); border-radius:12px 12px 0 0; box-shadow:0 -4px 6px -5px rgba(11,35,35,0.35); }
     #tabsBar{ transition:transform .2s ease; }
     body.cat-hide #tabsBar{ transform:translateX(56px); }
     html[data-hand="left"] body.cat-hide #tabsBar{ transform:translateX(-56px); }
@@ -889,7 +889,7 @@
   .wm-menu .si-call{ background:#2563B8; } .wm-menu .si-wa{ background:#1FA855; } .wm-menu .si-map{ background:#C2410C; } .wm-menu .si-save{ background:#0B5B5D; }
   .wm-menu .si-mail{ background:#FFFFFF; color:#0B2323; border-color:#D5E5E5; }
   .nt-sec{ margin:4px 2px 10px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(12px*var(--ts,1)); letter-spacing:.5px; text-transform:uppercase; color:#4F6868; }
-  .nt-poster{ display:block; width:100%; height:auto; border-radius:18px; margin-bottom:12px; }
+  .nt-poster{ display:block; width:auto; max-width:100%; height:auto; max-height:calc(100vh - var(--bn-h,60px) - 250px); max-height:calc(100dvh - var(--bn-h,60px) - 250px); object-fit:contain; border-radius:18px; margin:0 auto 12px; }
   .nt-item{ display:flex; align-items:flex-start; gap:12px; padding:13px 14px; margin-bottom:10px; background:var(--white); border:1px solid rgba(11,35,35,0.1); border-radius:16px; }
   .nt-ic{ flex:0 0 36px; width:36px; height:36px; border-radius:50%; background:#FDEBC8; color:#8A5600; display:flex; align-items:center; justify-content:center; }
   .nt-ic svg{ width:19px; height:19px; }
@@ -903,7 +903,31 @@
   .nt-tabs button[data-t="promo"] .ct-ic{ background:#E1ECFB; color:#1F55A8; }
   .nt-tabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#FFFFFF; }
   .nt-tabs button.on .ct-ic{ background:rgba(255,255,255,0.2); color:#FFFFFF; }
-  .nt-go.nt-wa{ background:#1FA855; text-align:center; text-decoration:none; line-height:46px; }
+  .pop-ov{ display:none; position:fixed; inset:0; z-index:140; background:rgba(5,15,15,0.55); align-items:center; justify-content:center; padding:20px; }
+  .pop-ov.on{ display:flex; }
+  .pop-card{ width:100%; max-width:340px; background:var(--white); color:var(--ink); border-radius:20px; padding:22px 20px 16px; text-align:center; box-shadow:0 20px 40px -12px rgba(5,15,15,0.5); }
+  .pop-ic{ width:54px; height:54px; margin:0 auto 10px; border-radius:50%; background:#E1F5E8; color:#19874C; display:flex; align-items:center; justify-content:center; }
+  .pop-ic svg{ width:28px; height:28px; }
+  .pop-card h3{ margin:0 0 6px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(17px*var(--ts,1)); }
+  .pop-card p{ margin:0 0 16px; font-size:calc(13.5px*var(--ts,1)); line-height:1.5; color:#3F5A5A; }
+  .pop-go{ display:block; min-height:46px; line-height:46px; border-radius:12px; background:#1FA855; color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(14.5px*var(--ts,1)); text-decoration:none; box-shadow:0 2px 0 rgba(11,35,35,0.14), 0 8px 14px -10px rgba(11,35,35,0.5); }
+  .pop-no{ display:block; width:100%; min-height:42px; margin-top:8px; border:none; background:transparent; color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(14px*var(--ts,1)); cursor:pointer; }
+  .fb-box{ position:relative; }
+  .fb-box textarea.fm-input{ padding-right:56px; }
+  .fb-mic{ position:absolute; top:8px; right:8px; width:42px; height:42px; border-radius:50%; border:none; background:#E3F3F1; color:#0B5B5D; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .fb-mic svg{ width:22px; height:22px; }
+  .fb-mic.on{ background:#C62828; color:#FFFFFF; animation:fbPulse 1.1s ease-in-out infinite; }
+  @keyframes fbPulse{ 50%{ box-shadow:0 0 0 8px rgba(198,40,40,0.18); } }
+  .fb-shot{ display:flex; align-items:center; gap:10px; }
+  .fb-add{ display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border-radius:12px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13.5px*var(--ts,1)); cursor:pointer; }
+  .fb-add svg{ width:20px; height:20px; }
+  #fbThumb{ width:48px; height:48px; object-fit:cover; border-radius:10px; border:1px solid rgba(11,35,35,0.15); }
+  .fb-x{ width:34px; height:34px; border-radius:50%; border:1.5px solid #D5E5E5; background:var(--paper); color:#4F6868; font-size:20px; line-height:1; cursor:pointer; }
+  .fb-send{ display:flex; gap:10px; margin-top:20px; }
+  .fb-b{ flex:1 1 0; min-width:0; min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:0 8px; border-radius:12px; border:1.5px solid transparent; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); cursor:pointer; box-shadow:0 2px 0 rgba(11,35,35,0.14), 0 8px 14px -10px rgba(11,35,35,0.5); }
+  .fb-b svg{ width:19px; height:19px; flex:0 0 auto; }
+  .fb-wa{ background:#1FA855; color:#FFFFFF; }
+  .fb-em{ background:#FFFFFF; color:#0B2323; border-color:#D5E5E5; }
   .nt-note{ margin:4px 2px 14px; font-size:calc(11.5px*var(--ts,1)); color:#5F7878; line-height:1.5; }
   .nt-go{ display:block; width:100%; min-height:46px; border:none; border-radius:14px; background:var(--teal-deep); color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(15px*var(--ts,1)); cursor:pointer; box-shadow:0 6px 14px -6px rgba(11,35,35,0.5); }
   .ct-pop .ct-fab{ width:min(250px,80vw); justify-content:flex-start; cursor:pointer; }
@@ -1069,7 +1093,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="locpage" id="notifPage" role="dialog" aria-modal="true" aria-label="Updates and notifications" aria-hidden="true">
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Updates &amp; notifications</h2></div>
   <div class="lp-body">
-    <div class="nt-tabs" id="ntTabs" role="tablist" aria-label="Updates and notifications"><button type="button" role="tab" data-t="offers" onclick="ntTab('offers')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span>Offers</span></button><button type="button" role="tab" data-t="wa" onclick="ntTab('wa')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span>WhatsApp Channel</span></button><button type="button" role="tab" data-t="promo" onclick="ntTab('promo')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span><span>Promotions</span></button></div>
+    <div class="nt-tabs" id="ntTabs" role="tablist" aria-label="Updates and notifications"><button type="button" role="tab" data-t="offers" onclick="ntTab('offers')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span>Offers</span></button><button type="button" role="tab" data-t="wa" aria-haspopup="dialog" onclick="openWaPop()"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span>WhatsApp Channel</span></button><button type="button" role="tab" data-t="promo" onclick="ntTab('promo')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span><span>Promotions</span></button></div>
     <div id="ntP-offers" role="tabpanel">
     <img class="nt-poster" src="offer-poster.webp" alt="Huda Medicals Grand Opening Offer. Flat 10% off on all branded medicines, up to 45% off on genuine generic alternatives, plus 5% cashback. The 5% cashback is given on your bill and is valid for 30 days." loading="lazy" onerror="this.style.display='none'">
     <div class="nt-item"><span class="nt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><div><b>Flat 10% off + 5% cashback*</b><small>On all branded medicines (OTC and prescription)</small></div></div>
@@ -1077,13 +1101,18 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     <p class="nt-note">*Cashback is given on your bill and is valid for 30 days. Daily needs get no offer. For prescription medicines, show a valid prescription at pickup or delivery.</p>
     <button type="button" class="nt-go" onclick="closeSub()">Start ordering</button>
     </div>
-    <div id="ntP-wa" role="tabpanel" style="display:none">
-      <div class="nt-item"><span class="nt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><div><b>Follow us on WhatsApp Channel for updates</b><small>Quick updates from Huda Medicals, right in your WhatsApp.</small></div></div>
-      <a class="nt-go nt-wa" href="https://whatsapp.com/channel/0029VbDvf8f2phHOg4wji82i" target="_blank" rel="noopener">Follow on WhatsApp</a>
-    </div>
     <div id="ntP-promo" role="tabpanel" style="display:none">
-      <div class="add-card"><p class="empty-note">No promotions right now. They will show here when we have one.</p></div>
+      <div class="add-card"><p class="empty-note"><b>Stay tuned!</b><br>Our best offers and promotions will show up right here soon.</p></div>
     </div>
+  </div>
+</div>
+<div class="pop-ov" id="waPop" onclick="closeWaPop()" aria-hidden="true">
+  <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="waPopT" onclick="event.stopPropagation()">
+    <span class="pop-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+    <h3 id="waPopT">Our WhatsApp Channel</h3>
+    <p>Follow the Huda Medicals channel on WhatsApp for quick updates, new offers and news from the shop. You will move to WhatsApp now.</p>
+    <a class="pop-go" href="https://whatsapp.com/channel/0029VbDvf8f2phHOg4wji82i" target="_blank" rel="noopener" onclick="closeWaPop()">Open WhatsApp Channel</a>
+    <button type="button" class="pop-no" onclick="closeWaPop()">Not now</button>
   </div>
 </div>
 <div class="locpage" id="catsPage" role="dialog" aria-modal="true" aria-label="All categories" aria-hidden="true">
@@ -1218,14 +1247,14 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="lp-view" id="pfFeedback">
     <div class="lp-bar"><button type="button" class="lp-back" onclick="showPfView('main')" aria-label="Back to my profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Suggestions &amp; feedback</h2></div>
     <div class="lp-body">
-      <p class="lp-note" style="margin-top:0">What is it about? Pick one and WhatsApp opens with your message ready to write.</p>
-      <div class="lp-actions" style="margin-top:12px">
-        <div class="lp-row"><a class="lp-act" href="https://wa.me/919962269992?text=Hi%20Huda%20Medicals%2C%20my%20feedback%20about%20products%3A%20" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><span class="tx"><span class="tt">About products</span><span class="st">Medicines, stock, brands, prices</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
-        <div class="lp-row"><a class="lp-act" href="https://wa.me/919962269992?text=Hi%20Huda%20Medicals%2C%20my%20feedback%20about%20your%20services%3A%20" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="tx"><span class="tt">About services</span><span class="st">Our staff, counter, billing, timings</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
-        <div class="lp-row"><a class="lp-act" href="https://wa.me/919962269992?text=Hi%20Huda%20Medicals%2C%20my%20feedback%20about%20the%20app%3A%20" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><span class="tx"><span class="tt">About the app</span><span class="st">Ordering, search, cart, anything not working</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
-        <div class="lp-row"><a class="lp-act" href="https://wa.me/919962269992?text=Hi%20Huda%20Medicals%2C%20my%20feedback%20about%20delivery%3A%20" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span class="tx"><span class="tt">About delivery</span><span class="st">Delivery time, packing, rider</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
-        <div class="lp-row"><a class="lp-act" href="https://wa.me/919962269992?text=Hi%20Huda%20Medicals%2C%20my%20feedback%3A%20" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="tx"><span class="tt">Something else</span><span class="st">Anything else you want to tell us</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
-      </div>
+      <label class="fm-lbl" for="fbTopic" style="margin-top:0">What is it about?</label>
+      <select class="fm-input" id="fbTopic"><option>About products</option><option>About services</option><option>About the app</option><option>About delivery</option><option>Something else</option></select>
+      <label class="fm-lbl" for="fbText">Your message</label>
+      <div class="fb-box"><textarea class="fm-input" id="fbText" maxlength="1000" placeholder="Type here, or tap the microphone and speak"></textarea><button type="button" class="fb-mic" id="fbMic" onclick="fbMic()" aria-label="Speak your message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button></div>
+      <label class="fm-lbl">Screenshot (optional)</label>
+      <div class="fb-shot"><label class="fb-add" for="fbShot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span id="fbShotT">Add a screenshot</span></label><input type="file" id="fbShot" accept="image/*" onchange="fbPick(this)" hidden><img id="fbThumb" alt="Screenshot you added" hidden><button type="button" class="fb-x" id="fbX" onclick="fbClear()" aria-label="Remove screenshot" hidden>&times;</button></div>
+      <div class="fb-send"><button type="button" class="fb-b fb-wa" onclick="fbSend('wa')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Send on WhatsApp</button><button type="button" class="fb-b fb-em" onclick="fbSend('mail')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send by email</button></div>
+      <p class="lp-note">With a screenshot, your phone asks where to send it: choose WhatsApp or your email app, then Huda Medicals.</p>
     </div>
   </div>
 </div>
@@ -2720,8 +2749,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function markNotifSeen(){ try { window.localStorage.setItem(NOTIF_KEY, NOTIF_VER); } catch (e) {} paintNotifDot(); }
   paintNotifDot();
+  function openWaPop(){ const o = document.getElementById('waPop'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false'); const g = o.querySelector('.pop-go'); if (g) g.focus(); }
+  function closeWaPop(){ const o = document.getElementById('waPop'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
   function ntTab(t){
-    ['offers', 'wa', 'promo'].forEach(k => { const e = document.getElementById('ntP-' + k); if (e) e.style.display = k === t ? '' : 'none'; });
+    ['offers', 'promo'].forEach(k => { const e = document.getElementById('ntP-' + k); if (e) e.style.display = k === t ? '' : 'none'; });
     document.querySelectorAll('#ntTabs button').forEach(b => { const on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     const pg = document.getElementById('notifPage'); if (pg) pg.scrollTop = 0;
   }
@@ -2751,7 +2782,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!shopProducts.length) { sec.style.display = 'none'; return; }
     sec.style.display = 'block';
     const sub = document.getElementById('subTabs');
-    sub.innerHTML = [['', ICON_ALL]].concat(SHOP_CATS).map(c => {
+    sub.innerHTML = (sideCat() ? SHOP_CATS.concat([['', ICON_ALL]]) : [['', ICON_ALL]].concat(SHOP_CATS)).map(c => {
       const first = c[0] ? shopProducts.find(p => p.cat === c[0]) : null;
       const pic = first ? '<img src="images/shop/' + escapeHTML(first.id) + '.jpg" data-id="' + escapeHTML(first.id) + '" alt="" onerror="shopImgFail(this)">' : '';
       return '<button type="button" class="chip' + (c[0] ? '' : ' allchip') + (shopCat === c[0] ? ' on' : '') + '" aria-pressed="' + (shopCat === c[0]) + '" onclick="' + (c[0] ? 'setShopCat(\'' + c[0].replace(/'/g, "\\'") + '\')' : 'catAllTap()') + '">'
@@ -4152,6 +4183,55 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     try { if (k === 'en') window.localStorage.removeItem(LANG_KEY); else window.localStorage.setItem(LANG_KEY, k); } catch (e) {}
     applyLang(k);
   }
+  // ---- Suggestions & feedback form ----
+  let fbFile = null, fbRec = null, fbThumbURL = '';
+  const SHOP_MAIL = 'hudamedicals.sevenwells@gmail.com', SHOP_WA = '919962269992';
+  function fbReset(){
+    const t = document.getElementById('fbText'); if (t) t.value = '';
+    const p = document.getElementById('fbTopic'); if (p) p.selectedIndex = 0;
+    fbClear();
+    if (fbRec) { try { fbRec.stop(); } catch (e) {} }
+  }
+  function fbClear(){
+    fbFile = null; const f = document.getElementById('fbShot'); if (f) f.value = '';
+    if (fbThumbURL) { try { URL.revokeObjectURL(fbThumbURL); } catch (e) {} fbThumbURL = ''; }
+    const th = document.getElementById('fbThumb'), x = document.getElementById('fbX'), tx = document.getElementById('fbShotT');
+    if (th) { th.hidden = true; th.removeAttribute('src'); } if (x) x.hidden = true; if (tx) tx.textContent = 'Add a screenshot';
+  }
+  function fbPick(inp){
+    const f = inp.files && inp.files[0]; if (!f) return;
+    if (!/^image\//.test(f.type)) { toast('Please choose a picture.'); inp.value = ''; return; }
+    if (f.size > 12 * 1024 * 1024) { toast('That picture is too big. Please choose a smaller one.'); inp.value = ''; return; }
+    fbClear(); fbFile = f; fbThumbURL = URL.createObjectURL(f);
+    const th = document.getElementById('fbThumb'); th.src = fbThumbURL; th.hidden = false;
+    document.getElementById('fbX').hidden = false; document.getElementById('fbShotT').textContent = 'Change screenshot';
+  }
+  function fbMic(){
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition, btn = document.getElementById('fbMic');
+    if (!SR) { toast('Voice typing: tap the microphone on your keyboard and speak.'); document.getElementById('fbText').focus(); return; }
+    if (fbRec) { try { fbRec.stop(); } catch (e) {} return; }
+    const r = new SR(); r.lang = LANG === 'ta' ? 'ta-IN' : LANG === 'hi' ? 'hi-IN' : 'en-IN'; r.interimResults = false; r.continuous = false;
+    r.onresult = function(e){ let t = ''; for (let i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript; const box = document.getElementById('fbText'); box.value = (box.value ? box.value.replace(/\s+$/, '') + ' ' : '') + t.trim(); };
+    r.onerror = function(e){ if (e && e.error === 'not-allowed') toast('Please allow the microphone, or use the microphone on your keyboard.'); };
+    r.onend = function(){ fbRec = null; btn.classList.remove('on'); };
+    try { r.start(); fbRec = r; btn.classList.add('on'); } catch (e) { fbRec = null; toast('Voice typing is not available. Use the microphone on your keyboard.'); }
+  }
+  function fbSend(how){
+    const msg = document.getElementById('fbText').value.trim();
+    if (!msg && !fbFile) { toast('Please write your message first.'); document.getElementById('fbText').focus(); return; }
+    const topic = document.getElementById('fbTopic').value, text = 'Huda Medicals feedback (' + topic + '):\n' + (msg || '(screenshot attached)');
+    if (fbFile && navigator.canShare && navigator.share) {
+      let ok = false; try { ok = navigator.canShare({ files: [fbFile] }); } catch (e) {}
+      if (ok) {
+        toast(how === 'wa' ? 'Choose WhatsApp, then Huda Medicals.' : 'Choose your email app and send to ' + SHOP_MAIL + '.');
+        navigator.share({ files: [fbFile], text: text, title: 'Huda Medicals feedback' }).catch(function(err){ if (!err || err.name !== 'AbortError') toast('Could not share the screenshot. Please try again.'); });
+        return;
+      }
+    }
+    if (fbFile) toast(how === 'wa' ? 'Add the screenshot in WhatsApp with the clip icon.' : 'Add the screenshot in your email with the clip icon.');
+    if (how === 'wa') window.open('https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    else window.location.href = 'mailto:' + SHOP_MAIL + '?subject=' + encodeURIComponent('Huda Medicals feedback: ' + topic) + '&body=' + encodeURIComponent(msg);
+  }
   function showPfView(v){
     document.getElementById('pfMain').classList.toggle('on', v === 'main');
     document.getElementById('pfBackup').classList.toggle('on', v === 'backup');
@@ -4163,7 +4243,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const b = document.querySelector((v === 'backup' ? '#pfBackup' : v === 'edit' ? '#pfEditV' : v === 'feedback' ? '#pfFeedback' : '#pfMain') + ' .lp-back'); if (b) b.focus();
   }
   function renderProfile(){
-    document.getElementById('pfMain').classList.add('on'); document.getElementById('pfBackup').classList.remove('on'); document.getElementById('pfEditV').classList.remove('on'); document.getElementById('pfFeedback').classList.remove('on');
+    document.getElementById('pfMain').classList.add('on'); document.getElementById('pfBackup').classList.remove('on'); document.getElementById('pfEditV').classList.remove('on'); document.getElementById('pfFeedback').classList.remove('on'); fbReset();
     paintLang();
     window.paintInstall();
     paintTextSize(); applyTheme(); applyHand();
