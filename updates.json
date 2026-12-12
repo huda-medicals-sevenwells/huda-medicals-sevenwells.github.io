@@ -1,0 +1,27 @@
+{
+ "_help": "HOW TO ADD NEWS: copy one block below, paste it at the top of the list (put a comma after the closing brace), change the words. id = any new short name, never reused (a NEW id makes the dot show again on customers' phones). type = offer, timing, new or notice. date = YYYY-MM-DD (optional). pin = true keeps it at the top. until = YYYY-MM-DD hides it after that day (optional). to = offers or order adds a button (optional). Keep every quote mark and comma as shown.",
+ "updates": [
+  {
+   "id": "timing-4pm-12am",
+   "type": "timing",
+   "pin": true,
+   "title": "Shop timing: 4 PM to 12 AM",
+   "text": "We are open every day from 4 PM to 12 midnight for now."
+  },
+  {
+   "id": "offer-flat-10",
+   "type": "offer",
+   "date": "2026-12-01",
+   "title": "Flat 10% off + 5% cashback",
+   "text": "10% off on branded medicines and up to 45% off on genuine generics. 5% cashback is given on your bill and is valid for 30 days.",
+   "to": "offers"
+  },
+  {
+   "id": "delivery-areas",
+   "type": "notice",
+   "date": "2026-12-01",
+   "title": "Home delivery areas",
+   "text": "Amman Koil, Kondithope, Mannadi and Sowcarpet. Free above Rs 1,000, otherwise Rs 30. Minimum order Rs 500 for delivery."
+  }
+ ]
+}

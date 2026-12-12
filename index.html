@@ -900,7 +900,6 @@
   .nt-tabs button:active{ transform:scale(0.97); }
   .nt-tabs button[data-t="offers"] .ct-ic{ background:#FDEBC8; color:#8A5600; }
   .nt-tabs button[data-t="wa"] .ct-ic{ background:#E1F5E8; color:#19874C; }
-  .nt-tabs button[data-t="promo"] .ct-ic{ background:#E1ECFB; color:#1F55A8; }
   .nt-tabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#FFFFFF; }
   .nt-tabs button.on .ct-ic{ background:rgba(255,255,255,0.2); color:#FFFFFF; }
   .pop-ov{ display:none; position:fixed; inset:0; z-index:140; background:rgba(5,15,15,0.55); align-items:center; justify-content:center; padding:20px; }
@@ -929,6 +928,25 @@
   .fb-wa{ background:#1FA855; color:#FFFFFF; }
   .fb-em{ background:#FFFFFF; color:#0B2323; border-color:#D5E5E5; }
   .nt-note{ margin:4px 2px 14px; font-size:calc(11.5px*var(--ts,1)); color:#5F7878; line-height:1.5; }
+  /* ---- Updates tab (Dec 12): list comes from updates.json ---- */
+  .nt-upd{ margin:0; }
+  .nt-upd .nt-item{ position:relative; }
+  .nt-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:3px; }
+  .nt-tag{ display:inline-block; padding:2px 8px; border-radius:99px; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(10.5px*var(--ts,1)); line-height:1.5; letter-spacing:.2px; }
+  .nt-new{ display:inline-block; padding:2px 8px; border-radius:99px; background:#C1272D; color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(10.5px*var(--ts,1)); line-height:1.5; }
+  .nt-date{ font-size:calc(11.5px*var(--ts,1)); color:#4F6868; }
+  .nt-ic.t-offer{ background:#FDEBC8; color:#7A4A00; } .nt-tag.t-offer{ background:#FDEBC8; color:#6B3F00; }
+  .nt-ic.t-timing{ background:#DCEBFA; color:#1B4F8F; } .nt-tag.t-timing{ background:#DCEBFA; color:#164277; }
+  .nt-ic.t-new{ background:#DDF3E4; color:#14663A; } .nt-tag.t-new{ background:#DDF3E4; color:#0F5530; }
+  .nt-ic.t-notice{ background:#EDE4F7; color:#5B2E91; } .nt-tag.t-notice{ background:#EDE4F7; color:#4D2480; }
+  .nt-more{ margin-top:8px; padding:7px 14px; border-radius:99px; border:1.5px solid #0B5B5D; background:transparent; color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; }
+  .nt-pinned{ border-color:#0B5B5D; }
+  .nt-retry{ margin-top:8px; padding:8px 16px; border-radius:99px; border:1.5px solid #0B5B5D; background:transparent; color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); cursor:pointer; }
+  /* dark mode: lighter small text and outlines so they stay readable (AA) */
+  html[data-theme="dark"] .nt-item small, html[data-theme="dark"] .nt-date, html[data-theme="dark"] .nt-sec{ color:#A9C2C0; }
+  html[data-theme="dark"] .nt-more, html[data-theme="dark"] .nt-retry{ color:#7FD6D4; border-color:#7FD6D4; }
+  html[data-theme="dark"] .nt-pinned{ border-color:#7FD6D4; }
+  html[data-theme="dark"] .nt-tabs button:not(.on){ color:#9FD9D7; border-color:#2C4543; }
   .nt-go{ display:block; width:100%; min-height:46px; border:none; border-radius:14px; background:var(--teal-deep); color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(15px*var(--ts,1)); cursor:pointer; box-shadow:0 6px 14px -6px rgba(11,35,35,0.5); }
   .ct-pop .ct-fab{ width:min(250px,80vw); justify-content:flex-start; cursor:pointer; }
   .ct-mail{ background:#FFFFFF; color:#0B2323; border:1.5px solid #D5E5E5; }
@@ -1106,13 +1124,11 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="locpage" id="notifPage" role="dialog" aria-modal="true" aria-label="Updates and notifications" aria-hidden="true">
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Updates &amp; notifications</h2></div>
   <div class="lp-body">
-    <div class="nt-tabs" id="ntTabs" role="tablist" aria-label="Updates and notifications"><button type="button" role="tab" data-t="offers" onclick="ntTab('offers')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span>Offers</span></button><button type="button" role="tab" data-t="wa" aria-haspopup="dialog" onclick="openWaPop()"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span>WhatsApp Channel</span></button><button type="button" role="tab" data-t="promo" onclick="ntTab('promo')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span><span>Promotions</span></button></div>
-    <div id="ntP-offers" role="tabpanel">
+    <div class="nt-tabs" id="ntTabs" role="tablist" aria-label="Updates and notifications"><button type="button" role="tab" data-t="updates" onclick="ntTab('updates')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span>Updates</span></button><button type="button" role="tab" data-t="offers" onclick="ntTab('offers')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span>Offers</span></button><button type="button" role="tab" data-t="wa" aria-haspopup="dialog" onclick="openWaPop()"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span>WhatsApp Channel</span></button></div>
+    <div id="ntP-updates" role="tabpanel"><div class="nt-upd" id="ntUpd"></div></div>
+    <div id="ntP-offers" role="tabpanel" style="display:none">
     <img class="nt-poster" src="offer-poster.webp" alt="Huda Medicals Grand Opening Offer. Flat 10% off on all branded medicines, up to 45% off on genuine generic alternatives, plus 5% cashback. The 5% cashback is given on your bill and is valid for 30 days." loading="lazy" onerror="this.style.display='none'">
     <button type="button" class="nt-go" onclick="closeSub()">Start ordering</button>
-    </div>
-    <div id="ntP-promo" role="tabpanel" style="display:none">
-      <div class="add-card"><p class="empty-note"><b>Stay tuned!</b><br>Our best offers and promotions will show up right here soon.</p></div>
     </div>
   </div>
 </div>
@@ -2769,17 +2785,81 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function toggleWm(e){ if (e && e.preventDefault) e.preventDefault(); wmSet(!document.getElementById('wmMenu').classList.contains('on')); return false; }
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') wmSet(false); });
   window.addEventListener('scroll', function(){ const m = document.getElementById('wmMenu'); if (m && m.classList.contains('on')) wmSet(false); }, { passive: true });
-  const NOTIF_KEY = 'huda_notif_seen_v1', NOTIF_VER = 'offers-2026-12';
-  function paintNotifDot(){
-    let seen = ''; try { seen = window.localStorage.getItem(NOTIF_KEY) || ''; } catch (e) {}
-    const d = document.getElementById('notifDot'); if (d) d.classList.toggle('on', seen !== NOTIF_VER);
+  // ---- Updates (Dec 12): the list comes from updates.json. A new id in that file shows the dot until the customer opens the bell page. ----
+  const NOTIF_KEY = 'huda_notif_seen_v2';
+  let UPD = [], updState = 'loading', ntFresh = {};
+  const NT_TYPES = {
+    offer:  { label: 'Offer',        ic: '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/>' },
+    timing: { label: 'Shop timing',  ic: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
+    'new':  { label: 'New in shop',  ic: '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>' },
+    notice: { label: 'Notice',       ic: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>' }
+  };
+  const NT_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function ntToday(){ const d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function ntDateLabel(s){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? (parseInt(m[3], 10) + ' ' + NT_MON[parseInt(m[2], 10) - 1] + ' ' + m[1]) : ''; }
+  function ntAge(s){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return 0; return Math.floor((Date.now() - new Date(+m[1], +m[2] - 1, +m[3]).getTime()) / 86400000); }
+  function ntClean(a){
+    if (!Array.isArray(a)) return [];
+    const today = ntToday(), seen = {};
+    const out = a.filter(x => x && typeof x === 'object' && x.id && x.title && !seen[x.id] && (seen[x.id] = 1) && (!x.until || String(x.until) >= today));
+    // pinned first, then newest date first (undated ones keep the file's order)
+    return out.map((x, i) => ({ x: x, i: i })).sort((a, b) => ((b.x.pin ? 1 : 0) - (a.x.pin ? 1 : 0)) || (String(b.x.date || '').localeCompare(String(a.x.date || ''))) || (a.i - b.i)).map(o => o.x);
   }
-  function markNotifSeen(){ try { window.localStorage.setItem(NOTIF_KEY, NOTIF_VER); } catch (e) {} paintNotifDot(); }
-  paintNotifDot();
+  function ntSeenIds(){ try { const r = JSON.parse(window.localStorage.getItem(NOTIF_KEY) || '[]'); return Array.isArray(r) ? r : []; } catch (e) { return []; } }
+  function paintNotifDot(){
+    const seen = ntSeenIds();
+    const d = document.getElementById('notifDot'); if (d) d.classList.toggle('on', UPD.some(x => seen.indexOf(String(x.id)) < 0));
+  }
+  function markNotifSeen(){
+    const ids = UPD.map(x => String(x.id));
+    try { window.localStorage.setItem(NOTIF_KEY, JSON.stringify(ids.slice(0, 80))); } catch (e) {}
+    paintNotifDot();
+  }
+  function ntSetFresh(){ const seen = ntSeenIds(); ntFresh = {}; UPD.forEach(x => { if (seen.indexOf(String(x.id)) < 0 && (!x.date || ntAge(x.date) <= 14)) ntFresh[String(x.id)] = 1; }); }
+  function ntMk(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function ntRender(){
+    const box = document.getElementById('ntUpd'); if (!box) return;
+    box.textContent = '';
+    if (updState !== 'ok') {
+      const c = ntMk('div', 'add-card'), p = ntMk('p', 'empty-note');
+      if (updState === 'loading') p.textContent = 'Loading updates...';
+      else { p.appendChild(ntMk('b', '', 'Could not load updates.')); p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode('Check your internet and try again.')); p.appendChild(document.createElement('br')); const r = ntMk('button', 'nt-retry', 'Try again'); r.type = 'button'; r.onclick = updLoad; p.appendChild(r); }
+      c.appendChild(p); box.appendChild(c); return;
+    }
+    if (!UPD.length) { const c = ntMk('div', 'add-card'), p = ntMk('p', 'empty-note'); p.appendChild(ntMk('b', '', 'No updates right now.')); p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode('New offers and shop news will show here.')); c.appendChild(p); box.appendChild(c); return; }
+    UPD.forEach(x => {
+      const t = NT_TYPES[x.type] ? x.type : 'notice';
+      const row = ntMk('div', 'nt-item' + (x.pin ? ' nt-pinned' : ''));
+      const ic = ntMk('span', 'nt-ic t-' + t); ic.setAttribute('aria-hidden', 'true'); ic.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + NT_TYPES[t].ic + '</svg>';
+      const body = ntMk('div'); body.style.minWidth = '0';
+      const meta = ntMk('div', 'nt-meta');
+      meta.appendChild(ntMk('span', 'nt-tag t-' + t, NT_TYPES[t].label));
+      if (ntFresh[String(x.id)]) meta.appendChild(ntMk('span', 'nt-new', 'New'));
+      if (x.pin && !x.date) meta.appendChild(ntMk('span', 'nt-date', 'Always on'));
+      if (x.date && ntDateLabel(x.date)) meta.appendChild(ntMk('span', 'nt-date', ntDateLabel(x.date)));
+      body.appendChild(meta);
+      body.appendChild(ntMk('b', '', String(x.title)));
+      if (x.text) body.appendChild(ntMk('small', '', String(x.text)));
+      if (x.to === 'offers' || x.to === 'order') {
+        const b = ntMk('button', 'nt-more', x.to === 'offers' ? 'See the offer' : 'Start ordering'); b.type = 'button';
+        b.onclick = function(){ if (x.to === 'offers') ntTab('offers'); else closeSub(); };
+        body.appendChild(b);
+      }
+      row.appendChild(ic); row.appendChild(body); box.appendChild(row);
+    });
+  }
+  function updLoad(){
+    updState = 'loading'; ntRender();
+    fetch('updates.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error('bad'))).then(d => {
+      UPD = ntClean(d && d.updates); updState = 'ok';
+      if (typeof subOpen !== 'undefined' && subOpen === 'notif') { ntSetFresh(); ntRender(); markNotifSeen(); } else { paintNotifDot(); ntRender(); }
+    }).catch(() => { updState = 'fail'; ntRender(); });
+  }
+  updLoad();
   function openWaPop(){ const o = document.getElementById('waPop'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false'); const g = o.querySelector('.pop-go'); if (g) g.focus(); }
   function closeWaPop(){ const o = document.getElementById('waPop'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
   function ntTab(t){
-    ['offers', 'promo'].forEach(k => { const e = document.getElementById('ntP-' + k); if (e) e.style.display = k === t ? '' : 'none'; });
+    ['updates', 'offers'].forEach(k => { const e = document.getElementById('ntP-' + k); if (e) e.style.display = k === t ? '' : 'none'; });
     document.querySelectorAll('#ntTabs button').forEach(b => { const on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     const pg = document.getElementById('notifPage'); if (pg) pg.scrollTop = 0;
   }
@@ -3067,7 +3147,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (id === 'fav') { showFavView('main'); favTab('lists'); }
     if (id === 'orders') renderOrders();
     if (id === 'reorder') { roMenu(false); renderReorder(); }
-    if (id === 'notif') { markNotifSeen(); ntTab('offers'); }
+    if (id === 'notif') { ntSetFresh(); ntTab('updates'); ntRender(); markNotifSeen(); }
     if (id === 'profile') renderProfile();
     if (id === 'cats') renderCatsPage();
     const pg = document.getElementById(id + 'Page'); pg.classList.add('on'); pg.setAttribute('aria-hidden', 'false');
