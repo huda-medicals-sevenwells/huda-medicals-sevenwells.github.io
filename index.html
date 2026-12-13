@@ -830,7 +830,65 @@
   .oi-line .oi-t{ flex:1 1 auto; min-width:0; font-size:calc(13.5px*var(--ts,1)); font-weight:600; line-height:1.35; overflow-wrap:anywhere; }
   .oi-line small{ display:block; font-weight:500; color:#4F6868; font-size:calc(11.5px*var(--ts,1)); }
   .oi-line .oi-go{ flex:0 0 auto; font-size:24px; line-height:1; color:#0B5B5D; }
-  #infoSheet{ z-index:150; }
+
+  /* ---- Dec 12: step-by-step cart (Cart, Patient, Delivery, Review), patient sheets, prescription consent ---- */
+  #cartPage[data-step="1"] [data-step]:not([data-step="1"]),
+  #cartPage[data-step="2"] [data-step]:not([data-step="2"]),
+  #cartPage[data-step="3"] [data-step]:not([data-step="3"]),
+  #cartPage[data-step="4"] [data-step]:not([data-step="4"]){ display:none!important; }
+  #cartPage:not([data-step="1"]) #cartStrip, #cartPage:not([data-step="1"]) #cartDock{ display:none!important; }
+  .stp{ display:none; flex:0 0 auto; padding:10px 10px 8px; background:var(--white); border-bottom:1px solid rgba(11,35,35,0.1); }
+  #cartPage[data-has="1"] .stp{ display:flex; }
+  .stp-i{ flex:1 1 0; min-width:0; text-align:center; position:relative; }
+  .stp-i + .stp-i::before{ content:""; position:absolute; top:12px; right:50%; width:100%; height:2px; background:#C9DCDC; z-index:0; }
+  .stp-i.done + .stp-i::before, .stp-i.on::before{ background:var(--teal-deep); }
+  .stp-c{ position:relative; z-index:1; width:26px; height:26px; margin:0 auto; border-radius:50%; border:2px solid #7A9090; background:var(--white); color:#4F6868; display:flex; align-items:center; justify-content:center; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(12px*var(--ts,1)); }
+  .stp-i.on .stp-c{ background:var(--teal-deep); border-color:var(--teal-deep); color:#FFFFFF; }
+  .stp-i.done .stp-c{ background:#19874C; border-color:#19874C; color:#FFFFFF; }
+  .stp-l{ display:block; margin-top:4px; font-size:calc(11.5px*var(--ts,1)); font-weight:600; color:#4F6868; }
+  .stp-i.on .stp-l{ color:var(--ink); font-weight:700; }
+  #stpFoot{ display:none; flex:0 0 auto; gap:10px; padding:10px 14px; background:var(--white); border-top:1px solid rgba(11,35,35,0.1); }
+  #cartPage[data-has="1"] #stpFoot{ display:flex; }
+  .stp-b{ flex:0 0 auto; min-height:46px; padding:0 20px; border-radius:12px; border:1.5px solid var(--teal-deep); background:var(--white); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(14px*var(--ts,1)); cursor:pointer; }
+  .stp-n{ flex:1 1 auto; min-height:46px; border-radius:12px; border:none; background:var(--teal-deep); color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(15px*var(--ts,1)); cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 2px 0 rgba(11,35,35,0.14), 0 8px 14px -10px rgba(11,35,35,0.5); }
+  .stp-n.send{ background:#19874C; }
+  .stp-h{ margin:4px 0 4px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(17px*var(--ts,1)); }
+  .stp-p{ margin:0 0 12px; font-size:calc(13px*var(--ts,1)); line-height:1.5; color:#4F6868; }
+  .pt-card{ display:flex; align-items:center; gap:12px; background:var(--white); border:1.5px solid #D5E5E5; border-radius:14px; padding:12px 8px 12px 14px; }
+  .pt-card.done{ border-color:#19874C; }
+  .pt-av{ flex:0 0 40px; width:40px; height:40px; border-radius:50%; background:#E3F3F1; color:var(--teal-deep); display:flex; align-items:center; justify-content:center; }
+  .pt-t{ flex:1 1 auto; min-width:0; font-size:calc(14px*var(--ts,1)); line-height:1.35; overflow-wrap:anywhere; }
+  .pt-t b{ display:block; font-family:'Poppins',sans-serif; font-weight:600; }
+  .pt-t small{ display:block; color:#4F6868; font-size:calc(12px*var(--ts,1)); }
+  .pt-chg{ flex:0 0 auto; background:none; border:none; color:var(--teal-deep); font-weight:700; font-size:calc(13px*var(--ts,1)); padding:10px; cursor:pointer; }
+  .pt-row{ display:flex; align-items:center; gap:4px; background:var(--white); border:1.5px solid #D5E5E5; border-radius:14px; margin-bottom:8px; }
+  .pt-row.on{ border-color:var(--teal-deep); box-shadow:0 0 0 1px var(--teal-deep); }
+  .pt-row label{ flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:12px; padding:12px 6px 12px 14px; cursor:pointer; }
+  .pt-row input{ flex:0 0 20px; width:20px; height:20px; accent-color:var(--teal-deep); margin:0; }
+  .pt-ed{ flex:0 0 auto; width:44px; height:44px; background:none; border:none; color:var(--teal-deep); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .pt-add{ display:block; width:100%; padding:12px; margin:2px 0 0; border-radius:14px; border:1.5px dashed var(--teal-deep); background:var(--white); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(14px*var(--ts,1)); cursor:pointer; }
+  .pe-age{ display:flex; gap:8px; align-items:center; }
+  .pe-age .fm-input{ flex:1 1 0; min-width:0; }
+  .rv-card{ background:var(--white); border:1px solid rgba(11,35,35,0.1); border-radius:14px; padding:4px 14px; margin-bottom:14px; }
+  .rv-row{ display:flex; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px solid rgba(11,35,35,0.08); }
+  .rv-row:last-child{ border-bottom:none; }
+  .rv-k{ flex:0 0 74px; font-size:calc(12px*var(--ts,1)); font-weight:700; color:#4F6868; padding-top:2px; }
+  .rv-v{ flex:1 1 auto; min-width:0; font-size:calc(13.5px*var(--ts,1)); line-height:1.4; overflow-wrap:anywhere; }
+  .rv-v small{ display:block; color:#4F6868; font-size:calc(12px*var(--ts,1)); }
+  .rv-ch{ flex:0 0 auto; background:none; border:none; color:var(--teal-deep); font-weight:700; font-size:calc(12.5px*var(--ts,1)); padding:2px 0 2px 6px; cursor:pointer; }
+  .rx-box{ background:#FFF6E5; border:1.5px solid #E0A526; border-radius:14px; padding:12px 14px; margin-bottom:14px; color:#3A2A00; }
+  .rx-box h4{ margin:0 0 4px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(14px*var(--ts,1)); }
+  .rx-box p{ margin:0 0 8px; font-size:calc(12.5px*var(--ts,1)); line-height:1.45; }
+  .rx-opt{ display:flex; align-items:flex-start; gap:10px; padding:9px 0; font-size:calc(13.5px*var(--ts,1)); line-height:1.4; font-weight:600; cursor:pointer; }
+  .rx-opt input{ flex:0 0 20px; width:20px; height:20px; margin:1px 0 0; accent-color:var(--teal-deep); }
+  .rx-opt small{ display:block; font-weight:500; font-size:calc(12px*var(--ts,1)); }
+  .rx-opt.off{ opacity:.6; cursor:default; }
+  html[data-theme="dark"] .rx-box{ background:#33290F; border-color:#C99A2E; color:#F6E6BF; }
+  html[data-theme="dark"] .stp-l, html[data-theme="dark"] .stp-p, html[data-theme="dark"] .pt-t small, html[data-theme="dark"] .rv-k, html[data-theme="dark"] .rv-v small{ color:#A9C4C4; }
+  html[data-theme="dark"] .stp-i.on .stp-l{ color:var(--ink); }
+  html[data-theme="dark"] .pt-chg, html[data-theme="dark"] .rv-ch, html[data-theme="dark"] .pt-ed, html[data-theme="dark"] .pt-add, html[data-theme="dark"] .stp-b{ color:#7FD6D4; border-color:#7FD6D4; }
+  html[data-theme="dark"] .pt-chg, html[data-theme="dark"] .rv-ch, html[data-theme="dark"] .pt-ed{ border:none; }
+  #ptSheet, #peSheet{ z-index:150; }
   .oi-row{ display:flex; gap:10px; align-items:flex-start; }
   .oi-sel{ appearance:auto; -webkit-appearance:menulist; }
   .oi-skip{ display:block; width:100%; margin-top:6px; padding:10px; background:none; border:none; color:#4F6868; font-family:'Inter',sans-serif; font-size:calc(13px*var(--ts,1)); font-weight:600; text-decoration:underline; cursor:pointer; }
@@ -1060,7 +1118,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     <p class="tc-p">Pick up at shop: no minimum order. We message you when your order is ready.</p>
     <p class="tc-h">Please note</p>
     <p class="tc-p">We confirm availability and your total bill on WhatsApp.</p>
-    <p class="tc-p"><span class="rx-mark">Rx</span> Items marked Rx need a valid prescription. Send it in the WhatsApp chat so the medicine is ready for home delivery or store pickup.</p>
+    <p class="tc-p"><span class="rx-mark">Rx</span> Items marked Rx need a valid prescription. For home delivery, send it on WhatsApp first. For store pickup, you can send it on WhatsApp or show it at the shop.</p>
     <button type="button" class="le-sec" style="margin-top:10px" onclick="closeTc()">Close</button>
   </div>
 </div>
@@ -1319,57 +1377,75 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="locpage" id="cartPage" role="dialog" aria-modal="true" aria-label="Your Cart" aria-hidden="true">
   <div class="lp-view on">
-    <div class="lp-bar"><button type="button" class="lp-back" onclick="cartBack()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2><button type="button" class="lp-ico" onclick="openLoc()" aria-label="Delivery location"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><a class="lp-ico lp-call" href="tel:+919962269992" aria-label="Call the shop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a><button type="button" class="lp-ico lp-send" onclick="sendRequest()" aria-label="Send via WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
+    <div class="lp-bar"><button type="button" class="lp-back" onclick="cartBack()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2><button type="button" class="lp-ico" onclick="openLoc()" aria-label="Delivery location"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><a class="lp-ico lp-call" href="tel:+919962269992" aria-label="Call the shop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a><button type="button" class="lp-ico lp-send" onclick="cartSendTap()" aria-label="Send via WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
+    <div class="stp" id="stpBar" role="list" aria-label="Order steps"></div>
     <div class="lp-body">
       <div id="cartMain">
-      <div id="cartSelAct"></div>
-      <div class="cart-addr" id="cartAddr"></div>
+      <div id="cartSelAct" data-step="1"></div>
       
-      <div id="listWrap"><p class="empty-note">Nothing added yet.</p></div>
-      <div class="cart-note" id="cartFulfil" style="display:none">
+      <div id="listWrap" data-step="1"><p class="empty-note">Nothing added yet.</p></div>
+      <div class="cart-note" id="cartFulfil" data-step="3" style="display:none">
         <label class="fm-lbl" style="margin-top:0">How do you want it?</label>
         <div class="fm-chips ts-chips" role="group" aria-label="Home delivery or pick up"><button type="button" class="fm-chip" id="fu-delivery" onclick="setFulfil('delivery')" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Home delivery</button><button type="button" class="fm-chip" id="fu-pickup" onclick="setFulfil('pickup')" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Pick up at shop</button></div>
         <p class="lp-note" id="fuInfo" style="margin:8px 0 0"></p>
       </div>
-      <div class="cart-note" id="cartFor" style="display:none">
-        <button type="button" class="oi-line" id="oiLine" onclick="openInfo()" aria-haspopup="dialog"><span class="oi-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="oi-t" id="oiText">Fill bill &amp; order info<small>Patient, doctor, age, sex and address</small></span><span class="oi-go" aria-hidden="true">&rsaquo;</span></button>
-      </div>
-      <label class="cart-remind" id="cartRemindBox" style="display:none"><input type="checkbox" id="cartRemind"><span>Remind me to refill these every month</span></label>
-      <div class="cart-note" id="cartNoteBox" style="display:none">
+      <div class="cart-addr" id="cartAddr" data-step="3"></div>
+      <p class="lp-note" id="rxDelNote" data-step="3" style="display:none">Your cart has Rx (prescription) medicines. For home delivery, please send the prescription photo on WhatsApp first.</p>
+      <label class="cart-remind" id="cartRemindBox" data-step="3" style="display:none"><input type="checkbox" id="cartRemind"><span>Remind me to refill these every month</span></label>
+      <div class="cart-note" id="cartNoteBox" data-step="3" style="display:none">
         <label class="fm-lbl" for="cartNote" style="margin-top:0">Anything else we should know? <span style="font-weight:500;">(optional)</span></label>
         <textarea class="fm-input" id="cartNote" rows="2" maxlength="200" placeholder="e.g. deliver after 6 PM, call before delivery" oninput="saveOrderNote()"></textarea>
       </div>
-      <div class="mk-key" id="mkKey" style="display:none"></div>
-      <div class="cart-hint" id="cartHint" style="display:none"></div>
-      <button type="button" class="cart-send" id="cartSend" onclick="sendRequest()" style="display:none"><svg width="17" height="17" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.32A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> Send via WhatsApp</button>
-      <p class="cart-priv" id="cartPriv" style="display:none">Sending opens WhatsApp with your list and, if you added them, your name, phone and delivery address. Your lists, addresses and past orders stay only on this phone. <a href="privacy.html" style="color:#0B5B5D; font-weight:600;">Privacy policy</a></p>
-      
-      <button type="button" class="tc-link" onclick="openTc()">Terms and conditions</button>
+      <div class="mk-key" id="mkKey" data-step="1" style="display:none"></div>
+      <div class="cart-hint" id="cartHint" data-step="3" style="display:none"></div>
+      <div id="stepPatient" data-step="2">
+        <h3 class="stp-h">Who are the medicines for?</h3>
+        <p class="stp-p">Your cart has Rx (prescription) medicines. We need the patient's details to prepare the bill and check the dose.</p>
+        <div id="ptCard"></div>
+        <label class="fm-lbl" for="ptDoc">Doctor name (as on the prescription)</label>
+        <input type="text" class="fm-input" id="ptDoc" maxlength="50" autocomplete="off" placeholder="Doctor's name" oninput="saveDoc(this.value)">
+        <div class="fm-err" id="ptErr" role="alert"></div>
       </div>
+      <div id="stepReview" data-step="4">
+        <h3 class="stp-h">Check your order</h3>
+        <div class="rv-card" id="rvBody"></div>
+        <div class="rx-box" id="rxBox" style="display:none"></div>
+      </div>
+      <p class="cart-priv" id="cartPriv" data-step="4" style="display:none">Sending opens WhatsApp with your list and, if you added them, your name, phone and delivery address. Your lists, addresses and past orders stay only on this phone. <a href="privacy.html" style="color:#0B5B5D; font-weight:600;">Privacy policy</a></p>
+      
+      <button type="button" class="tc-link" data-step="4" onclick="openTc()">Terms and conditions</button>
+      </div>
+      <div id="stpFoot"><button type="button" class="stp-b" id="stpBack" onclick="stepBack()">Back</button><button type="button" class="stp-n" id="stpNext" onclick="stepNext()">Continue</button></div>
       <div id="cartStrip" aria-live="polite"></div>
       <div id="cartDock"><div id="cartTabs" role="tablist" aria-label="Cart extras"><button type="button" role="tab" data-t="del" onclick="cartTab('del')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg></span><span class="ct-l">Deleted</span><i class="ct-n" data-n="del"></i></button><button type="button" role="tab" data-t="list" onclick="cartTab('list')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="ct-l">Lists</span><i class="ct-n" data-n="list"></i></button><button type="button" role="tab" data-t="later" onclick="cartTab('later')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ct-l">Buy later</span><i class="ct-n" data-n="later"></i></button><button type="button" role="tab" data-t="need" onclick="cartTab('need')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="ct-l">Suggested</span><i class="ct-n" data-n="need"></i></button></div></div>
     </div>
   </div>
 </div>
 
-<div class="sheet-bg" id="infoSheet" aria-hidden="true" onclick="if(event.target===this)closeInfo()">
-  <div class="sheet" id="infoBox" role="dialog" aria-modal="true" aria-labelledby="oiTitle" tabindex="-1">
-    <h2 class="sh-h" id="oiTitle">Bill &amp; order info</h2>
-    <p class="sh-sub">Write exactly as on the prescription, so we can make the bill and check doses.</p>
-    <label class="fm-lbl" for="oiName" style="margin-top:0">Patient name</label>
-    <input type="text" class="fm-input" id="oiName" maxlength="50" autocomplete="off" placeholder="Full name of the patient">
-    <div class="oi-row">
-      <div style="flex:1 1 0"><label class="fm-lbl" for="oiAge">Age</label><input type="text" class="fm-input" id="oiAge" inputmode="numeric" maxlength="3" autocomplete="off"></div>
-      <div style="flex:2 1 0"><label class="fm-lbl">Sex</label><div class="fm-chips" role="group" aria-label="Sex"><button type="button" class="fm-chip" id="oiSx-Male" onclick="oiSex('Male')" aria-pressed="false">Male</button><button type="button" class="fm-chip" id="oiSx-Female" onclick="oiSex('Female')" aria-pressed="false">Female</button></div></div>
-    </div>
-    <label class="fm-lbl" for="oiDoc">Doctor name</label>
-    <input type="text" class="fm-input" id="oiDoc" maxlength="50" autocomplete="off" placeholder="Doctor's name on the prescription">
-    <label class="fm-lbl">Patient address</label>
-    <div id="oiAddr"></div>
-    <div class="fm-err" id="oiErr" role="alert"></div>
-    <button type="button" class="fm-save" onclick="saveInfo()">Save</button>
-    <button type="button" class="oi-skip" id="oiSkipBtn" onclick="oiSkip()" style="display:none">Skip for now and send</button>
-    <button type="button" class="sh-cancel" onclick="closeInfo()">Cancel</button>
+<div class="sheet-bg" id="ptSheet" aria-hidden="true" onclick="if(event.target===this)ptClose()">
+  <div class="sheet" id="ptBox" role="dialog" aria-modal="true" aria-labelledby="ptTitle" tabindex="-1">
+    <h2 class="sh-h" id="ptTitle">Select patient</h2>
+    <p class="sh-sub">Who are these medicines for? Patients are saved only on this phone.</p>
+    <div id="ptList"></div>
+    <button type="button" class="pt-add" onclick="peOpen('')">+ Add new patient</button>
+    <button type="button" class="fm-save" onclick="ptSave()">Save &amp; continue</button>
+    <button type="button" class="sh-cancel" onclick="ptClose()">Cancel</button>
+  </div>
+</div>
+<div class="sheet-bg" id="peSheet" aria-hidden="true" onclick="if(event.target===this)peClose()">
+  <div class="sheet" id="peBox" role="dialog" aria-modal="true" aria-labelledby="peTitle" tabindex="-1">
+    <h2 class="sh-h" id="peTitle">Add patient</h2>
+    <p class="sh-sub">All fields are required.</p>
+    <label class="fm-lbl" for="peName" style="margin-top:0">Full name</label>
+    <input type="text" class="fm-input" id="peName" maxlength="40" autocomplete="off" placeholder="Name of the patient">
+    <label class="fm-lbl">Sex</label>
+    <div class="fm-chips" role="group" aria-label="Sex"><button type="button" class="fm-chip" id="peSx-Male" onclick="peSex('Male')" aria-pressed="false">Male</button><button type="button" class="fm-chip" id="peSx-Female" onclick="peSex('Female')" aria-pressed="false">Female</button><button type="button" class="fm-chip" id="peSx-Other" onclick="peSex('Other')" aria-pressed="false">Other</button></div>
+    <label class="fm-lbl" for="peAge">Age</label>
+    <div class="pe-age"><input type="text" class="fm-input" id="peAge" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Age"><div class="fm-chips" role="group" aria-label="Age in"><button type="button" class="fm-chip" id="peU-y" onclick="peUnit('y')" aria-pressed="true">Years</button><button type="button" class="fm-chip" id="peU-m" onclick="peUnit('m')" aria-pressed="false">Months</button></div></div>
+    <div class="fm-err" id="peErr" role="alert"></div>
+    <button type="button" class="fm-save" onclick="peSave()">Save &amp; continue</button>
+    <button type="button" class="oi-skip" id="peDel" onclick="peDel()" style="display:none">Remove this patient</button>
+    <button type="button" class="sh-cancel" onclick="peClose()">Back</button>
   </div>
 </div>
 <div class="sheet-bg" id="hrtSheet" aria-hidden="true" onclick="if(event.target===this)closeHrt()">
@@ -2006,6 +2082,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     try { paintSelAct(); } catch (e) {}
   }
   let cartViewPop = false;
+  let cartStep = 1, stepPushed = 0, rxHow = '', locPop = false;
   let tcOpen = false, tcPop = false;
   function openTc(){
     const o = document.getElementById('tcOv'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false'); tcOpen = true;
@@ -2016,7 +2093,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const o = document.getElementById('tcOv'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); tcOpen = false;
     if (history.state && history.state.tc) { tcPop = true; history.back(); }
   }
-  function cartBack(){ closeCart(); }
+  function cartBack(){ if (cartStep > 1) stepBack(); else closeCart(); }
 
   function renderRel(){
     renderSug();
@@ -2317,7 +2394,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // open / close; the phone's Back button closes the page instead of leaving the site
   function setBackground(on){
     Array.prototype.forEach.call(document.body.children, function(el){
-      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'ordersPage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'cfOv' || el.id === 'listSheet' || el.id === 'hrtSheet' || el.id === 'infoSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'ordersPage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'cfOv' || el.id === 'listSheet' || el.id === 'hrtSheet' || el.id === 'ptSheet' || el.id === 'peSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
       if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
     });
     document.body.style.overflow = on ? 'hidden' : '';
@@ -2343,7 +2420,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!locOpen || closing) return;
     if (history.state && history.state.hudaLoc) { closing = true; history.back(); } else hideLoc();
   }
-  window.addEventListener('popstate', hideLoc);
+  window.addEventListener('popstate', function(){ const was = locOpen; hideLoc(); if (was && cartOpen) locPop = true; });
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape' || !locOpen) return;
     if (document.getElementById('lpForm').classList.contains('on')) showView('list'); else closeLoc();
@@ -2440,7 +2517,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function cartSaveSel(){ const sel = items.filter(x => cartSel.has(x)); if (sel.length) openSave(sel); }
   function changeQty(i, d){ const it = items[i]; if (!it) return; it.qty = Math.min(99, Math.max(1, (it.qty || 1) + d)); render(); }
-  function changeAddr(){ hideCart(); openLoc(); }
+  function changeAddr(){ openLoc(); }
   // Delivery note on the Cart page (Dec 1): free above Rs 1,000, Rs 30 below, minimum order Rs 500, only these areas. Price lines use reference prices (items without one are not counted) and show only when SHOW_PRICES is true.
   const MIN_ORDER = 500, FREE_DELIVERY = 1000, DELIVERY_FEE = 30;
   function cartHint(){
@@ -2531,12 +2608,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const n = items.length, cb = document.getElementById('cartBadge');
     cb.textContent = n > 99 ? '99+' : n; cb.style.display = n ? '' : 'none';
     document.getElementById('cartBtn').setAttribute('aria-label', n ? 'Cart, ' + n + (n === 1 ? ' item' : ' items') : 'Cart, empty');
-    document.getElementById('cartSend').style.display = n ? '' : 'none';
     document.getElementById('cartNoteBox').style.display = items.length ? '' : 'none';
     document.getElementById('cartFulfil').style.display = items.length ? '' : 'none';
     document.getElementById('cartRemindBox').style.display = items.length ? '' : 'none';
-    document.getElementById('cartFor').style.display = items.length ? '' : 'none';
-    paintFor(); paintInfo();
+    paintSteps();
     paintFulfil();
     document.getElementById('cartPriv').style.display = items.length ? '' : 'none';
     const mks = items.map(itemMark), kEl = document.getElementById('mkKey');
@@ -2556,8 +2631,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
   function sendRequest(){
     if (!items.length) return;
-    if (!oiSkipped && !getInfo().name) { openInfo(true); return; }   // ask for the bill and order info first
-    oiSkipped = false;
+    const pr = stepProblem(); if (pr) { goProblem(pr); return; }   // patient, address and prescription consent are checked first
     if (!askOK('Send your list to the shop on WhatsApp?')) return;
     // WhatsApp formatting: *bold* for medicines and labels, _italic_ for notes (WhatsApp has no underline)
     const wa = v => String(v).replace(/[*_~`]/g, '').trim();
@@ -2581,14 +2655,14 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (document.getElementById('cartRemind').checked) info.push('*Refill reminder:* please remind me every month');
     if (profile.name) info.push('*Name:* ' + wa(profile.name));
     if (profile.phone) info.push('*Phone:* ' + wa(profile.phone));
-    const oi = getInfo();
-    if (oi.name) info.push('*Patient:* ' + wa(oi.name) + (ageSex(oi.age, oi.sex) ? ' (' + ageSex(oi.age, oi.sex) + ')' : ''));
+    const oi = getInfo(), hasRx = cartHasRx();
+    if (oi.name) info.push('*Patient:* ' + wa(oi.name) + (ageSex(oi.age, oi.sex, oi.u) ? ' (' + ageSex(oi.age, oi.sex, oi.u) + ')' : ''));
     else if (ageSex(profile.age, profile.sex)) info.push('*Age / Sex:* ' + ageSex(profile.age, profile.sex));
-    if (oi.doc) info.push('*Doctor:* ' + wa(oi.doc));
-    const dest = chosenAddr(), pAddr = oi.p ? addrById(oi.p) : null;
+    if (oi.doc && hasRx) info.push('*Doctor:* ' + wa(oi.doc));
+    if (hasRx) info.push('*Prescription:* ' + (rxHow === 'store' ? 'customer will show it at the shop' : 'customer will send a photo on WhatsApp'));
+    const dest = chosenAddr();
     const addrTxt = function(a){ return a.text.replace(/[*_~`]/g, '') + (a.ll && isFinite(a.ll.lat) && isFinite(a.ll.lng) ? '\nMap: https://www.google.com/maps?q=' + a.ll.lat + ',' + a.ll.lng : ''); };
     if (pickup) { /* no delivery address needed for pickup */ }
-    else if (pAddr) info.push('*Deliver to patient (' + wa(pAddr.label) + '):*\n' + addrTxt(pAddr));
     else if (useGps && capturedLocation) info.push('*Location:* https://www.google.com/maps?q=' + capturedLocation.lat + ',' + capturedLocation.lng);
     else if (dest) info.push('*Deliver to (' + wa(dest.label) + '):*\n' + addrTxt(dest));
     if (info.length) out.push('', ...info);
@@ -2599,7 +2673,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     items.length = 0;
     dismissToast();
     document.getElementById('cartNote').value = ''; saveOrderNote();
-    document.getElementById('cartRemind').checked = false;
+    document.getElementById('cartRemind').checked = false; rxHow = '';
     render();
     closeCart();
   }
@@ -3178,14 +3252,14 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (cartOpen || locOpen) return;
     cartFocus = document.activeElement; cartOpen = true;
     const pg = document.getElementById('cartPage'); pg.classList.add('on'); pg.setAttribute('aria-hidden', 'false');
-    setBackground(true); pg.scrollTop = 0; document.getElementById('cartMain').scrollTop = 0; cartTab('cart');
+    setBackground(true); pg.scrollTop = 0; document.getElementById('cartMain').scrollTop = 0; cartTab('cart'); cartStep = 1; stepPushed = 0; paintSteps();
     try { history.pushState({ hudaCart: 1 }, ''); } catch (e) {}
     document.querySelector('#cartPage .lp-back').focus();
     if (!addrSel && gpsState === 'idle' && getFulfil() !== 'pickup') requestLocation(false);   // location is asked when the cart opens, only if no address is saved
   }
   function hideCart(){
     if (!cartOpen) return;
-    cartOpen = false; cartClosing = false; cartViewPop = false; if (cartT !== 'cart') cartTab('cart'); closeInfo();
+    cartOpen = false; cartClosing = false; cartViewPop = false; if (cartT !== 'cart') cartTab('cart'); closeSheets(); cartStep = 1; stepPushed = 0; paintSteps();
     const pg = document.getElementById('cartPage'); pg.classList.remove('on'); pg.setAttribute('aria-hidden', 'true');
     setBackground(false);
     if (cartFocus && cartFocus.focus) cartFocus.focus();
@@ -3193,11 +3267,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function closeCart(){
     if (!cartOpen || cartClosing) return;
-    if (history.state && history.state.hudaCart) { cartClosing = true; if (history.state.v) history.go(-2); else history.back(); } else hideCart();
+    if (history.state && history.state.hudaCart) { cartClosing = true; const n = stepPushed; stepPushed = 0; history.go(-(1 + n + (history.state.v ? 1 : 0))); } else hideCart();
   }
   window.addEventListener('popstate', function(){
     if (tcPop) { tcPop = false; return; }
     if (tcOpen) { const o = document.getElementById('tcOv'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); tcOpen = false; return; }
+    if (locPop) { locPop = false; return; }   // the Location page closed over the cart: the cart stays
+    if (cartOpen && !cartClosing && stepPushed > 0) { stepPushed--; const l = stepList(), i = l.indexOf(cartStep); setStep(l[Math.max(0, i - 1)], false); return; }
     hideCart();
   });
   // ---- Heart (Frequent items) and Offers pages: full-screen, Back arrow and the phone's Back button close them ----
@@ -3229,7 +3305,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (history.state && history.state.hudaSub) { subClosing = true; history.back(); } else hideSub();
   }
   window.addEventListener('popstate', hideSub);
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { if (cartOpen) closeCart(); else if (subOpen) closeSub(); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { if (document.getElementById('peSheet').classList.contains('on')) peClose(); else if (document.getElementById('ptSheet').classList.contains('on')) ptClose(); else if (cartOpen) closeCart(); else if (subOpen) closeSub(); } });
   // ---- Frequent tab: this customer's own earlier orders. Stored only in this phone's browser (localStorage); never sent anywhere. ----
   const HIST_KEY = 'huda_prev_orders_v1';
   let orderHist = [], histOK = true;
@@ -3756,7 +3832,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (profile.photo) { const im = document.createElement('img'); im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onerror = function(){ av.textContent = nm ? nm.charAt(0).toUpperCase() : '?'; }; im.src = profile.photo; av.appendChild(im); }
     else av.textContent = nm ? nm.charAt(0).toUpperCase() : '?';
   }
-  function ageSex(age, sex){ const a = []; if (age) a.push(age + ' yrs'); if (sex) a.push(sex); return a.join(', '); }
+  function ageSex(age, sex, u){ const a = []; if (age) a.push(age + (u === 'm' ? ' months' : ' yrs')); if (sex) a.push(sex); return a.join(', '); }
 
   // ---- Fill my name from Google: asks only for the basic profile (openid, profile), separate from the Drive backup sign-in ----
   let gpClient = null;
@@ -3782,138 +3858,210 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     } catch (e) { toast('Could not read your details from Google. Please type them.'); }
   }
 
-  // ---- Who is this for? Family members with age and sex, kept on this phone (keys huda_people_v1, huda_forwho_v1) ----
-  const PEOPLE_KEY = 'huda_people_v1', FORWHO_KEY = 'huda_forwho_v1', MAX_PEOPLE = 8;
-  let people = [], forWho = '', forSex = '';
+  // ---- Patients (Dec 12): saved on this phone only (keys huda_people_v1 = the patients, huda_forwho_v1 = the chosen one, huda_orderinfo_v1 = the doctor name) ----
+  const PEOPLE_KEY = 'huda_people_v1', FORWHO_KEY = 'huda_forwho_v1', MAX_PEOPLE = 8, OI_KEY = 'huda_orderinfo_v1';
+  let people = [], forWho = '';
+  function cleanPerson(p){
+    return { id: String(p.id).replace(/[^a-z0-9]/gi, '').slice(0, 20), name: String(p.name).replace(/[*_~`]/g, '').slice(0, 40), age: String(p.age || '').replace(/\D/g, '').slice(0, 3),
+      sex: p.sex === 'Female' ? 'Female' : (p.sex === 'Other' ? 'Other' : 'Male'), u: p.u === 'm' ? 'm' : '' };
+  }
   function loadPeople(){
     try {
       const d = JSON.parse(window.localStorage.getItem(PEOPLE_KEY) || '[]');
-      people = (Array.isArray(d) ? d : []).filter(function(p){ return p && p.id && p.name; }).slice(0, MAX_PEOPLE).map(function(p){ return { id: String(p.id).replace(/[^a-z0-9]/gi, '').slice(0, 20), name: String(p.name).slice(0, 20), age: String(p.age || '').replace(/\D/g, '').slice(0, 3), sex: p.sex === 'Female' ? 'Female' : 'Male' }; });
+      people = (Array.isArray(d) ? d : []).filter(function(p){ return p && p.id && p.name; }).slice(0, MAX_PEOPLE).map(cleanPerson);
       forWho = window.localStorage.getItem(FORWHO_KEY) || '';
       if (!people.some(function(p){ return p.id === forWho; })) forWho = '';
+      if (!people.length) {   // an older phone kept one patient in the old bill & order info: bring it over
+        const o = JSON.parse(window.localStorage.getItem(OI_KEY) || '{}') || {};
+        if (o.name && o.age && o.sex) { const p = cleanPerson({ id: 'p' + Date.now().toString(36), name: o.name, age: o.age, sex: o.sex }); people = [p]; forWho = p.id; persistPeople(); }
+      }
     } catch (e) {}
   }
   function persistPeople(){ try { window.localStorage.setItem(PEOPLE_KEY, JSON.stringify(people)); window.localStorage.setItem(FORWHO_KEY, forWho); } catch (e) {} gbSoon(); }
-  function paintFor(){
-    const box = document.getElementById('forChips'); if (!box) return;
-    let h = '<button type="button" class="fm-chip' + (forWho === '' ? ' on' : '') + '" onclick="pickFor(\'\')" aria-pressed="' + (forWho === '' ? 'true' : 'false') + '">Myself</button>';
-    people.forEach(function(p){ h += '<button type="button" class="fm-chip' + (forWho === p.id ? ' on' : '') + '" onclick="pickFor(\'' + p.id + '\')" aria-pressed="' + (forWho === p.id ? 'true' : 'false') + '">' + escapeHTML(p.name) + '</button>'; });
-    if (people.length < MAX_PEOPLE) h += '<button type="button" class="fm-chip" onclick="openFor()">+ Add family member</button>';
-    box.innerHTML = h;
-    const sel = people.filter(function(p){ return p.id === forWho; })[0], info = document.getElementById('forSel');
-    if (sel) { info.style.display = ''; info.innerHTML = escapeHTML(sel.name) + ' \u00b7 ' + escapeHTML(ageSex(sel.age, sel.sex)) + ' <button type="button" class="for-link" onclick="removeFor()">Remove</button>'; }
-    else if (profile.age || profile.sex) { info.style.display = ''; info.textContent = 'You \u00b7 ' + ageSex(profile.age, profile.sex); }
-    else info.style.display = 'none';
-  }
-  function pickFor(id){ forWho = id; persistPeople(); document.getElementById('forForm').style.display = 'none'; paintFor(); }
-  function openFor(){
-    forSex = '';
-    ['fpName', 'fpAge'].forEach(function(k){ document.getElementById(k).value = ''; });
-    document.getElementById('fpErr').style.display = 'none'; paintForSex();
-    document.getElementById('forForm').style.display = 'block'; document.getElementById('fpName').focus();
-  }
-  function paintForSex(){ ['Male', 'Female'].forEach(function(k){ const b = document.getElementById('fps-' + k), on = forSex === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
-  function setForSex(k){ forSex = k; paintForSex(); }
-  function cancelFor(){ document.getElementById('forForm').style.display = 'none'; }
-  function saveFor(){
-    const nm = String(document.getElementById('fpName').value).replace(/\s+/g, ' ').trim().slice(0, 20), ag = document.getElementById('fpAge').value.replace(/\D/g, '').slice(0, 3), err = document.getElementById('fpErr');
-    if (!nm || !ag || Number(ag) < 1 || Number(ag) > 120 || !forSex) { err.textContent = 'Please give a short name (like Mom), their age (1 to 120) and sex.'; err.style.display = 'block'; return; }
-    if (people.length >= MAX_PEOPLE) { toast('You can keep up to ' + MAX_PEOPLE + ' family members.'); return; }
-    const p = { id: 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), name: nm, age: String(Number(ag)), sex: forSex };
-    people.push(p); forWho = p.id; persistPeople();
-    document.getElementById('forForm').style.display = 'none'; paintFor();
-  }
-  function removeFor(){
-    const p = people.filter(function(x){ return x.id === forWho; })[0]; if (!p) return;
-    if (!askOK('Remove ' + p.name + ' from your family members?')) return;
-    people = people.filter(function(x){ return x.id !== forWho; }); forWho = ''; persistPeople(); paintFor();
-  }
-  // ---- Bill & order info: patient, doctor, age, sex and the patient / billing address (key huda_orderinfo_v1; replaces "Who is this for?") ----
-  const OI_KEY = 'huda_orderinfo_v1';
-  let oiS = null, oiPending = false, oiSkipped = false;
+  function selPerson(){ return people.filter(function(p){ return p.id === forWho; })[0] || null; }
   function getInfo(){
     let d = {};
     try { d = JSON.parse(window.localStorage.getItem(OI_KEY) || '{}') || {}; } catch (e) {}
-    return { name: String(d.name || '').slice(0, 50), age: String(d.age || '').replace(/\D/g, '').slice(0, 3), sex: d.sex === 'Female' ? 'Female' : (d.sex === 'Male' ? 'Male' : ''), doc: String(d.doc || '').slice(0, 50),
-      p: String(d.p || '') };
+    const p = selPerson();
+    return { name: p ? p.name : '', age: p ? p.age : '', sex: p ? p.sex : '', u: p ? p.u : '', doc: String(d.doc || '').slice(0, 50) };
   }
-  function addrById(id){ return id ? (addrs.find(function(a){ return a.id === id; }) || null) : null; }
-  function paintInfo(){
-    const t = document.getElementById('oiText'), b = document.getElementById('oiLine'); if (!t || !b) return;
-    const o = getInfo(), as = ageSex(o.age, o.sex).replace(', ', ' \u00b7 ');
-    if (o.name) {
-      const sub = []; if (as) sub.push(as); if (o.doc) sub.push('Dr. ' + o.doc.replace(/^dr\.?\s*/i, ''));
-      t.innerHTML = escapeHTML(o.name) + '<small>' + escapeHTML(sub.join(' \u00b7 ') || 'Tap to edit bill & order info') + '</small>';
-      b.classList.add('done');
-    } else { t.innerHTML = 'Fill bill &amp; order info<small>Patient, doctor, age, sex and address</small>'; b.classList.remove('done'); }
-  }
-  function oiSex(k){ oiS.sex = k; paintOiSex(); }
-  function paintOiSex(){ ['Male', 'Female'].forEach(function(k){ const b = document.getElementById('oiSx-' + k), on = oiS.sex === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
-  function oiNorm(t){ return String(t || '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim(); }
-  function paintOiAddr(){
-    const a = addrById(oiS.p), pk = getFulfil() === 'pickup';
-    let h = '';
-    if (addrs.length) {
-      h += '<label class="fm-lbl" for="oiUse" style="margin-top:0">Use a saved address</label><select class="fm-input oi-sel" id="oiUse" onchange="oiUse(this.value)"><option value="">Choose a saved address, or type below</option>';
-      addrs.forEach(function(x){ h += '<option value="' + escapeHTML(x.id) + '"' + (oiS.p === x.id ? ' selected' : '') + '>' + escapeHTML(x.label + ' - ' + oneLine(x.text).slice(0, 60)) + '</option>'; });
-      h += '</select>';
-    }
-    h += '<label class="fm-lbl" for="oiAdText"' + (addrs.length ? '' : ' style="margin-top:0"') + '>House or flat no., street, area, landmark' + (pk ? ' (not needed for pick up)' : '') + '</label>'
-      + '<textarea class="fm-input" id="oiAdText" maxlength="250" autocomplete="street-address" placeholder="Full address of the patient"></textarea>'
-      + '<label class="fm-lbl" for="oiAdLabel">Short name for this place</label>'
-      + '<input type="text" class="fm-input" id="oiAdLabel" maxlength="24" autocomplete="off" placeholder="e.g. Home, Office, Mom">'
-      + '<div class="fm-chips"><button type="button" class="fm-chip" onclick="oiLbl(\'Home\')">Home</button><button type="button" class="fm-chip" onclick="oiLbl(\'Office\')">Office</button><button type="button" class="fm-chip" onclick="oiLbl(\'Mom\')">Mom</button></div>';
-    document.getElementById('oiAddr').innerHTML = h;
-    document.getElementById('oiAdText').value = a ? a.text : '';
-    document.getElementById('oiAdLabel').value = a ? a.label : (addrs.length ? '' : 'Home');
-  }
-  function oiUse(id){ oiS.p = id; const a = addrById(id); document.getElementById('oiAdText').value = a ? a.text : ''; document.getElementById('oiAdLabel').value = a ? a.label : ''; }
-  function oiLbl(v){ document.getElementById('oiAdLabel').value = v; }
-  function openInfo(pend){
-    oiPending = !!pend; oiS = getInfo();
-    if (!addrById(oiS.p)) { const c = chosenAddr(); oiS.p = c ? c.id : ''; }
-    document.getElementById('oiName').value = oiS.name; document.getElementById('oiAge').value = oiS.age; document.getElementById('oiDoc').value = oiS.doc;
-    document.getElementById('oiErr').style.display = 'none';
-    document.getElementById('oiSkipBtn').style.display = oiPending ? '' : 'none';
-    paintOiSex(); paintOiAddr();
-    const sh = document.getElementById('infoSheet'); sh.classList.add('on'); sh.setAttribute('aria-hidden', 'false');
-    if (!oiS.name) setTimeout(function(){ try { document.getElementById('oiName').focus(); } catch (e) {} }, 60);
-  }
-  function closeInfo(){
-    const sh = document.getElementById('infoSheet'); if (!sh || !sh.classList.contains('on')) return;
-    sh.classList.remove('on'); sh.setAttribute('aria-hidden', 'true'); oiPending = false;
-  }
-  function saveInfo(){
-    const nm = document.getElementById('oiName').value.replace(/\s+/g, ' ').trim().slice(0, 50), ag = document.getElementById('oiAge').value.replace(/\D/g, '').slice(0, 3), dc = document.getElementById('oiDoc').value.replace(/\s+/g, ' ').trim().slice(0, 50), err = document.getElementById('oiErr');
-    const bad = function(m){ err.textContent = m; err.style.display = 'block'; };
-    if (!nm) return bad('Please type the patient name.');
-    if (!ag || Number(ag) < 1 || Number(ag) > 120) return bad('Please type the age (1 to 120).');
-    if (!oiS.sex) return bad('Please choose Male or Female.');
-    if (!dc && items.some(function(it){ return isRxItem(it); })) return bad('Please type the doctor name (needed for prescription medicines).');
-    // Patient address only (no billing address): typed here, or picked from the saved ones; a new one is saved to the list
-    const pk = getFulfil() === 'pickup', at = oiNorm(document.getElementById('oiAdText').value), lb = oneLine(document.getElementById('oiAdLabel').value).slice(0, 24);
-    let pid = '';
-    if (!pk && at.length < 5) return bad('Please type the patient address (house or flat no., street, area).');
-    if (at) {
-      if (!lb) return bad('Please give this place a short name, like Home or Office.');
-      const cur = addrById(oiS.p), dup = addrs.find(function(x){ return oiNorm(x.text) === at; });
-      if (cur && oiNorm(cur.text) === at) { if (cur.label !== lb) cur.label = lb; pid = cur.id; }
-      else if (dup) { pid = dup.id; }
-      else {
-        if (addrs.length >= ADDR_MAX) return bad('You have ' + ADDR_MAX + ' saved addresses. Pick one above, or remove one on the Location page.');
-        const na = { id: 'a' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), label: lb, text: at };
-        addrs.unshift(na); pid = na.id;
-      }
-      addrSel = pid; useGps = false; capturedLocation = null; gpsState = 'idle'; gpsTok++;
-      persistAddrs(); try { renderLoc(); } catch (e) {} try { renderHeader(); } catch (e) {}
-    }
-    const out = { name: nm, age: String(Number(ag)), sex: oiS.sex, doc: dc, p: pid };
-    try { window.localStorage.setItem(OI_KEY, JSON.stringify(out)); } catch (e) {}
+  function saveDoc(v){
+    let d = {};
+    try { d = JSON.parse(window.localStorage.getItem(OI_KEY) || '{}') || {}; } catch (e) {}
+    d.doc = String(v || '').replace(/\s+/g, ' ').trim().slice(0, 50);
+    try { window.localStorage.setItem(OI_KEY, JSON.stringify(d)); } catch (e) {}
     try { gbSoon(); } catch (e) {}
-    const go = oiPending; closeInfo(); paintInfo();
-    if (go) sendRequest();
   }
-  function oiSkip(){ oiSkipped = true; closeInfo(); sendRequest(); }
+  function personLine(p){ return p.age + (p.u === 'm' ? ' months' : ' years') + ' / ' + p.sex; }
+  const PT_AV = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
+  function paintPatient(){
+    const box = document.getElementById('ptCard'); if (!box) return;
+    const p = selPerson();
+    box.innerHTML = p
+      ? '<div class="pt-card done"><span class="pt-av">' + PT_AV + '</span><span class="pt-t"><b>' + escapeHTML(p.name) + '</b><small>' + escapeHTML(personLine(p)) + '</small></span><button type="button" class="pt-chg" onclick="ptOpen()">Change</button></div>'
+      : '<button type="button" class="pt-add" onclick="ptOpen()">Choose or add patient</button>';
+    const dc = document.getElementById('ptDoc'); if (dc && document.activeElement !== dc) dc.value = getInfo().doc;
+  }
+  // ---- Select patient / Add patient sheets ----
+  let ptSel = '', peId = '', peS = { sex: '', u: 'y' }, peDirect = false;
+  function sheetOn(id, on){ if (on) { try { dismissToast(); } catch (e) {} } const sh = document.getElementById(id); sh.classList.toggle('on', on); sh.setAttribute('aria-hidden', on ? 'false' : 'true'); }
+  function closeSheets(){ sheetOn('ptSheet', false); sheetOn('peSheet', false); }
+  function ptOpen(){
+    ptSel = forWho;
+    if (!people.length) { peOpen('', true); return; }
+    paintPtList(); sheetOn('ptSheet', true);
+  }
+  function ptClose(){ sheetOn('ptSheet', false); }
+  function paintPtList(){
+    document.getElementById('ptList').innerHTML = people.map(function(p){
+      const on = p.id === ptSel;
+      return '<div class="pt-row' + (on ? ' on' : '') + '"><label><input type="radio" name="ptR" value="' + p.id + '"' + (on ? ' checked' : '') + ' onchange="ptPick(\'' + p.id + '\')"><span class="pt-t"><b>' + escapeHTML(p.name) + '</b><small>' + escapeHTML(personLine(p)) + '</small></span></label>'
+        + '<button type="button" class="pt-ed" aria-label="Edit ' + escapeHTML(p.name) + '" onclick="peOpen(\'' + p.id + '\')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div>';
+    }).join('');
+  }
+  function ptPick(id){ ptSel = id; paintPtList(); }
+  function ptSave(){
+    if (!ptSel || !people.some(function(p){ return p.id === ptSel; })) { toast('Please choose a patient'); return; }
+    forWho = ptSel; persistPeople(); ptClose(); paintSteps(); try { paintReview(); } catch (e) {}
+  }
+  function peOpen(id, direct){
+    peId = id || ''; peDirect = !!direct;
+    const p = people.filter(function(x){ return x.id === peId; })[0] || null;
+    if (!p && people.length >= MAX_PEOPLE) { toast('You can save up to ' + MAX_PEOPLE + ' patients'); return; }
+    peS = { sex: p ? p.sex : '', u: p && p.u === 'm' ? 'm' : 'y' };
+    document.getElementById('peTitle').textContent = p ? 'Edit patient' : 'Add patient';
+    document.getElementById('peName').value = p ? p.name : ''; document.getElementById('peAge').value = p ? p.age : '';
+    document.getElementById('peErr').style.display = 'none'; document.getElementById('peDel').style.display = p ? '' : 'none';
+    paintPe(); sheetOn('peSheet', true);
+    setTimeout(function(){ try { document.getElementById(p ? 'peBox' : 'peName').focus(); } catch (e) {} }, 60);
+  }
+  function paintPe(){
+    ['Male', 'Female', 'Other'].forEach(function(k){ const b = document.getElementById('peSx-' + k), on = peS.sex === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    ['y', 'm'].forEach(function(k){ const b = document.getElementById('peU-' + k), on = peS.u === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function peSex(k){ peS.sex = k; paintPe(); }
+  function peUnit(k){ peS.u = k; paintPe(); }
+  function peClose(){ sheetOn('peSheet', false); }
+  function peSave(){
+    const nm = String(document.getElementById('peName').value).replace(/[*_~`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40), ag = document.getElementById('peAge').value.replace(/\D/g, '').slice(0, 3), err = document.getElementById('peErr');
+    const bad = function(m){ err.textContent = m; err.style.display = 'block'; };
+    if (nm.length < 2) return bad('Please type the full name.');
+    if (!peS.sex) return bad('Please choose Male, Female or Other.');
+    const n = Number(ag);
+    if (!ag || n < 1) return bad(peS.u === 'm' ? 'Please type the age in months.' : 'Please type the age in years. For a baby under 1 year, choose Months.');
+    if (peS.u === 'm' && n > 35) return bad('Months can be 1 to 35. Please choose Years for older patients.');
+    if (peS.u === 'y' && n > 120) return bad('Age must be 1 to 120 years.');
+    const cur = people.filter(function(x){ return x.id === peId; })[0];
+    if (cur) { cur.name = nm; cur.age = String(n); cur.sex = peS.sex; cur.u = peS.u === 'm' ? 'm' : ''; ptSel = ptSel || cur.id; }
+    else {
+      if (people.length >= MAX_PEOPLE) return bad('You can save up to ' + MAX_PEOPLE + ' patients.');
+      const p = cleanPerson({ id: 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), name: nm, age: String(n), sex: peS.sex, u: peS.u === 'm' ? 'm' : '' });
+      people.push(p); ptSel = p.id;
+    }
+    if (peDirect) forWho = ptSel;
+    persistPeople(); peClose();
+    if (peDirect) { paintSteps(); try { paintReview(); } catch (e) {} } else paintPtList();
+  }
+  function peDel(){
+    const p = people.filter(function(x){ return x.id === peId; })[0]; if (!p) return;
+    if (!askOK('Remove ' + p.name + ' from your patients?')) return;
+    people = people.filter(function(x){ return x.id !== peId; });
+    if (forWho === peId) forWho = '';
+    if (ptSel === peId) ptSel = forWho; persistPeople(); peClose(); paintSteps();
+    if (people.length) paintPtList(); else ptClose();
+  }
+  // ---- Cart steps: Cart, Patient (only when the cart has an Rx medicine), Delivery, Review ----
+  const STEP_NAME = { 1: 'Cart', 2: 'Patient', 3: 'Delivery', 4: 'Review' };
+  function cartHasRx(){ return items.some(function(it){ return isRxItem(it); }); }
+  function stepList(){ return cartHasRx() ? [1, 2, 3, 4] : [1, 3, 4]; }
+  function paintSteps(){
+    const pg = document.getElementById('cartPage'); if (!pg) return;
+    const l = stepList();
+    if (l.indexOf(cartStep) < 0) cartStep = 1;
+    const has = items.length > 0, i = l.indexOf(cartStep);
+    pg.setAttribute('data-step', String(cartStep)); pg.setAttribute('data-has', has ? '1' : '0');
+    document.getElementById('stpBar').innerHTML = l.map(function(n, k){
+      return '<div class="stp-i' + (k < i ? ' done' : '') + (k === i ? ' on' : '') + '" role="listitem"' + (k === i ? ' aria-current="step"' : '') + '><span class="stp-c">' + (k < i ? '✓' : (k + 1)) + '</span><span class="stp-l">' + STEP_NAME[n] + '</span></div>';
+    }).join('');
+    const last = cartStep === 4, nx = document.getElementById('stpNext');
+    document.getElementById('stpBack').style.display = i > 0 ? '' : 'none';
+    nx.classList.toggle('send', last);
+    nx.innerHTML = last ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.32A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> Send via WhatsApp' : 'Continue';
+    if (!cartHasRx()) rxHow = '';
+    paintPatient(); paintRxNote();
+    if (cartStep === 4) paintReview();
+  }
+  function paintRxNote(){
+    const n = document.getElementById('rxDelNote'); if (n) n.style.display = (cartHasRx() && getFulfil() !== 'pickup') ? '' : 'none';
+    if (cartStep === 4) { try { paintReview(); } catch (e) {} }
+  }
+  function setStep(n, push){
+    if (push && n > cartStep) { try { history.pushState({ hudaCart: 1, st: n }, ''); stepPushed++; } catch (e) {} }
+    cartStep = n; paintSteps();
+    const m = document.getElementById('cartMain'); if (m) m.scrollTop = 0;
+  }
+  function stepBack(){
+    const l = stepList(), i = l.indexOf(cartStep); if (i <= 0) return;
+    if (stepPushed > 0) history.back(); else setStep(l[i - 1], false);
+  }
+  // returns {step, msg} for the first thing still missing, or null
+  function stepProblem(){
+    if (!items.length) return { step: 1, msg: 'Your cart is empty.' };
+    const rx = cartHasRx(), pk = getFulfil() === 'pickup';
+    if (rx) {
+      if (!selPerson()) return { step: 2, msg: 'Please choose the patient.' };
+      if (!getInfo().doc) return { step: 2, msg: 'Please type the doctor name.' };
+    }
+    if (!pk && !chosenAddr() && !(useGps && capturedLocation)) return { step: 3, msg: 'Please add your delivery address.' };
+    if (rx && !rxHow) return { step: 4, msg: 'Please choose how you will give the prescription.' };
+    if (rx && rxHow === 'store' && !pk) { rxHow = 'wa'; return { step: 4, msg: 'Home delivery needs the prescription on WhatsApp.' }; }
+    return null;
+  }
+  function goProblem(pr){
+    if (pr.step !== cartStep) {
+      // go forward through the steps so Back still walks the same way
+      const l = stepList(); let i = l.indexOf(cartStep); const t = l.indexOf(pr.step);
+      if (t > i) { while (i < t) { i++; setStep(l[i], true); } } else setStep(pr.step, false);
+    }
+    const id = pr.step === 2 ? 'ptErr' : pr.step === 4 ? 'rxErr' : '';
+    const e = id ? document.getElementById(id) : null;
+    if (e) { e.textContent = pr.msg; e.style.display = 'block'; }
+    toast(pr.msg);
+  }
+  function stepNext(){
+    if (cartStep === 4) { sendRequest(); return; }
+    const l = stepList(), i = l.indexOf(cartStep);
+    if (cartStep === 1 && !items.length) return;
+    if (cartStep === 2) {
+      const pr = stepProblem(); if (pr && pr.step === 2) { goProblem(pr); return; }
+    }
+    if (cartStep === 3) {
+      const pr = stepProblem(); if (pr && pr.step === 3) { goProblem(pr); return; }
+    }
+    setStep(l[i + 1], true);
+  }
+  function cartSendTap(){ if (!items.length) return; const pr = stepProblem(); if (pr) goProblem(pr); else if (cartStep !== 4) { const l = stepList(); let i = l.indexOf(cartStep); while (i < l.length - 1) { i++; setStep(l[i], true); } } else sendRequest(); }
+  function rxPick(v){ rxHow = v; const e = document.getElementById('rxErr'); if (e) e.style.display = 'none'; paintReview(); }
+  function paintReview(){
+    const body = document.getElementById('rvBody'), box = document.getElementById('rxBox'); if (!body) return;
+    const pk = getFulfil() === 'pickup', rx = cartHasRx(), oi = getInfo(), sp = selPerson(), dest = chosenAddr();
+    const row = function(k, v, go){ return '<div class="rv-row"><span class="rv-k">' + k + '</span><span class="rv-v">' + v + '</span>' + (go ? '<button type="button" class="rv-ch" onclick="' + go + '">Change</button>' : '') + '</div>'; };
+    const names = items.slice(0, 5).map(function(it){ return escapeHTML(it.name) + ' ×' + (it.qty || 1); });
+    let h = row('Medicines', names.join('<br>') + (items.length > 5 ? '<br><small>+ ' + (items.length - 5) + ' more</small>' : ''), 'setStep(1,false)');
+    if (sp || rx) h += row('Patient', sp ? escapeHTML(sp.name) + '<small>' + escapeHTML(personLine(sp)) + '</small>' : '<small>Not chosen</small>', 'ptOpen()');
+    if (rx) h += row('Doctor', oi.doc ? escapeHTML(oi.doc) : '<small>Not given</small>', 'setStep(2,false)');
+    h += row('Order', pk ? 'Pick up at shop' : 'Home delivery', 'setStep(3,false)');
+    if (!pk) h += row('Deliver to', dest ? escapeHTML(dest.label) + '<small>' + escapeHTML(oneLine(dest.text)) + '</small>' : (useGps && capturedLocation ? 'Your current location' : '<small>No address yet</small>'));
+    if (document.getElementById('cartRemind').checked) h += row('Refill', 'Remind me every month');
+    const nt = oneLine(document.getElementById('cartNote').value || ''); if (nt) h += row('Note', escapeHTML(nt));
+    body.innerHTML = h;
+    if (!rx) { box.style.display = 'none'; return; }
+    box.style.display = '';
+    box.innerHTML = '<h4>Prescription needed</h4><p>Your cart has Rx medicines. We can give them only against a valid prescription, and our pharmacist will check it.</p>'
+      + '<label class="rx-opt"><input type="radio" name="rxR" value="wa"' + (rxHow === 'wa' ? ' checked' : '') + ' onchange="rxPick(\'wa\')"><span>I have a valid prescription and will send a photo of it on WhatsApp.</span></label>'
+      + '<label class="rx-opt' + (pk ? '' : ' off') + '"><input type="radio" name="rxR" value="store"' + (rxHow === 'store' ? ' checked' : '') + (pk ? '' : ' disabled') + ' onchange="rxPick(\'store\')"><span>I have a valid prescription and will show it at the shop.' + (pk ? '' : '<small>Only for pick up. Home delivery needs the prescription on WhatsApp first.</small>') + '</span></label>'
+      + '<div class="fm-err" id="rxErr" role="alert"></div>';
+  }
   // Text size (bigger text for older customers): key huda_textsize_v1, scales every font through --ts
   const TS_KEY = 'huda_textsize_v1', TS_MAP = { normal: 1, large: 1.15, xlarge: 1.3 };
   function getTextSize(){ try { const t = window.localStorage.getItem(TS_KEY); return TS_MAP[t] ? t : 'normal'; } catch (e) { return 'normal'; } }
@@ -4666,7 +4814,11 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // Pickup or delivery, and "Where is my order?" (opens WhatsApp with the request number filled in)
   const FUL_KEY = 'huda_fulfil_v1', LASTREQ_KEY = 'huda_lastreq_v1';
   function getFulfil(){ try { return window.localStorage.getItem(FUL_KEY) === 'pickup' ? 'pickup' : 'delivery'; } catch (e) { return 'delivery'; } }
-  function setFulfil(k){ try { window.localStorage.setItem(FUL_KEY, k === 'pickup' ? 'pickup' : 'delivery'); } catch (e) {} paintFulfil(); cartHint(); }
+  function setFulfil(k){
+    try { window.localStorage.setItem(FUL_KEY, k === 'pickup' ? 'pickup' : 'delivery'); } catch (e) {}
+    if (k !== 'pickup' && rxHow === 'store') { rxHow = 'wa'; toast('Home delivery needs the prescription on WhatsApp'); }
+    paintFulfil(); cartHint(); paintRxNote();
+  }
   function paintFulfil(){
     const k = getFulfil();
     ['delivery', 'pickup'].forEach(function(x){
