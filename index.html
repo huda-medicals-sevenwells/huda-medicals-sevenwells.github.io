@@ -924,6 +924,18 @@
   html[data-theme="dark"] .pt-chg, html[data-theme="dark"] .rv-ch, html[data-theme="dark"] .pt-ed, html[data-theme="dark"] .pt-add, html[data-theme="dark"] .stp-b{ color:#7FD6D4; border-color:#7FD6D4; }
   html[data-theme="dark"] .pt-chg, html[data-theme="dark"] .rv-ch, html[data-theme="dark"] .pt-ed{ border:none; }
   #ptSheet, #peSheet{ z-index:150; }
+  #wlSheet{ z-index:160; }
+  .wl-ic{ width:52px; height:52px; border-radius:50%; background:#E3F3F1; color:var(--teal-deep); display:flex; align-items:center; justify-content:center; margin:0 0 8px; }
+  .wl-ul{ margin:8px 0 10px; padding:0 0 0 18px; font-size:calc(12.5px*var(--ts,1)); line-height:1.5; color:#3F5A5A; }
+  .wl-ul li{ margin:3px 0; }
+  .wl-ck{ display:flex; align-items:flex-start; gap:10px; margin:8px 0 12px; font-size:calc(13.5px*var(--ts,1)); line-height:1.4; font-weight:600; cursor:pointer; }
+  .wl-ck input{ flex:0 0 22px; width:22px; height:22px; margin:0; accent-color:var(--teal-deep); }
+  .wl-go{ width:100%; min-height:48px; border:none; border-radius:12px; background:var(--teal-deep); color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(15px*var(--ts,1)); cursor:pointer; }
+  .wl-go:disabled{ background:#9DB8B8; color:#0B2323; cursor:default; }
+  .wl-note{ margin:8px 0 0; font-size:calc(12px*var(--ts,1)); line-height:1.45; color:#4F6868; text-align:center; }
+  .wl-note a{ color:var(--teal-deep); font-weight:700; }
+  html[data-theme="dark"] .wl-ul, html[data-theme="dark"] .wl-note{ color:#A9C4C4; }
+  html[data-theme="dark"] .wl-note a{ color:#7FD6D4; }
   .oi-row{ display:flex; gap:10px; align-items:flex-start; }
   .oi-sel{ appearance:auto; -webkit-appearance:menulist; }
   .oi-skip{ display:block; width:100%; margin-top:6px; padding:10px; background:none; border:none; color:#4F6868; font-family:'Inter',sans-serif; font-size:calc(13px*var(--ts,1)); font-weight:600; text-decoration:underline; cursor:pointer; }
@@ -1479,6 +1491,23 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   </div>
 </div>
 
+<div class="sheet-bg" id="wlSheet" aria-hidden="true">
+  <div class="sheet" id="wlBox" role="dialog" aria-modal="true" aria-labelledby="wlTitle" tabindex="-1">
+    <div class="wl-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <h2 class="sh-h" id="wlTitle">Welcome to Huda Medicals</h2>
+    <p class="sh-sub" id="wlSub" style="margin-bottom:0">Sign in with Google once. Your name, lists and orders are saved in your own Google Drive, so they come back if you change or reinstall your phone.</p>
+    <ul class="wl-ul">
+      <li>Your order is a request. The shop confirms stock and the bill on WhatsApp.</li>
+      <li>Rx medicines need a valid prescription.</li>
+      <li>Your details stay on your phone and in your Google Drive. The shop gets only what you send on WhatsApp.</li>
+    </ul>
+    <label class="wl-ck" id="wlCkL"><input type="checkbox" id="wlCk" onchange="wlTick()"><span>I accept these terms and the <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--teal-deep)">Privacy policy</a>.</span></label>
+    <button type="button" class="wl-go" id="wlGo" onclick="wlGoogle()" disabled>Continue with Google</button>
+    <p class="wl-note" id="wlInApp" style="display:none">Google sign-in does not work inside WhatsApp or other apps. Open this page in Chrome or Safari to sign in.</p>
+    <button type="button" class="sh-cancel" onclick="wlSkip()">Skip for now</button>
+    <p class="wl-note">By using this site you agree to these terms.</p>
+  </div>
+</div>
 <div class="sheet-bg" id="ptSheet" aria-hidden="true" onclick="if(event.target===this)ptClose()">
   <div class="sheet" id="ptBox" role="dialog" aria-modal="true" aria-labelledby="ptTitle" tabindex="-1">
     <h2 class="sh-h" id="ptTitle">Select patient</h2>
@@ -2451,7 +2480,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // open / close; the phone's Back button closes the page instead of leaving the site
   function setBackground(on){
     Array.prototype.forEach.call(document.body.children, function(el){
-      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'ordersPage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'cfOv' || el.id === 'listSheet' || el.id === 'hrtSheet' || el.id === 'ptSheet' || el.id === 'peSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'ordersPage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'cfOv' || el.id === 'listSheet' || el.id === 'hrtSheet' || el.id === 'wlSheet' || el.id === 'ptSheet' || el.id === 'peSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
       if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
     });
     document.body.style.overflow = on ? 'hidden' : '';
@@ -3362,7 +3391,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (history.state && history.state.hudaSub) { subClosing = true; history.back(); } else hideSub();
   }
   window.addEventListener('popstate', hideSub);
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { if (document.getElementById('peSheet').classList.contains('on')) peClose(); else if (document.getElementById('ptSheet').classList.contains('on')) ptClose(); else if (cartOpen) closeCart(); else if (subOpen) closeSub(); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { if (document.getElementById('wlSheet').classList.contains('on')) wlSkip(); else if (document.getElementById('peSheet').classList.contains('on')) peClose(); else if (document.getElementById('ptSheet').classList.contains('on')) ptClose(); else if (cartOpen) closeCart(); else if (subOpen) closeSub(); } });
   // ---- Frequent tab: this customer's own earlier orders. Stored only in this phone's browser (localStorage); never sent anywhere. ----
   const HIST_KEY = 'huda_prev_orders_v1';
   let orderHist = [], histOK = true;
@@ -4451,6 +4480,55 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     t.textContent = 'Back up to Google now';
     sub.textContent = st.last ? 'Last backed up: ' + gbWhen(st.last) : 'Not backed up yet';
   }
+  // ---- Welcome popup (Dec 14): first visit, new or reinstalled phone, not signed in. Terms tick + Continue with Google (name, email, photo and backup in one go) or Skip.
+  // Key huda_welcome_v1 {t, a: 'in' | 'skip', ink: 1 inside an app}; skipped = asked again after 7 days (30 inside WhatsApp or other apps). Not in BK_KEYS, so a new phone always asks. ----
+  const WL_KEY = 'huda_welcome_v1';
+  function wlRec(){ try { return JSON.parse(window.localStorage.getItem(WL_KEY)) || null; } catch (e) { return null; } }
+  function wlMark(a, ink){ try { window.localStorage.setItem(WL_KEY, JSON.stringify({ t: Date.now(), a: a, ink: ink ? 1 : 0 })); } catch (e) {} }
+  function wlDue(){
+    if (gbState().on) return false;
+    const r = wlRec(); if (!r) return true;
+    if (r.a === 'in') return false;
+    return Date.now() - (r.t || 0) > (r.ink ? 30 : 7) * 86400000;
+  }
+  function wlInit(){
+    try { if (window.sessionStorage.getItem('huda_wl_s')) return; } catch (e) {}
+    if (!wlDue()) return;
+    let n = 0;
+    (function w(){ if (document.getElementById('splash') && n++ < 30) { setTimeout(w, 300); return; } setTimeout(wlOpen, 800); })();
+  }
+  function wlOpen(){
+    if (cartOpen || locOpen || subOpen || !wlDue()) return;
+    try { window.sessionStorage.setItem('huda_wl_s', '1'); } catch (e) {}
+    const ia = gbInApp();
+    document.getElementById('wlInApp').style.display = ia ? '' : 'none';
+    document.getElementById('wlGo').textContent = ia ? 'Continue' : 'Continue with Google';
+    document.getElementById('wlCk').checked = false; wlTick();
+    if (!ia) gbLoad().catch(function(){});
+    sheetOn('wlSheet', true);
+    setTimeout(function(){ try { document.getElementById('wlBox').focus(); } catch (e) {} }, 60);
+  }
+  function wlTick(){ document.getElementById('wlGo').disabled = !document.getElementById('wlCk').checked; }
+  function wlSkip(){ wlMark('skip', gbInApp()); sheetOn('wlSheet', false); }
+  let wlClient = null;
+  function wlGoogle(){
+    if (!document.getElementById('wlCk').checked) return;
+    if (gbInApp()) { wlMark('skip', true); sheetOn('wlSheet', false); return; }
+    if (!(window.google && google.accounts && google.accounts.oauth2)) { toast('Google is still loading. Try again in a moment.'); gbLoad().catch(function(){}); return; }
+    wlMark('skip', false); sheetOn('wlSheet', false);
+    if (!wlClient) wlClient = google.accounts.oauth2.initTokenClient({ client_id: GB_CLIENT, scope: 'openid profile email ' + GB_SCOPE, callback: wlOnToken, error_callback: gbOnErr });
+    wlClient.requestAccessToken({ prompt: 'consent' });
+  }
+  async function wlOnToken(resp){
+    if (!resp || resp.error || !resp.access_token) { gbOnErr(resp); return; }
+    wlMark('in', false);
+    await gpOnToken(resp);   // name, email, photo
+    if (!google.accounts.oauth2.hasGrantedAllScopes(resp, GB_SCOPE)) { toast('Signed in. To back up, turn on Google backup in My profile and allow Google Drive.'); return; }
+    gbTok = resp.access_token; gbExp = Date.now() + (Number(resp.expires_in) || 3600) * 1000;
+    try { window.sessionStorage.setItem(GB_TOK_KEY, JSON.stringify({ t: gbTok, exp: gbExp })); } catch (e) {}
+    gbTurnOn();   // brings back an old backup on an empty phone, otherwise saves this phone
+  }
+  wlInit();
   // Install App (Android: the browser's own prompt; iPhone/iPad: Apple allows no one-tap install, so a short guide)
   const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const IS_STANDALONE = window.navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
