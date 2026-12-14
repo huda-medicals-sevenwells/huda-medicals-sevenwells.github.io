@@ -3528,16 +3528,15 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function roCard(x, fn, i, sub){
     const k = itemKey(x), j = items.findIndex(function(y){ return itemKey(y) === k; }), q = j >= 0 ? (items[j].qty || 1) : 0;
-    const ctl = j >= 0
-      ? '<div class="pstep"><button type="button" onclick="' + fn + '(' + i + ',-1)" aria-label="One less">&minus;</button><span>' + q + '</span><button type="button" onclick="' + fn + '(' + i + ',1)" aria-label="One more">+</button></div>'
-      : '<button type="button" class="padd" onclick="' + fn + '(' + i + ',1)">Add</button>';
+    const pl = j >= 0
+      ? '<button type="button" class="pplus has" aria-label="In your list"><i role="button" aria-label="One less" onclick="event.stopPropagation();' + fn + '(' + i + ',-1)">&minus;</i><b>' + q + '</b><i role="button" aria-label="One more" onclick="event.stopPropagation();' + fn + '(' + i + ',1)">+</i></button>'
+      : '<button type="button" class="pplus" aria-label="Add ' + escapeHTML(x.name) + '" onclick="' + fn + '(' + i + ',1)">+</button>';
     const sid = x.shopId ? escapeHTML(x.shopId) : '';
-    return '<div class="pcard"><div class="pimg"><div class="ph" aria-hidden="true">\uD83D\uDC8A</div>'
-      + (sid ? '<img src="images/shop/' + sid + '.jpg" data-id="' + sid + '" alt="" loading="lazy" onerror="shopImgFail(this)">' : '') + '</div>'
+    return '<div class="pcard"><div class="pimg"><div class="ph" aria-hidden="true">\uD83D\uDC8A</div>' + pl
+      + (sid ? '<img src="images/shop/' + sid + '.jpg" data-id="' + sid + '" alt="' + escapeHTML(x.name) + '" loading="lazy" onerror="shopImgFail(this)">' : '') + '</div>'
       + '<div class="pname">' + escapeHTML(x.name) + (x.rx ? RX_MARK : '') + '</div>'
       + (x.pack ? '<div class="ppack">' + escapeHTML(x.pack) + '</div>' : '')
-      + '<div class="ppack">' + sub + '</div>'
-      + '<div class="pctl">' + ctl + '</div></div>';
+      + '<div class="ppack">' + sub + '</div></div>';
   }
   function roSec(title, sub, body){ return '<section class="ro-sec"><h3 class="ro-h">' + title + '</h3>' + (sub ? '<p class="ro-sub">' + sub + '</p>' : '') + body + '</section>'; }
   function roBlock(k){

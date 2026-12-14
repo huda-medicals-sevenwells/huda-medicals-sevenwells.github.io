@@ -28,7 +28,7 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 - Tamil/Hindi: re-translate the changed lines (cart key, Categories line, offer lines) before switching languages on.
 
 ## 2. Upload, then check on a real phone (everything below is built but NOT live until index.html is uploaded)
-- Quick order (Dec 14): lightning button opens ONE page with Frequent items, Last order, My lists, For you. The round button at the bottom right moves the chosen group to the top. Check on phone. Heart page info removed from the notes.
+- Quick order (cards now match home page) (Dec 14): lightning button opens ONE page with Frequent items, Last order, My lists, For you. The round button at the bottom right moves the chosen group to the top. Check on phone. Heart page info removed from the notes.
 - Profile Back (Dec 14): open My profile > Previous orders (or My lists, or Location), tap Back: you should land on My profile, not the home page.
 - Welcome popup (Dec 14): open the site on a phone that never opened it (or clear site data): after the opening screen a popup asks to accept terms, then Continue with Google (fills name, email, photo, and brings back the Google backup) or Skip for now. Check: button stays grey until the tick; sign-in works in Chrome; inside WhatsApp it only says Continue; Skip does not ask again for 7 days.
 - Family patients and lists (Dec 14): Add patient now asks Relation (Self, Mother, Father...) and shows a letter circle; open a saved list > Edit: 'Who is this list for?' (+ New adds a patient); the list card shows 'For Mom (Mother)'; Add all to cart then makes the cart for her/him. Check on phone. Real photo upload NOT built (needs a server or Google Drive).
