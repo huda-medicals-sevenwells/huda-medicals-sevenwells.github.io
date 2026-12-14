@@ -958,7 +958,12 @@
   .ro-menu button{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 12px; border:none; border-radius:10px; background:none; color:var(--ink); font-family:'Inter',sans-serif; font-size:calc(14px*var(--ts,1)); font-weight:600; text-align:left; cursor:pointer; }
   .ro-menu button.on{ background:#E3F3F1; color:#0B5B5D; }
   .ro-menu button .tick{ font-weight:700; }
-  #reorderPage .lp-body{ padding-bottom:100px; }
+  #reorderPage .lp-body{ padding-bottom:110px; }
+  .ro-sec{ margin:0 0 18px; }
+  .ro-h{ margin:6px 0 2px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(16px*var(--ts,1)); }
+  .ro-sub{ margin:0 0 8px; font-size:calc(12.5px*var(--ts,1)); color:#4F6868; }
+  html[data-theme="dark"] .ro-sub{ color:#A9C4C4; }
+  html[data-theme="dark"] .ro-menu button.on{ background:#1E3A3A; color:#7FD6D4; }
   .ro-tabs{ position:fixed; left:0; right:0; bottom:var(--bn-h,0px); z-index:110; display:flex; gap:6px; padding:6px 10px; background:var(--white); border-top:1px solid rgba(11,35,35,0.1); box-shadow:0 -3px 8px -5px rgba(11,35,35,0.25); }
   .ro-tabs button{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 2px; border-radius:12px; border:1.5px solid #CFE3E3; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(10px*var(--ts,1)); line-height:1.2; cursor:pointer; }
   .ro-tabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#fff; }
@@ -1311,7 +1316,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="locpage" id="reorderPage" role="dialog" aria-modal="true" aria-label="Quick order: items you ordered before" aria-hidden="true">
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Quick order</h2></div>
   <div class="lp-body"><p class="freq-note" id="roNote"></p><div id="reorderGrid"></div><div class="add-card" id="roEmpty" style="display:none"><p class="empty-note" id="roEmptyT">Your earlier orders will show here, saved only on your phone.</p></div></div>
-  <div class="ro-tabs" id="roTabs" role="tablist" aria-label="Quick order"><button type="button" role="tab" data-t="freq" onclick="roPick('freq')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20 3v5h-5"/></svg></span><span>Frequent</span></button><button type="button" role="tab" data-t="last" onclick="roPick('last')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Last ordered</span></button><button type="button" role="tab" data-t="lists" onclick="roPick('lists')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg></span><span>Lists</span></button><button type="button" role="tab" data-t="searched" onclick="roPick('searched')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span>Most searched</span></button></div>
+  <button type="button" class="ro-fab" id="roFab" aria-haspopup="menu" aria-expanded="false" onclick="roMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg><span id="roFabT">Frequent first</span></button>
+  <div id="roScrim" onclick="roMenu(false)"></div>
+  <div class="ro-menu" id="roMenu" role="menu" aria-label="Show first"></div>
 </div>
 <div class="locpage" id="ordersPage" role="dialog" aria-modal="true" aria-label="Previous orders" aria-hidden="true">
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Previous orders</h2></div>
@@ -2511,6 +2518,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const pg = document.getElementById('locPage'); pg.classList.remove('on'); pg.setAttribute('aria-hidden', 'true');
     setBackground(false);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (pfBack) { pfBack = false; setTimeout(function(){ openSub('profile'); }, 0); }
     navRun();
   }
   function closeLoc(){
@@ -2942,6 +2950,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   let navAfter = null;
   function navRun(){ if (navAfter) { const f = navAfter; navAfter = null; setTimeout(f, 0); } }
   function navGo(fn){
+    pfBack = false;
     if (cartOpen) { navAfter = fn; closeCart(); }
     else if (subOpen) { navAfter = fn; closeSub(); }
     else if (locOpen) { navAfter = fn; closeLoc(); }
@@ -3391,10 +3400,11 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function hideSub(){
     if (!subOpen) return;
-    const pg = document.getElementById(subOpen + 'Page'); subOpen = null; subClosing = false;
+    const pg = document.getElementById(subOpen + 'Page'), wasSub = subOpen; subOpen = null; subClosing = false;
     pg.classList.remove('on'); pg.setAttribute('aria-hidden', 'true'); setBackground(false);
     if (subFocus && subFocus.focus) subFocus.focus();
     if (afterSubFn) { const f = afterSubFn; afterSubFn = null; setTimeout(f, 0); }
+    else if (pfBack && wasSub !== 'profile') { pfBack = false; setTimeout(function(){ openSub('profile'); }, 0); }
     navRun();
   }
   function closeSub(){
@@ -3481,10 +3491,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     renderFreq();
   }
   // ---- Favorites page: one grid, sorted by Frequently ordered / Last ordered / Saved lists / Most searched (key huda_rosort_v1). Searches are logged only on this phone (huda_searches_v1). ----
-  const ROSORTS = [['freq', 'Frequently ordered'], ['last', 'Last ordered'], ['lists', 'Saved lists'], ['searched', 'Most searched']];
+  const ROSORTS = [['freq', 'Frequent items'], ['last', 'Last order'], ['lists', 'My lists'], ['sug', 'For you']];
   const ROSORT_KEY = 'huda_rosort_v1', SRCH_KEY = 'huda_searches_v1', MAX_SRCH = 60;
   let roSort = 'freq', searchLog = [];
-  try { const v = window.localStorage.getItem(ROSORT_KEY); if (ROSORTS.some(function(x){ return x[0] === v; })) roSort = v; } catch (e) {}
+  try { const v = window.localStorage.getItem(ROSORT_KEY); if (ROSORTS.some(function(x){ return x[0] === v; })) roSort = v; } catch (e) {}   // an old 'searched' choice falls back to Frequent
   try { const d = JSON.parse(window.localStorage.getItem(SRCH_KEY) || '[]'); if (Array.isArray(d)) searchLog = d.filter(function(x){ return x && typeof x.name === 'string' && x.name; }).slice(0, MAX_SRCH); } catch (e) {}
   function logSearch(r){
     const name = String(r.name || '').replace(/\s+/g, ' ').trim().slice(0, 80); if (name.length < 2) return;
@@ -3507,7 +3517,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (on) m.innerHTML = ROSORTS.map(function(x){ const sel = x[0] === roSort; return '<button type="button" role="menuitemradio" aria-checked="' + sel + '" class="' + (sel ? 'on' : '') + '" onclick="roPick(\'' + x[0] + '\')"><span>' + x[1] + '</span>' + (sel ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join('');
     m.classList.toggle('on', on); sc.classList.toggle('on', on); f.setAttribute('aria-expanded', on ? 'true' : 'false');
   }
-  function roPick(k){ roSort = k; try { window.localStorage.setItem(ROSORT_KEY, k); } catch (e) {} renderReorder(); const pg = document.getElementById('reorderPage'); if (pg) pg.scrollTop = 0; }
+  function roPick(k){ roSort = k; try { window.localStorage.setItem(ROSORT_KEY, k); } catch (e) {} roMenu(false); renderReorder(); const pg = document.getElementById('reorderPage'); if (pg) pg.scrollTop = 0; }
   function roManage(){ afterSubFn = function(){ openSub('fav'); favTab('lists'); }; closeSub(); }
   function roQty(i, d){
     const x = searchLog[i]; if (!x) return;
@@ -3529,39 +3539,53 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       + '<div class="ppack">' + sub + '</div>'
       + '<div class="pctl">' + ctl + '</div></div>';
   }
+  function roSec(title, sub, body){ return '<section class="ro-sec"><h3 class="ro-h">' + title + '</h3>' + (sub ? '<p class="ro-sub">' + sub + '</p>' : '') + body + '</section>'; }
+  function roBlock(k){
+    if (k === 'freq' || k === 'last') {
+      if (!orderHist.length) return '';
+      let rows = orderHist.map(function(x, i){ return { x: x, i: i }; });
+      if (k === 'last') {
+        const lo = lastOrder(), keys = {};
+        (lo ? lo.list : []).forEach(function(y){ keys[itemKey(y)] = 1; });
+        rows = rows.filter(function(r){ return keys[itemKey(r.x)]; }).sort(function(a, b){ return (b.x.t || 0) - (a.x.t || 0); });
+        if (!rows.length) return '';
+        return roSec('Last order', 'What you ordered most recently.', '<div class="pgrid">' + rows.map(function(r){ return roCard(r.x, 'freqQty', r.i, 'Ordered ' + (r.x.t ? new Date(r.x.t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '')); }).join('') + '</div>');
+      }
+      rows.sort(function(a, b){ return (b.x.n - a.x.n) || ((b.x.t || 0) - (a.x.t || 0)); });
+      return roSec('Frequent items', 'The ones you order most.', '<div class="pgrid">' + rows.map(function(r){ return roCard(r.x, 'freqQty', r.i, 'Ordered ' + r.x.n + (r.x.n === 1 ? ' time' : ' times')); }).join('') + '</div>');
+    }
+    if (k === 'lists') {
+      const seenK = {}, cards = [];
+      lists.forEach(function(l){ l.items.forEach(function(x, n){ const kk = x.k || itemKey(x); if (seenK[kk]) return; seenK[kk] = 1; cards.push(miniCard(x, 'l:' + l.id, n)); }); });
+      const btn = '<button type="button" class="ro-manage" onclick="roManage()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Manage lists</button>';
+      return roSec('My lists', cards.length ? '' : 'No saved lists yet. Tap Manage lists to make one, like Father or Mother.', btn + (cards.length ? '<div class="pgrid">' + cards.join('') + '</div>' : ''));
+    }
+    if (k === 'sug') {
+      if (!shopProducts.length) return '';
+      const lo = lastOrder(), flat = [];
+      lists.forEach(function(l){ (l.items || []).forEach(function(x){ flat.push(x); }); });
+      const src = [{ label: 'your last order', items: lo ? lo.list : [] }, { label: 'your lists', items: flat }, { label: 'your frequent items', items: orderHist }, { label: 'your Buy later items', items: later }];
+      const l = sugBuild(src, sugOwned(true), 14);
+      if (!l.length) return '';
+      return roSec('For you', 'Picks that go with what you buy, and for this season.', '<div class="pgrid">' + l.map(function(r){ return shopCard(r.p); }).join('') + '</div>');
+    }
+    return '';
+  }
+  // One page: the group chosen with the floating button comes first, the others follow
   function renderReorder(){
     const g = document.getElementById('reorderGrid'); if (!g) return;
-    document.querySelectorAll('#roTabs button').forEach(function(b){ const on = b.getAttribute('data-t') === roSort; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     const empty = document.getElementById('roEmpty'), note = document.getElementById('roNote'), et = document.getElementById('roEmptyT');
+    const order = [roSort].concat(ROSORTS.map(function(x){ return x[0]; }).filter(function(k){ return k !== roSort; }));
     const label = (ROSORTS.filter(function(x){ return x[0] === roSort; })[0] || ROSORTS[0])[1];
-    let html = '', has = false;
-    if (roSort === 'lists') {
-      const seenK = {}, cards = [];
-      lists.forEach(function(l){ l.items.forEach(function(x, n){ const k = x.k || itemKey(x); if (seenK[k]) return; seenK[k] = 1; cards.push(miniCard(x, 'l:' + l.id, n)); }); });
-      has = cards.length > 0;
-      note.textContent = 'Sorted by: ' + label + '. Tap + to add an item to your cart.';
-      html = '<button type="button" class="ro-manage" onclick="roManage()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Manage lists</button>' + (cards.length ? '<div class="pgrid">' + cards.join('') + '</div>' : '');
-      et.textContent = 'No saved lists yet. Tap Manage lists to make one, like Father or Mother.';
-    } else if (roSort === 'searched') {
-      has = searchLog.length > 0;
-      note.textContent = 'Sorted by: ' + label + '. Tap Add to put an item on your list.';
-      html = '<div class="pgrid">' + searchLog.map(function(x, i){ return roCard(x, 'roQty', i, 'Searched ' + x.sn + (x.sn === 1 ? ' time' : ' times')); }).join('') + '</div>';
-      et.textContent = 'Medicines you search for will show here, saved only on your phone.';
-    } else {
-      has = orderHist.length > 0;
-      const rows = orderHist.map(function(x, i){ return { x: x, i: i }; });
-      if (roSort === 'last') rows.sort(function(a, b){ return (b.x.t || 0) - (a.x.t || 0); });
-      else rows.sort(function(a, b){ return (b.x.n - a.x.n) || ((b.x.t || 0) - (a.x.t || 0)); });
-      note.textContent = 'Sorted by: ' + label + '. Tap Add to put an item back on your list.';
-      html = '<div class="pgrid">' + rows.map(function(r){
-        const sub = roSort === 'last' ? 'Ordered ' + (r.x.t ? new Date(r.x.t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '') : 'Ordered ' + r.x.n + (r.x.n === 1 ? ' time' : ' times');
-        return roCard(r.x, 'freqQty', r.i, sub);
-      }).join('') + '</div>';
-      et.textContent = 'Your earlier orders will show here, saved only on your phone.';
-    }
-    g.innerHTML = (has || roSort === 'lists') ? html : '';
+    const ft = document.getElementById('roFabT'); if (ft) ft.textContent = label + ' first';
+    const html = order.map(roBlock).join('');
+    const has = orderHist.length > 0 || lists.some(function(l){ return l.items.length; });
+    g.innerHTML = html;
+    note.textContent = 'Showing ' + label + ' first. Tap + to add an item to your cart.';
+    note.style.display = html ? '' : 'none';
+    et.textContent = 'Your earlier orders and lists will show here, saved only on your phone.';
     empty.style.display = has ? 'none' : 'block';
-    note.style.display = has ? '' : 'none';
+    try { shopSync(); } catch (e) {}
   }
   function renderFreq(){
     renderReorder();
@@ -3904,7 +3928,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
   // ---- My profile: name and phone typed once, kept only on this phone ----
   const PROFILE_KEY = 'huda_profile_v1';
-  let profile = { name: '', phone: '', age: '', sex: '', email: '', photo: '' }, afterSubFn = null;
+  let profile = { name: '', phone: '', age: '', sex: '', email: '', photo: '' }, afterSubFn = null, pfBack = false;   // pfBack: a page opened from My profile returns there when it closes
   function loadProfile(){
     try {
       const d = JSON.parse(window.localStorage.getItem(PROFILE_KEY) || '{}') || {};
@@ -4818,6 +4842,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // leave the profile page, then open another page once it has closed
   function pfGo(target){
     afterSubFn = typeof target === 'string' ? function(){ openSub(target); } : target;
+    pfBack = true;
     closeSub();
   }
 
