@@ -3,6 +3,7 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 15: Logo drop-down is now the shop info page: Products & services, Partner with us and About us open inside the popup (tap again to close); Qur'an line added. home.html is now only a redirect to index.html (old links still work).
 - Dec 14: Quick order: Last order and Frequent items cards now look like the home page cards (photo, name, round + button at the photo corner). Items found by search show a pill icon.
 - Dec 14 (Quick order and Back): Quick order is now one page with four groups (Frequent items, Last order, My lists, For you); the floating button moves the chosen group to the top, the rest stay below; tab bar and Most searched removed. Fix: Back from Previous orders, My lists or Location (opened from My profile) now returns to My profile instead of the home page. Heart page text removed from the notes. Tested 21/21 (Quick order, profile Back, bottom bar), cart 58/58, welcome 21/21, lists 9/9.
 - Dec 14 (later): Ideas from Apollo. Add patient: Relation (required) and a first-letter circle (no photo upload). Saved lists: 'Who is this list for?' in the list editor, 'For Name (Relation)' on the card, Add all to cart sets the cart's patient. WhatsApp Patient line adds the relation, for example (Daughter, 8 months, Female). Tested: cart 58/58, lists 9/9.

@@ -28,6 +28,7 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 - Tamil/Hindi: re-translate the changed lines (cart key, Categories line, offer lines) before switching languages on.
 
 ## 2. Upload, then check on a real phone (everything below is built but NOT live until index.html is uploaded)
+- Logo popup (Dec 15): Products & services, Partner with us, About us open inside the popup; the old shop info page (home.html) is now only a redirect. Check on phone, light and dark.
 - Quick order (cards now match home page) (Dec 14): lightning button opens ONE page with Frequent items, Last order, My lists, For you. The round button at the bottom right moves the chosen group to the top. Check on phone. Heart page info removed from the notes.
 - Profile Back (Dec 14): open My profile > Previous orders (or My lists, or Location), tap Back: you should land on My profile, not the home page.
 - Welcome popup (Dec 14): open the site on a phone that never opened it (or clear site data): after the opening screen a popup asks to accept terms, then Continue with Google (fills name, email, photo, and brings back the Google backup) or Skip for now. Check: button stays grey until the tick; sign-in works in Chrome; inside WhatsApp it only says Continue; Skip does not ask again for 7 days.
