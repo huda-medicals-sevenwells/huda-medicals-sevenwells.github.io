@@ -1002,8 +1002,14 @@
   .wm-menu .wm-row > span:nth-child(2){ flex:1 1 auto; min-width:0; }
   .wm-menu .wm-row:active, .wm-menu .wm-row:focus-visible{ background:#E3F3F1; outline:none; }
   .wm-menu .wm-ch{ flex:0 0 18px; width:18px; height:18px; color:#4F6868; transition:transform .2s ease; }
-  .wm-menu .wm-row[aria-expanded="true"] .wm-ch{ transform:rotate(180deg); }
-  .wm-menu .wm-det{ margin:0 6px 6px 56px; padding:2px 0 4px; }
+  .wm-menu .wm-det{ margin:0 8px 6px; padding:2px 0 4px; }
+  .wm-menu .wm-hd{ display:none; align-items:center; gap:6px; padding:4px 4px 8px; border-bottom:1px solid rgba(11,35,35,0.1); margin-bottom:6px; }
+  .wm-menu .wm-hd button{ flex:0 0 40px; width:40px; height:40px; border:none; border-radius:50%; background:transparent; color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .wm-menu .wm-hd button:active, .wm-menu .wm-hd button:focus-visible{ background:#E3F3F1; outline:none; }
+  .wm-menu .wm-hd span{ font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(16px*var(--ts,1)); color:var(--ink); }
+  .wm-menu[data-pg] .wm-hd{ display:flex; }
+  .wm-menu[data-pg] > *:not(.wm-hd):not(.cur){ display:none; }
+  .wm-menu .wm-det.cur{ display:block; }
   .wm-menu .wm-det[hidden]{ display:none; }
   .wm-menu .wm-r{ display:block; padding:7px 0; border-top:1px solid rgba(11,35,35,0.08); }
   .wm-menu .wm-r:first-child{ border-top:none; }
@@ -1157,11 +1163,12 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <button type="button" class="profile-btn" id="notifBtn" aria-haspopup="dialog" onclick="openSub('notif')" aria-label="Updates and notifications"><i class="fav-dot" id="notifDot"></i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
   <a class="wordmark" href="#" id="wmBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="wmMenu" aria-label="Huda Medicals: menu" onclick="return toggleWm(event)"><span class="w1">Huda</span> <span class="w2">Medicals</span><span class="wm-c" aria-hidden="true"></span></a>
   <div class="wm-menu" id="wmMenu" role="menu" aria-label="Huda Medicals">
-    <button type="button" class="wm-row" role="menuitem" aria-expanded="false" aria-controls="wmd-services" onclick="wmRow('services')"><span class="wm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v4H3zM5 7v14h14V7M10 12h4"/></svg></span><span><b>Products &amp; services</b><small>What we offer</small></span><svg class="wm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="wm-hd" id="wmHd"><button type="button" onclick="wmRow('')" aria-label="Back to menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span id="wmHdT"></span></div>
+    <button type="button" class="wm-row" role="menuitem" aria-controls="wmd-services" onclick="wmRow('services')"><span class="wm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v4H3zM5 7v14h14V7M10 12h4"/></svg></span><span><b>Products &amp; services</b><small>What we offer</small></span><svg class="wm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
     <div class="wm-det" id="wmd-services" hidden><div class="wm-r"><b>All medicines available</b><small>Popular brands and genuine cheaper generic alternatives</small></div><div class="wm-r"><b>FMCG &amp; daily needs</b><small>Daily health and personal care</small></div><div class="wm-r"><b>Surgical supplies</b><small>Available at the shop</small></div><div class="wm-r"><b>BP &amp; sugar checking</b><small>Available at the shop</small></div><div class="wm-r"><b>Tele-Counseling</b><small>24×7 pharmacist advice</small></div><div class="wm-r"><b>Home Delivery</b><small>Amman Koil, Kondithope, Mannadi, Sowcarpet<br>Free above ₹1,000, else ₹30. Minimum order ₹500</small></div><div class="wm-r"><b>Working Hours</b><small>4 PM – 12 AM daily</small></div></div>
-    <button type="button" class="wm-row" role="menuitem" aria-expanded="false" aria-controls="wmd-partner" onclick="wmRow('partner')"><span class="wm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><b>Partner with us</b><small>Suppliers, clinics, health camps</small></span><svg class="wm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button type="button" class="wm-row" role="menuitem" aria-controls="wmd-partner" onclick="wmRow('partner')"><span class="wm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><b>Partner with us</b><small>Suppliers, clinics, health camps</small></span><svg class="wm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
     <div class="wm-det" id="wmd-partner" hidden><div class="wm-r"><b>Promotions</b><small>Contact us for promotions</small></div><div class="wm-r"><b>Suppliers &amp; distributors</b><small>Offer your products or supply terms to our pharmacy</small></div><div class="wm-r"><b>Clinics &amp; institutions</b><small>Regular medicine supply for clinics and homes</small></div><div class="wm-r"><b>Health camps &amp; community</b><small>Join us for BP and sugar check camps</small></div><p class="wm-note">Use the buttons below to call, message or email us.</p></div>
-    <button type="button" class="wm-row" role="menuitem" aria-expanded="false" aria-controls="wmd-about" onclick="wmRow('about')"><span class="wm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span><b>About us</b><small>Address, licences, privacy policy</small></span><svg class="wm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button type="button" class="wm-row" role="menuitem" aria-controls="wmd-about" onclick="wmRow('about')"><span class="wm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span><b>About us</b><small>Address, licences, privacy policy</small></span><svg class="wm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
     <div class="wm-det" id="wmd-about" hidden><div class="wm-r"><b>Huda Medicals</b><small>109(52), St. Xavier St., Seven Wells, George Town, Chennai – 600001</small></div><div class="wm-r"><b>Licences</b><small>Licence No. TN/Z01/20/00923 — Retail sale of drugs other than Schedules C, C(1) &amp; X<br>Licence No. TN/Z01/21/00923 — Retail sale of drugs under Schedules C &amp; C(1), excluding Schedule X</small></div><a class="wm-r wm-link" role="menuitem" href="privacy.html"><b>Privacy policy</b></a></div>
     <div class="wm-info" role="group" aria-label="Contact the shop">
       <div class="si-btns">
@@ -3012,14 +3019,15 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const m = document.getElementById('wmMenu'), sc = document.getElementById('wmScrim'), b = document.getElementById('wmBtn');
     if (!on) wmRow(''); m.classList.toggle('on', on); sc.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false');
   }
+  const WM_T = { services: 'Products & services', partner: 'Partner with us', about: 'About us' };
   function wmRow(id){
-    const ids = ['services', 'partner', 'about'];
-    ids.forEach(function(k){
-      const d = document.getElementById('wmd-' + k), b = document.querySelector('[aria-controls="wmd-' + k + '"]');
-      if (!d || !b) return;
-      const open = (k === id) && d.hidden;
-      d.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const m = document.getElementById('wmMenu');
+    ['services', 'partner', 'about'].forEach(function(k){
+      const d = document.getElementById('wmd-' + k);
+      if (d) { d.hidden = k !== id; d.classList.toggle('cur', k === id); }
     });
+    if (id) { m.setAttribute('data-pg', id); document.getElementById('wmHdT').textContent = WM_T[id] || ''; m.scrollTop = 0; }
+    else m.removeAttribute('data-pg');
   }
   function toggleWm(e){ if (e && e.preventDefault) e.preventDefault(); wmSet(!document.getElementById('wmMenu').classList.contains('on')); return false; }
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') wmSet(false); });
@@ -3415,6 +3423,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   let subOpen = null, subClosing = false, subFocus = null;
   function openSub(id){
     if (subOpen || cartOpen || locOpen) return;
+    if (document.body.classList.contains('srch')) closeSearch();   // never leave the page half in search mode behind a full-screen page
     subFocus = document.activeElement; subOpen = id;
     if (id === 'fav') { showFavView('main'); favTab('lists'); }
     if (id === 'orders') renderOrders();
