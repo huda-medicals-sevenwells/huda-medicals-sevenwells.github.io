@@ -202,10 +202,11 @@
     #shop{ padding-right:76px; }
     html[data-hand="left"] #shop{ padding-right:0; padding-left:76px; }
     #tabsBar .allchip{ position:-webkit-sticky; position:sticky; top:auto; bottom:0; z-index:3; background:var(--white); border-radius:12px 12px 0 0; box-shadow:0 -4px 6px -5px rgba(11,35,35,0.35); }
-    .cat-top, .cat-more{ display:none; }
-    #tabsBar .cat-top{ display:flex; align-items:center; justify-content:center; gap:2px; position:sticky; top:0; z-index:4; width:calc(100% - 10px); margin:6px 5px 0; min-height:28px; padding:0 4px; border:1.5px solid var(--teal-deep); border-radius:999px; background:var(--white); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(10.5px*var(--ts,1)); cursor:pointer; }
-    #tabsBar .cat-top svg{ width:14px; height:14px; }
-    html[data-hand="right"] #tabsBar .cat-top svg{ transform:scaleX(-1); }
+    .cat-more{ display:none; }
+    #tabsBar .allchip{ flex-direction:column; align-items:center; }
+    #tabsBar .allchip .ca{ display:flex; align-items:center; justify-content:center; width:34px; height:20px; margin:2px auto 0; border:1.5px solid var(--teal-deep); border-radius:999px; color:var(--teal-deep); }
+    #tabsBar .allchip .ca svg{ width:13px; height:13px; }
+    html[data-hand="right"] #tabsBar .allchip .ca svg{ transform:scaleX(-1); }
     #tabsBar .cat-more{ display:block; position:sticky; bottom:var(--allh,78px); height:0; z-index:3; pointer-events:none; transition:opacity .2s ease; }
     #tabsBar .cat-more::before{ content:''; position:absolute; left:0; right:0; bottom:0; height:30px; background:linear-gradient(rgba(255,255,255,0), var(--white)); }
     #tabsBar .cat-more i{ position:absolute; left:50%; bottom:2px; width:22px; height:22px; margin-left:-11px; border-radius:50%; background:var(--teal-deep); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 5px rgba(11,35,35,0.35); animation:catBob 1.4s ease-in-out infinite; }
@@ -727,6 +728,7 @@
   .chip .ci{ width:44px; height:44px; border:none; margin:4px 3px 2px; box-shadow:0 0 0 2px var(--white), 0 0 0 4px #E4A12B; }
   .chip.on .ci{ border:none; box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); }
   .chip.fbtn .ci{ background:var(--teal-deep); color:#FFFFFF; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); }
+  .chip.allchip .ca{ display:none; }
   .chip.allchip .ci{ background:var(--teal-deep); color:#fff; box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); } .chip.allchip .ci svg{ stroke:#fff; color:#fff; }
   .chip.allchip{ position:sticky; left:0; z-index:3; background:var(--white); margin-right:6px; padding-left:6px; box-shadow:8px 0 8px -4px var(--white); }
   .chip.fbtn{ position:sticky; left:0; z-index:3; background:var(--white); margin-right:6px; padding-left:6px; box-shadow:8px 0 8px -4px var(--white); }
@@ -1223,7 +1225,6 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 </div>
 
 <div class="tabs" id="tabsBar">
-  <button type="button" id="catTop" class="cat-top" onclick="openSub('cats')" aria-label="Show all categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>All</span></button>
   <div class="subtabs" id="subTabs" role="group" aria-label="Categories"></div>
   <div class="cat-more" id="catMore" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></i></div>
 </div>
@@ -3185,7 +3186,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       const pic = first ? '<img src="images/shop/' + escapeHTML(first.id) + '.jpg" data-id="' + escapeHTML(first.id) + '" alt="" onerror="shopImgFail(this)">' : '';
       return '<button type="button" class="chip' + (c[0] ? '' : ' allchip') + (shopCat === c[0] ? ' on' : '') + '" aria-pressed="' + (shopCat === c[0]) + '" onclick="' + (c[0] ? 'setShopCat(\'' + c[0].replace(/'/g, "\\'") + '\')' : 'catAllTap()') + '">'
         + '<span class="ci" aria-hidden="true"><span class="e">' + c[1] + '</span>' + pic + '</span>'
-        + '<span class="cl">' + escapeHTML(c[0] || 'All') + '</span></button>';
+        + '<span class="cl">' + escapeHTML(c[0] || 'All') + '</span>'
+        + (c[0] ? '' : '<span class="ca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>') + '</button>';
     }).join('');
     const on = sub.querySelector('.chip.on'), tb = document.getElementById('tabsBar');
     if (on) { if (sideCat()) tb.scrollTop = on.offsetTop - (tb.clientHeight - on.offsetHeight) / 2; else sub.scrollLeft = on.offsetLeft - (sub.clientWidth - on.offsetWidth) / 2; }
