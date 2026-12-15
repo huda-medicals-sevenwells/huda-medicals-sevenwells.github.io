@@ -3,6 +3,7 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 15: Category column (phones): small "All >" arrow button at the top opens the full categories page; a bobbing down-arrow with a soft fade at the bottom shows there is more to scroll (hides at the end). #catTop, #catMore.
 - Dec 15: Logo popup: a section now opens as its own page inside the popup, with a back arrow and title at the top (no more drop-down within the drop-down). Fix: opening Profile (or any full page) while Search is open closes Search first, so Back no longer shows a half-broken page.
 - Dec 15: Logo drop-down is now the shop info page: Products & services, Partner with us and About us open inside the popup (tap again to close); Qur'an line added. home.html is now only a redirect to index.html (old links still work).
 - Dec 14: Quick order: Last order and Frequent items cards now look like the home page cards (photo, name, round + button at the photo corner). Items found by search show a pill icon.

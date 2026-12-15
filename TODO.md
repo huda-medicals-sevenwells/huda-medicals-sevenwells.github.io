@@ -28,6 +28,7 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 - Tamil/Hindi: re-translate the changed lines (cart key, Categories line, offer lines) before switching languages on.
 
 ## 2. Upload, then check on a real phone (everything below is built but NOT live until index.html is uploaded)
+- Category column (Dec 15): top All arrow button and bottom scroll hint. Check on phone, left and right hand.
 - Logo popup (Dec 15): Products & services, Partner with us, About us open as their own page inside the popup (back arrow returns); the old shop info page (home.html) is now only a redirect. Check on phone, light and dark.
 - Quick order (cards now match home page) (Dec 14): lightning button opens ONE page with Frequent items, Last order, My lists, For you. The round button at the bottom right moves the chosen group to the top. Check on phone. Heart page info removed from the notes.
 - Profile Back (Dec 14): open My profile > Previous orders (or My lists, or Location), tap Back: you should land on My profile, not the home page.
