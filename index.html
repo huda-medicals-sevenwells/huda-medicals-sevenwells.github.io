@@ -1160,7 +1160,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   var sp = document.getElementById('splash'); if (!sp) return;
   if (document.documentElement.className.indexOf('no-splash') >= 0) { sp.parentNode.removeChild(sp); return; }
   try { window.sessionStorage.setItem('huda_splash_v1', '1'); } catch (e) {}
-  var t0 = Date.now(), MIN = 2300, MAX = 4000, done = false, root = document.documentElement;
+  var t0 = Date.now(), MIN = 1000, MAX = 2500, done = false, root = document.documentElement;
   root.className += ' splash-on';
   function out(){ if (done) return; done = true; sp.className += ' out'; root.className = root.className.replace(' splash-on', ''); setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 520); }
   function ready(){ setTimeout(out, Math.max(0, MIN - (Date.now() - t0))); }

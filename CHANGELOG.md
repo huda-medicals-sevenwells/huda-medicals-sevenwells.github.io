@@ -3,6 +3,7 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 15: Opening animation is shorter: minimum 1 s (was 2.3 s), at most 2.5 s (was 4 s); it closes as soon as the page is ready. The first plain screen on the installed app is drawn by Android from manifest.json and cannot be removed.
 - Dec 15: Category column: the arrow button moved from the top to below the All word at the bottom (part of the All chip, .ca).
 - Dec 15: Category column (phones): small "All >" arrow button at the top opens the full categories page; a bobbing down-arrow with a soft fade at the bottom shows there is more to scroll (hides at the end). #catTop, #catMore.
 - Dec 15: Logo popup: a section now opens as its own page inside the popup, with a back arrow and title at the top (no more drop-down within the drop-down). Fix: opening Profile (or any full page) while Search is open closes Search first, so Back no longer shows a half-broken page.
