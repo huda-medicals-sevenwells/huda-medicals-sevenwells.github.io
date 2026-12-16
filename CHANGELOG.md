@@ -3,6 +3,7 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 16: Fix: on computers (and wide screens) the new scroll-hint arrow of the category column showed as a giant arrow over the page. It is now hidden outside the phone layout.
 - Dec 15: Opening animation is shorter: minimum 1 s (was 2.3 s), at most 2.5 s (was 4 s); it closes as soon as the page is ready. The first plain screen on the installed app is drawn by Android from manifest.json and cannot be removed.
 - Dec 15: Category column: the arrow button moved from the top to below the All word at the bottom (part of the All chip, .ca).
 - Dec 15: Category column (phones): small "All >" arrow button at the top opens the full categories page; a bobbing down-arrow with a soft fade at the bottom shows there is more to scroll (hides at the end). #catTop, #catMore.
