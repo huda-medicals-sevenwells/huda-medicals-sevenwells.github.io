@@ -207,7 +207,7 @@
     #tabsBar .allchip .ca{ display:flex; align-items:center; justify-content:center; width:34px; height:20px; margin:2px auto 0; border:1.5px solid var(--teal-deep); border-radius:999px; color:var(--teal-deep); }
     #tabsBar .allchip .ca svg{ width:13px; height:13px; }
     html[data-hand="right"] #tabsBar .allchip .ca svg{ transform:scaleX(-1); }
-    #tabsBar .cat-more{ display:block; position:sticky; bottom:var(--allh,78px); height:0; z-index:3; pointer-events:none; transition:opacity .2s ease; }
+    #tabsBar .cat-more{ display:block; position:sticky; bottom:var(--allh,10px); height:0; z-index:3; pointer-events:none; transition:opacity .2s ease; }
     #tabsBar .cat-more::before{ content:''; position:absolute; left:0; right:0; bottom:0; height:30px; background:linear-gradient(rgba(255,255,255,0), var(--white)); }
     #tabsBar .cat-more i{ position:absolute; left:50%; bottom:2px; width:22px; height:22px; margin-left:-11px; border-radius:50%; background:var(--teal-deep); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 5px rgba(11,35,35,0.35); animation:catBob 1.4s ease-in-out infinite; }
     #tabsBar .cat-more i svg{ width:14px; height:14px; }
@@ -682,6 +682,9 @@
   .navrow{ display:flex; align-items:center; max-width:480px; margin:0 auto; padding:2px 10px; }
   .nav-btn{ position:relative; flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:2px; background:none; border:none; color:#5F7878; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(10.5px*var(--ts,1)); padding:6px 4px; cursor:pointer; }
   .nav-btn svg{ width:24px; height:24px; }
+  #homeBtn .hb-cats{ display:none; }
+  #homeBtn.cats .hb-home{ display:none; }
+  #homeBtn.cats .hb-cats{ display:block; }
   .nav-btn.home{ color:var(--teal-deep); }
   .nav-btn.home svg{ width:28px; height:28px; }
   .nav-btn:active{ filter:brightness(0.85); }
@@ -1316,7 +1319,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="botnav" id="botNav">
   <div class="navrow">
-    <button type="button" class="nav-btn home" id="homeBtn" onclick="navGo(goHome)" aria-label="Home: show all items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
+    <button type="button" class="nav-btn home" id="homeBtn" onclick="homeTap()" aria-label="Home"><svg class="hb-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><svg class="hb-cats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></button>
     <button type="button" class="nav-btn" id="reorderNavBtn" onclick="navGo(openReorder)" aria-haspopup="dialog" aria-label="Quick order: my ordered items and lists"><i class="fav-dot" id="favDot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h8l-1 8 10-12h-8z"/></svg><span>Quick order</span></button>
     <button type="button" class="nav-btn" id="sendBtn" onclick="navGo(openContact)" aria-label="Contact the shop: call, message, email, location, upload a file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Send</span></button>
     <button type="button" class="nav-btn" id="searchNavBtn" onclick="navGo(focusSearch)" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
@@ -3171,6 +3174,16 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function closeContact(){ const o = document.getElementById('ctOv'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
   function focusSearch(){ document.body.classList.add('srch'); window.scrollTo(0, 0); setTimeout(function(){ try { document.getElementById('prodName').focus(); } catch (e) {} }, 50); }
   function closeSearch(){ document.body.classList.remove('srch'); try { clearSearch(); } catch (e) {} try { document.getElementById('prodName').blur(); } catch (e) {} }
+  // One bottom button: a house on other pages (goes home); a grid at the home page (opens All categories)
+  function atHome(){ return !subOpen && !cartOpen && !locOpen && !document.body.classList.contains('srch') && !document.getElementById('prodName').value; }
+  function homeTap(){ if (atHome()) openSub('cats'); else navGo(goHome); }
+  function paintHomeBtn(){
+    const b = document.getElementById('homeBtn'); if (!b) return;
+    const c = atHome();
+    if (b.classList.contains('cats') !== c) { b.classList.toggle('cats', c); b.setAttribute('aria-label', c ? 'Categories' : 'Home'); }
+  }
+  setInterval(paintHomeBtn, 250);
+  window.addEventListener('popstate', function(){ setTimeout(paintHomeBtn, 60); });
   function goHome(){
     if (document.body.classList.contains('srch') || document.getElementById('prodName').value) closeSearch();
     setShopCat('');
@@ -3193,7 +3206,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!shopProducts.length) { sec.style.display = 'none'; return; }
     sec.style.display = 'block';
     const sub = document.getElementById('subTabs');
-    sub.innerHTML = (sideCat() ? SHOP_CATS.concat([['', ICON_ALL]]) : [['', ICON_ALL]].concat(SHOP_CATS)).map(c => {
+    sub.innerHTML = (sideCat() ? SHOP_CATS : [['', ICON_ALL]].concat(SHOP_CATS)).map(c => {
       const first = c[0] ? shopProducts.find(p => p.cat === c[0]) : null;
       const pic = first ? '<img src="images/shop/' + escapeHTML(first.id) + '.jpg" data-id="' + escapeHTML(first.id) + '" alt="" onerror="shopImgFail(this)">' : '';
       return '<button type="button" class="chip' + (c[0] ? '' : ' allchip') + (shopCat === c[0] ? ' on' : '') + '" aria-pressed="' + (shopCat === c[0]) + '" onclick="' + (c[0] ? 'setShopCat(\'' + c[0].replace(/'/g, "\\'") + '\')' : 'catAllTap()') + '">'
@@ -4328,7 +4341,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     return first ? '<img src="images/shop/' + escapeHTML(first.id) + '.jpg" data-id="' + escapeHTML(first.id) + '" alt="" onerror="shopImgFail(this)">' : '';
   }
   function renderCatsPage(){
-    document.getElementById('catsGrid').innerHTML = SHOP_CATS.map(c => {
+    document.getElementById('catsGrid').innerHTML = [['', ICON_ALL]].concat(SHOP_CATS).map(c => {
       const n = c[0] ? shopProducts.filter(p => p.cat === c[0]).length : shopProducts.length;
       return '<button type="button" class="cg-tile' + (shopCat === c[0] ? ' on' : '') + '" onclick="catPick(\'' + c[0].replace(/'/g, "\\'") + '\')">'
         + '<span class="cg-pic" aria-hidden="true">' + (c[0] ? c[1] : ICON_ALL.replace('width="26" height="26"', 'width="40" height="40"')) + catPic(c) + '</span>'
@@ -4336,6 +4349,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     }).join('');
   }
   function catPick(name){ afterSubFn = function(){ setShopCat(name); }; closeSub(); }
+  if (window.matchMedia) { const mq = window.matchMedia('(max-width: 699px)'); const rb = function(){ if (typeof renderShop === 'function') renderShop(); }; if (mq.addEventListener) mq.addEventListener('change', rb); }
   function catAllTap(){ if (sideCat()) { openSub('cats'); } else setShopCat(''); }
   (function(){   // column: swipe toward the screen centre opens All categories (or brings the column back); swipe toward its edge hides it
     const b = document.getElementById('tabsBar'); let x0 = 0, y0 = 0;
@@ -4359,7 +4373,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const b = document.getElementById('tabsBar'), mo = document.getElementById('catMore');
     function upd(){
       const a = b.querySelector('.allchip');
-      if (a) b.style.setProperty('--allh', (a.offsetHeight + 2) + 'px');
+      b.style.setProperty('--allh', a ? (a.offsetHeight + 2) + 'px' : '10px');
       const more = sideCat() && (b.scrollHeight - b.clientHeight > 6) && (b.scrollTop + b.clientHeight < b.scrollHeight - 6);
       mo.classList.toggle('off', !more);
     }
