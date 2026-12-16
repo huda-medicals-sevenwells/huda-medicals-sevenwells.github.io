@@ -88,3 +88,6 @@ Upload index.html (logo-mark.png must already sit next to it; if the logo button
 - Pharmacy Network page, pending the regulator answer (item 9 above). If revived: referral-style ("who has this for a patient?"), not stock transfer.
 - Server-side photo upload and order dashboard (decided to stay WhatsApp-first; if revisited, settle the e-pharmacy position and DPDP duties first, core obligations from 13 May 2027).
 - Skipped because they need a server: pill reminders by push, live order tracking, doctor or lab booking.
+
+## Built, check on phone
+- Dec 17: Home and Categories are one bottom button (house icon on other pages, grid icon at home opens All categories; All items tile added; no All circle on phones).
