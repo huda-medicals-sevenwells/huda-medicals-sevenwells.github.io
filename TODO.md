@@ -1,6 +1,5 @@
 # To do (updated Dec 4, 2026)
 Rule: when a chat finishes something, move it to "Built, check on phone"; delete it once the owner has confirmed it works. Newest details are in CHANGELOG.md.
-- Home and Categories are one bottom button (house icon on other pages, grid icon at home opens All categories; All items tile added; no All circle on phones).
 
 ## 1. Waiting on the owner (nothing else can be built until these arrive)
 1. DONE Dec 1: delivery rules (Amman Koil, Kondithope, Mannadi, Sowcarpet; free above Rs 1,000 else Rs 30; minimum Rs 500 for delivery only). Still open: delivery time, and whether the 500 m radius should be shown (areas listed instead).
