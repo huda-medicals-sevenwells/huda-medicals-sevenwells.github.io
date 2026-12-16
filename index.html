@@ -437,6 +437,9 @@
   .pimg .ph, .pimg img{ position:absolute; top:0; left:0; width:100%; height:100%; }
   .pimg .ph{ display:flex; align-items:center; justify-content:center; font-size:calc(36px*var(--ts,1)); }
   .pimg img{ object-fit:contain; background:#FFFFFF; }
+  .pimg .pform{ position:absolute; top:0; left:0; width:100%; height:100%; z-index:1; background:#FFFFFF; display:flex; align-items:center; justify-content:center; }
+  .pimg .pform svg{ width:70%; height:70%; }
+  .pimg .pform small{ position:absolute; left:6px; bottom:6px; padding:2px 7px; border-radius:999px; background:#0B5B5D; color:#FFFFFF; font-family:'Inter',sans-serif; font-weight:600; font-size:calc(9px*var(--ts,1)); line-height:1.3; }
   .pname{ font-size:calc(12.5px*var(--ts,1)); font-weight:600; color:var(--ink); line-height:1.35; min-height:34px; }
   .pcomp{ display:none; font-size:calc(10.5px*var(--ts,1)); color:#1B7A43; margin-top:2px; line-height:1.35; }
   .pcard.open .pcomp{ display:block; }
@@ -3267,6 +3270,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       }
       const sc = els[k].querySelector('.psz'), keep = sc ? sc.scrollLeft : 0;
       els[k].innerHTML = h;
+      if (p && p.forms) shopGenArt(p, sz, els[k].closest('.pcard') && els[k].closest('.pcard').querySelector('.pimg'));
       if (p && p.imgs) {   // a size can have its own photo (imgs: {size label: file name without .jpg}); sizes without one use the card photo
         const im = els[k].closest('.pcard') && els[k].closest('.pcard').querySelector('.pimg img');
         if (im) { const f = 'images/shop/' + (p.imgs[sz] || p.id) + '.jpg'; if (im.getAttribute('src') !== f) { im.removeAttribute('data-tried'); im.setAttribute('src', f); } }
@@ -3274,6 +3278,44 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       const sn = els[k].querySelector('.psz');
       if (sn) { if (sc) sn.scrollLeft = keep; else { const on = sn.querySelector('.on'); if (on) { const L = on.getBoundingClientRect().left - sn.getBoundingClientRect().left; if (L + on.offsetWidth > sn.clientWidth) sn.scrollLeft = L - (sn.clientWidth - on.offsetWidth) / 2; } } }
     }
+  }
+  // Sample drawings shown while a form (Syrup, Drops, Powder ...) has no photo of its own; the real photo replaces it when imgs[size] is set
+  const GEN_ART = {
+    syrup: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="40" y="8" width="20" height="10" rx="3" fill="#0B5B5D"/><rect x="43" y="18" width="14" height="8" fill="#9FD3D1"/><path d="M30 34 Q30 26 40 26 L60 26 Q70 26 70 34 L70 86 Q70 92 64 92 L36 92 Q30 92 30 86 Z" fill="#E9F5F4" stroke="#0B5B5D" stroke-width="3"/><path d="M32 52 L68 52 L68 86 Q68 90 64 90 L36 90 Q32 90 32 86 Z" fill="#F29C38"/><rect x="38" y="60" width="24" height="16" rx="3" fill="#FFFFFF"/><rect x="42" y="65" width="16" height="2.5" fill="#0B5B5D"/><rect x="42" y="70" width="11" height="2.5" fill="#0B5B5D"/></svg>',
+    drops: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M46 6 Q50 2 54 6 L54 22 L46 22 Z" fill="#0B5B5D"/><rect x="42" y="22" width="16" height="10" rx="3" fill="#0B5B5D"/><path d="M34 42 Q34 32 44 32 L56 32 Q66 32 66 42 L66 86 Q66 92 60 92 L40 92 Q34 92 34 86 Z" fill="#E9F5F4" stroke="#0B5B5D" stroke-width="3"/><path d="M36 58 L64 58 L64 86 Q64 90 60 90 L40 90 Q36 90 36 86 Z" fill="#6FC2C0"/><path d="M50 72 Q43 80 50 85 Q57 80 50 72 Z" fill="#FFFFFF"/></svg>',
+    tablet: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="26" width="80" height="48" rx="8" fill="#E9F5F4" stroke="#0B5B5D" stroke-width="3"/><circle cx="30" cy="42" r="9" fill="#FFFFFF" stroke="#0B5B5D" stroke-width="2.5"/><circle cx="50" cy="42" r="9" fill="#FFFFFF" stroke="#0B5B5D" stroke-width="2.5"/><circle cx="70" cy="42" r="9" fill="#FFFFFF" stroke="#0B5B5D" stroke-width="2.5"/><circle cx="30" cy="60" r="9" fill="#FFFFFF" stroke="#0B5B5D" stroke-width="2.5"/><circle cx="50" cy="60" r="9" fill="#FFFFFF" stroke="#0B5B5D" stroke-width="2.5"/><circle cx="70" cy="60" r="9" fill="#FFFFFF" stroke="#0B5B5D" stroke-width="2.5"/></svg>',
+    capsule: '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-35 50 50)"><rect x="14" y="34" width="72" height="32" rx="16" fill="#FFFFFF" stroke="#0B5B5D" stroke-width="3"/><path d="M50 34 L70 34 Q86 34 86 50 Q86 66 70 66 L50 66 Z" fill="#0F8B8D"/><path d="M50 34 L50 66" stroke="#0B5B5D" stroke-width="3"/></g></svg>',
+    powder: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 14 L74 14 L74 22 L26 22 Z" fill="#0B5B5D"/><rect x="26" y="22" width="48" height="66" fill="#E9F5F4" stroke="#0B5B5D" stroke-width="3"/><path d="M26 14 L30 20 L34 14 L38 20 L42 14 L46 20 L50 14 L54 20 L58 14 L62 20 L66 14 L70 20 L74 14" fill="none" stroke="#0B5B5D" stroke-width="2.5"/><circle cx="50" cy="52" r="13" fill="#FFFFFF" stroke="#0F8B8D" stroke-width="3"/><path d="M44 52 L56 52 M50 46 L50 58" stroke="#0F8B8D" stroke-width="3.5"/></svg>',
+    tube: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 18 L70 18 L66 30 L34 30 Z" fill="#0B5B5D"/><path d="M34 30 L66 30 L72 86 Q72 90 68 90 L32 90 Q28 90 28 86 Z" fill="#E9F5F4" stroke="#0B5B5D" stroke-width="3"/><path d="M28 86 L72 86" stroke="#0B5B5D" stroke-width="3"/><rect x="38" y="46" width="24" height="18" rx="3" fill="#0F8B8D"/><path d="M44 55 L56 55 M50 49 L50 61" stroke="#FFFFFF" stroke-width="3"/></svg>',
+    injection: '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-40 50 50)"><rect x="28" y="40" width="44" height="20" rx="4" fill="#E9F5F4" stroke="#0B5B5D" stroke-width="3"/><rect x="34" y="46" width="22" height="8" fill="#6FC2C0"/><rect x="72" y="46" width="12" height="8" fill="#0B5B5D"/><rect x="84" y="49" width="14" height="2.5" fill="#0B5B5D"/><rect x="20" y="36" width="8" height="28" rx="2" fill="#0B5B5D"/><rect x="8" y="48" width="12" height="4" fill="#0B5B5D"/></g></svg>',
+    inhaler: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="34" y="12" width="28" height="48" rx="6" fill="#E9F5F4" stroke="#0B5B5D" stroke-width="3"/><path d="M34 60 L62 60 L62 84 Q62 90 56 90 L20 90 Q14 90 14 84 L14 76 Q14 70 20 70 L34 70 Z" fill="#0F8B8D" stroke="#0B5B5D" stroke-width="3"/><rect x="40" y="22" width="16" height="22" rx="3" fill="#FFFFFF"/></svg>'
+  };
+  function genArtFor(form){
+    const f = String(form || '').toLowerCase();
+    if (/syrup|liquid|suspension|solution|lotion|tonic|elixir|mixture/.test(f)) return GEN_ART.syrup;
+    if (/drop/.test(f)) return GEN_ART.drops;
+    if (/powder|sachet|granule/.test(f)) return GEN_ART.powder;
+    if (/cap/.test(f)) return GEN_ART.capsule;
+    if (/gel|cream|ointment|paste|balm/.test(f)) return GEN_ART.tube;
+    if (/inject|vial|ampoule/.test(f)) return GEN_ART.injection;
+    if (/inhal|spray|respule/.test(f)) return GEN_ART.inhaler;
+    return GEN_ART.tablet;
+  }
+  // Which form is this size label in? (the first form is the usual one and owns the card photo)
+  function shopFormIdx(p, sz){
+    if (!p || !p.forms) return -1;
+    for (let i = p.forms.length - 1; i > 0; i--) { if (sz === p.forms[i].f || sz.indexOf(p.forms[i].f + ' ') === 0) return i; }
+    return 0;
+  }
+  function shopGenArt(p, sz, box){   // show or remove the sample drawing inside .pimg
+    if (!box) return;
+    const fi = shopFormIdx(p, sz), own = p && p.imgs && p.imgs[sz];
+    let g = box.querySelector('.pform');
+    if (fi > 0 && !own) {
+      const html = genArtFor(p.forms[fi].f) + '<small>Sample picture</small>';
+      if (!g) { g = document.createElement('div'); g.className = 'pform'; g.setAttribute('aria-hidden', 'true'); box.appendChild(g); }
+      if (g.getAttribute('data-f') !== p.forms[fi].f) { g.innerHTML = html; g.setAttribute('data-f', p.forms[fi].f); }
+    } else if (g) g.remove();
   }
   function shopPickForm(id, n){
     const p = shopProducts.find(x => x.id === id);
