@@ -28,6 +28,7 @@ Rule: when a chat finishes something, move it to "Built, check on phone"; delete
 - Tamil/Hindi: re-translate the changed lines (cart key, Categories line, offer lines) before switching languages on.
 
 ## 2. Upload, then check on a real phone (everything below is built but NOT live until index.html is uploaded)
+- Wide screens (Dec 16): All categories, Quick order and search bar fixed. Check on a computer.
 - Opening animation (Dec 15): now 1 s minimum. Check on phone that it feels fast enough.
 - Category column (Dec 15): arrow under the All word and bottom scroll hint. Check on phone, left and right hand.
 - Logo popup (Dec 15): Products & services, Partner with us, About us open as their own page inside the popup (back arrow returns); the old shop info page (home.html) is now only a redirect. Check on phone, light and dark.
