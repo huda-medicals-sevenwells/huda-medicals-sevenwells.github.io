@@ -3608,7 +3608,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     renderFreq();
   }
   // ---- Favorites page: one grid, sorted by Frequently ordered / Last ordered / Saved lists / Most searched (key huda_rosort_v1). Searches are logged only on this phone (huda_searches_v1). ----
-  const ROSORTS = [['freq', 'Frequent items'], ['last', 'Last order'], ['lists', 'My lists'], ['sug', 'For you']];
+  const ROSORTS = [['freq', 'Frequent items'], ['last', 'Last order'], ['lists', 'My lists'], ['later', 'Buy later'], ['sug', 'Suggested']];
   const ROSORT_KEY = 'huda_rosort_v1', SRCH_KEY = 'huda_searches_v1', MAX_SRCH = 60;
   let roSort = 'freq', searchLog = [];
   try { const v = window.localStorage.getItem(ROSORT_KEY); if (ROSORTS.some(function(x){ return x[0] === v; })) roSort = v; } catch (e) {}   // an old 'searched' choice falls back to Frequent
@@ -3676,14 +3676,18 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       const btn = '<button type="button" class="ro-manage" onclick="roManage()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Manage lists</button>';
       return roSec('My lists', cards.length ? '' : 'No saved lists yet. Tap Manage lists to make one, like Father or Mother.', btn + (cards.length ? '<div class="pgrid">' + cards.join('') + '</div>' : ''));
     }
+    if (k === 'later') {
+      if (!later.length) return '';
+      return roSec('Buy later', 'Items you saved for later.', '<div class="pgrid">' + later.map(function(x, n){ return miniCard(x, 'b', n); }).join('') + '</div>');
+    }
     if (k === 'sug') {
       if (!shopProducts.length) return '';
       const lo = lastOrder(), flat = [];
       lists.forEach(function(l){ (l.items || []).forEach(function(x){ flat.push(x); }); });
-      const src = [{ label: 'your last order', items: lo ? lo.list : [] }, { label: 'your lists', items: flat }, { label: 'your frequent items', items: orderHist }, { label: 'your Buy later items', items: later }];
+      const src = [{ label: 'your last order', items: lo ? lo.list : [] }, { label: 'your lists', items: flat }, { label: 'your frequent items', items: orderHist }, { label: 'your Buy later items', items: later }, { label: 'your searches', items: searchLog.slice(0, 12) }];
       const l = sugBuild(src, sugOwned(true), 14);
       if (!l.length) return '';
-      return roSec('For you', 'Picks that go with what you buy, and for this season.', '<div class="pgrid">' + l.map(function(r){ return shopCard(r.p); }).join('') + '</div>');
+      return roSec('Suggested', 'Based on what you search, order and save, plus this season.', '<div class="pgrid">' + l.map(function(r){ return shopCard(r.p); }).join('') + '</div>');
     }
     return '';
   }
@@ -3695,7 +3699,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const label = (ROSORTS.filter(function(x){ return x[0] === roSort; })[0] || ROSORTS[0])[1];
     const ft = document.getElementById('roFabT'); if (ft) ft.textContent = label + ' first';
     const html = order.map(roBlock).join('');
-    const has = orderHist.length > 0 || lists.some(function(l){ return l.items.length; });
+    const has = orderHist.length > 0 || later.length > 0 || lists.some(function(l){ return l.items.length; });
     g.innerHTML = html;
     note.textContent = 'Showing ' + label + ' first. Tap + to add an item to your cart.';
     note.style.display = html ? '' : 'none';
@@ -3905,6 +3909,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function favSrcItem(src, i){
     if (src === 'h') return orderHist[i];
+    if (src === 'b') return later[i];
     const l = getList(src.slice(2)); return l ? l.items[i] : null;
   }
   function favQty(src, i, d){
@@ -3917,6 +3922,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function favRm(src, i){
     if (src === 'h') { orderHist.splice(i, 1); persistHistory(); renderFreq(); renderSug(); toast('Removed from saved orders'); return; }
+    if (src === 'b') { later.splice(i, 1); persistLater(); renderLater(); renderReorder(); toast('Removed from Buy later'); return; }
     const l = getList(src.slice(2)); if (!l) return;
     l.items.splice(i, 1); persistLists(); renderLists(); toast('Removed from ' + l.name);
   }
