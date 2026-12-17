@@ -1182,11 +1182,9 @@
   .ro-dd{ position:fixed; top:var(--rt); left:14px; z-index:104; display:flex; align-items:center; gap:6px; height:38px; padding:0 14px; border-radius:999px; border:none; background:var(--teal-deep); color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; box-shadow:0 8px 18px -6px rgba(11,35,35,0.5); opacity:0; pointer-events:none; transform:translateY(-10px); transition:opacity .2s ease, transform .2s ease; }
   .ro-dd::after{ content:''; width:7px; height:7px; border-right:2.5px solid #FFFFFF; border-bottom:2.5px solid #FFFFFF; transform:rotate(45deg) translate(-2px,-2px); }
   #reorderPage.scr-down .ro-dd{ opacity:1; pointer-events:auto; transform:none; }
-  #reorderPage .lp-body{ padding-top:56px; }
   .ro-strip{ position:fixed; left:0; right:0; bottom:var(--bn-h,0px); z-index:110; display:none; overflow-x:auto; overflow-y:hidden; padding:8px 8px 6px; background:var(--white); border-top:1px solid rgba(11,35,35,0.1); box-shadow:0 -3px 8px -5px rgba(11,35,35,0.25); scrollbar-width:none; transition:transform .26s ease, box-shadow .26s ease; touch-action:pan-x; }
   .ro-strip::-webkit-scrollbar{ display:none; }
   .ro-strip.on{ display:flex; }
-  #reorderPage.scr-down .ro-strip{ transform:translateY(100%); box-shadow:none; }
   .ro-chip{ flex:0 0 auto; width:72px; margin:0 2px; padding:2px 1px; display:flex; flex-direction:column; align-items:center; gap:4px; border:none; border-radius:10px; background:transparent; color:var(--ink); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(9.5px*var(--ts,1)); line-height:1.3; text-align:center; cursor:pointer; }
   .ro-chip .ci{ width:44px; height:44px; margin:4px 3px 2px; border-radius:50%; background:#E9F5F4; box-shadow:0 0 0 2px var(--white), 0 0 0 4px #E4A12B; display:flex; align-items:center; justify-content:center; font-size:calc(20px*var(--ts,1)); }
   .ro-chip.on{ background:rgba(15,139,141,0.12); color:var(--teal-deep); }
@@ -1431,9 +1429,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="locpage" id="reorderPage" role="dialog" aria-modal="true" aria-label="Quick order: items you ordered before" aria-hidden="true">
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Quick order</h2></div>
   <div class="lp-body"><p class="freq-note" id="roNote"></p><div id="reorderGrid"></div><div class="add-card" id="roEmpty" style="display:none"><p class="empty-note" id="roEmptyT">Your earlier orders will show here, saved only on your phone.</p></div></div>
-  <button type="button" class="ro-fab" id="roFab" aria-haspopup="menu" aria-expanded="false" onclick="roMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg><span id="roFabT">Sort</span></button>
   <div id="roScrim" onclick="roMenu(false); roSecMenu(false)"></div>
-  <div class="ro-menu" id="roMenu" role="menu" aria-label="Show first"></div>
   <div class="ro-strip" id="roStrip" role="group" aria-label="Sections"></div>
 </div>
 <div class="locpage" id="ordersPage" role="dialog" aria-modal="true" aria-label="Previous orders" aria-hidden="true">
@@ -3821,7 +3817,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const html = order.map(function(k){ const h = roBlock(k); return h ? h.replace('<section class="ro-sec">', '<section class="ro-sec" data-k="' + k + '" id="ro-' + k + '">') : ''; }).join('');
     const has = orderHist.length > 0 || later.length > 0 || lists.some(function(l){ return l.items.length; });
     g.innerHTML = html;
-    note.textContent = 'Showing ' + label + ' first. Tap + to add an item to your cart.';
+    note.textContent = 'Tap + to add an item to your cart.';
     note.style.display = html ? '' : 'none';
     et.textContent = 'Your earlier orders and lists will show here, saved only on your phone.';
     empty.style.display = has ? 'none' : 'block';
