@@ -967,7 +967,7 @@
   .ro-menu button{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 12px; border:none; border-radius:10px; background:none; color:var(--ink); font-family:'Inter',sans-serif; font-size:calc(14px*var(--ts,1)); font-weight:600; text-align:left; cursor:pointer; }
   .ro-menu button.on{ background:#E3F3F1; color:#0B5B5D; }
   .ro-menu button .tick{ font-weight:700; }
-  #reorderPage .lp-body{ padding-bottom:110px; }
+  #reorderPage .lp-body{ padding-bottom:130px; }
   .ro-sec{ margin:0 0 18px; }
   .ro-h{ margin:6px 0 2px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(16px*var(--ts,1)); }
   .ro-sub{ margin:0 0 8px; font-size:calc(12.5px*var(--ts,1)); color:#4F6868; }
@@ -1174,6 +1174,24 @@
   body.scr-down .gridbar > h3{ opacity:1; pointer-events:auto; transform:none; }
   body.wm-on .gridbar{ visibility:hidden; }
   #shop{ padding-top:52px; }
+  /* ---- Dec 18: Quick order page: Sort top right, section drop-down top left (scroll down only), section strip above the bottom bar ---- */
+  #reorderPage{ --rt:70px; }
+  .ro-fab, html[data-hand="left"] .ro-fab{ top:var(--rt); bottom:auto; right:14px; left:auto; }
+  .ro-menu, html[data-hand="left"] .ro-menu{ top:calc(var(--rt) + 46px); bottom:auto; right:14px; left:auto; max-height:calc(100vh - var(--rt) - var(--bn-h,0px) - 70px); overflow-y:auto; }
+  .ro-menu.ro-menu-l, html[data-hand="left"] .ro-menu.ro-menu-l{ right:auto; left:14px; }
+  .ro-dd{ position:fixed; top:var(--rt); left:14px; z-index:104; display:flex; align-items:center; gap:6px; height:38px; padding:0 14px; border-radius:999px; border:none; background:var(--teal-deep); color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); cursor:pointer; box-shadow:0 8px 18px -6px rgba(11,35,35,0.5); opacity:0; pointer-events:none; transform:translateY(-10px); transition:opacity .2s ease, transform .2s ease; }
+  .ro-dd::after{ content:''; width:7px; height:7px; border-right:2.5px solid #FFFFFF; border-bottom:2.5px solid #FFFFFF; transform:rotate(45deg) translate(-2px,-2px); }
+  #reorderPage.scr-down .ro-dd{ opacity:1; pointer-events:auto; transform:none; }
+  #reorderPage .lp-body{ padding-top:56px; }
+  .ro-strip{ position:fixed; left:0; right:0; bottom:var(--bn-h,0px); z-index:110; display:none; overflow-x:auto; overflow-y:hidden; padding:8px 8px 6px; background:var(--white); border-top:1px solid rgba(11,35,35,0.1); box-shadow:0 -3px 8px -5px rgba(11,35,35,0.25); scrollbar-width:none; transition:transform .26s ease, box-shadow .26s ease; touch-action:pan-x; }
+  .ro-strip::-webkit-scrollbar{ display:none; }
+  .ro-strip.on{ display:flex; }
+  #reorderPage.scr-down .ro-strip{ transform:translateY(100%); box-shadow:none; }
+  .ro-chip{ flex:0 0 auto; width:72px; margin:0 2px; padding:2px 1px; display:flex; flex-direction:column; align-items:center; gap:4px; border:none; border-radius:10px; background:transparent; color:var(--ink); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(9.5px*var(--ts,1)); line-height:1.3; text-align:center; cursor:pointer; }
+  .ro-chip .ci{ width:44px; height:44px; margin:4px 3px 2px; border-radius:50%; background:#E9F5F4; box-shadow:0 0 0 2px var(--white), 0 0 0 4px #E4A12B; display:flex; align-items:center; justify-content:center; font-size:calc(20px*var(--ts,1)); }
+  .ro-chip.on{ background:rgba(15,139,141,0.12); color:var(--teal-deep); }
+  .ro-chip.on .ci{ box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); }
+  @media (prefers-reduced-motion: reduce){ .ro-dd, .ro-strip{ transition:none; } }
 </style>
 <script>
 (function(){ try { var t = window.localStorage.getItem('huda_textsize_v1'); var m = { large: 1.15, xlarge: 1.3 }; if (m[t]) document.documentElement.style.setProperty('--ts', m[t]); } catch (e) {} })();
@@ -1395,9 +1413,12 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="locpage" id="reorderPage" role="dialog" aria-modal="true" aria-label="Quick order: items you ordered before" aria-hidden="true">
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Quick order</h2></div>
   <div class="lp-body"><p class="freq-note" id="roNote"></p><div id="reorderGrid"></div><div class="add-card" id="roEmpty" style="display:none"><p class="empty-note" id="roEmptyT">Your earlier orders will show here, saved only on your phone.</p></div></div>
-  <button type="button" class="ro-fab" id="roFab" aria-haspopup="menu" aria-expanded="false" onclick="roMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg><span id="roFabT">Frequent first</span></button>
-  <div id="roScrim" onclick="roMenu(false)"></div>
+  <button type="button" class="ro-fab" id="roFab" aria-haspopup="menu" aria-expanded="false" onclick="roMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg><span id="roFabT">Sort</span></button>
+  <button type="button" class="ro-dd" id="roDd" aria-haspopup="menu" aria-expanded="false" onclick="roSecMenu()"><span id="roDdT">All sections</span></button>
+  <div id="roScrim" onclick="roMenu(false); roSecMenu(false)"></div>
   <div class="ro-menu" id="roMenu" role="menu" aria-label="Show first"></div>
+  <div class="ro-menu ro-menu-l" id="roSecM" role="menu" aria-label="Sections"></div>
+  <div class="ro-strip" id="roStrip" role="group" aria-label="Sections"></div>
 </div>
 <div class="locpage" id="ordersPage" role="dialog" aria-modal="true" aria-label="Previous orders" aria-hidden="true">
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Previous orders</h2></div>
@@ -3544,6 +3565,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (id === 'cats') renderCatsPage();
     const pg = document.getElementById(id + 'Page'); pg.classList.remove('out'); pg.classList.add('on'); pg.setAttribute('aria-hidden', 'false');
     setBackground(true); pg.scrollTop = 0;
+    if (id === 'reorder') { pg.classList.remove('scr-down'); roTrack(); }
     try { history.pushState({ hudaSub: 1 }, ''); } catch (e) {}
     pg.querySelector('.lp-back').focus();
   }
@@ -3662,11 +3684,60 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     try { gbSoon(); } catch (e) {}
   }
   function roMenu(force){
+    if (force !== false) roSecMenu(false);
     const m = document.getElementById('roMenu'), sc = document.getElementById('roScrim'), f = document.getElementById('roFab'); if (!m || !sc || !f) return;
     const on = (typeof force === 'boolean') ? force : !m.classList.contains('on');
     if (on) m.innerHTML = ROSORTS.map(function(x){ const sel = x[0] === roSort; return '<button type="button" role="menuitemradio" aria-checked="' + sel + '" class="' + (sel ? 'on' : '') + '" onclick="roPick(\'' + x[0] + '\')"><span>' + x[1] + '</span>' + (sel ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join('');
     m.classList.toggle('on', on); sc.classList.toggle('on', on); f.setAttribute('aria-expanded', on ? 'true' : 'false');
   }
+  // ---- Quick order: section strip (bottom), section drop-down (top left, shown on scroll down), scroll tracking ----
+  const RO_IC = { freq: '\uD83D\uDD01', last: '\uD83E\uDDFE', lists: '\uD83D\uDCCB', later: '\uD83D\uDD16', sug: '\u2728' };
+  function roSecs(){ return Array.prototype.slice.call(document.querySelectorAll('#reorderGrid .ro-sec[data-k]')).map(function(e){ return { k: e.getAttribute('data-k'), el: e }; }); }
+  function roName(k){ const x = ROSORTS.filter(function(y){ return y[0] === k; })[0]; return x ? x[1] : k; }
+  function roStrip(){
+    const st = document.getElementById('roStrip'); if (!st) return;
+    const l = roSecs();
+    st.innerHTML = l.map(function(x){ return '<button type="button" class="ro-chip" data-k="' + x.k + '" onclick="roGo(\'' + x.k + '\')"><span class="ci" aria-hidden="true">' + (RO_IC[x.k] || '') + '</span><span>' + escapeHTML(roName(x.k)) + '</span></button>'; }).join('');
+    st.classList.toggle('on', l.length > 0);
+    const pg = document.getElementById('reorderPage'); if (pg) { pg.classList.remove('scr-down'); roTrack(); }
+  }
+  function roGo(k){
+    roSecMenu(false);
+    const pg = document.getElementById('reorderPage'), e = document.getElementById('ro-' + k); if (!pg || !e) return;
+    const top = pg.scrollTop + e.getBoundingClientRect().top - pg.getBoundingClientRect().top - 118;
+    pg.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+  function roSecMenu(force){
+    const m = document.getElementById('roSecM'), sc = document.getElementById('roScrim'), b = document.getElementById('roDd'); if (!m || !sc || !b) return;
+    const on = (typeof force === 'boolean') ? force : !m.classList.contains('on');
+    if (on) { roMenu(false); const cur = roCur(); m.innerHTML = roSecs().map(function(x){ const sel = x.k === cur; return '<button type="button" role="menuitem" class="' + (sel ? 'on' : '') + '" onclick="roGo(\'' + x.k + '\')"><span>' + escapeHTML(roName(x.k)) + '</span>' + (sel ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join(''); }
+    m.classList.toggle('on', on); sc.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  function roCur(){
+    const pg = document.getElementById('reorderPage'); if (!pg) return '';
+    if (!pg.offsetHeight) return (roSecs()[0] || {}).k || '';
+    const pt = pg.getBoundingClientRect().top; let cur = '';
+    roSecs().forEach(function(x){ if (x.el.getBoundingClientRect().top - pt <= 130) cur = x.k; });
+    return cur || (roSecs()[0] || {}).k || '';
+  }
+  function roTrack(){
+    const cur = roCur(), chips = document.querySelectorAll('#roStrip .ro-chip');
+    for (let i = 0; i < chips.length; i++) { const on = chips[i].getAttribute('data-k') === cur; chips[i].classList.toggle('on', on); if (on && chips[i].scrollIntoView && false) chips[i].scrollIntoView(); }
+    const t = document.getElementById('roDdT'); if (t) t.textContent = cur ? roName(cur) : 'All sections';
+    const on = document.querySelector('#roStrip .ro-chip.on'), st = document.getElementById('roStrip');
+    if (on && st && st.scrollWidth > st.clientWidth) st.scrollLeft = on.offsetLeft - (st.clientWidth - on.offsetWidth) / 2;
+  }
+  (function(){
+    const pg = document.getElementById('reorderPage'); let last = 0;
+    pg.addEventListener('scroll', function(){
+      const y = pg.scrollTop, d = y - last;
+      roTrack();
+      if (y < 60) { pg.classList.remove('scr-down'); last = y; return; }
+      if (Math.abs(d) < 10) return;
+      pg.classList.toggle('scr-down', d > 0); last = y;
+      if (d > 0) roSecMenu(false);
+    }, { passive: true });
+  })();
   function roPick(k){ roSort = k; try { window.localStorage.setItem(ROSORT_KEY, k); } catch (e) {} roMenu(false); renderReorder(); const pg = document.getElementById('reorderPage'); if (pg) pg.scrollTop = 0; }
   function roManage(){ afterSubFn = function(){ openSub('fav'); favTab('lists'); }; closeSub(); }
   function roQty(i, d){
@@ -3730,8 +3801,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const empty = document.getElementById('roEmpty'), note = document.getElementById('roNote'), et = document.getElementById('roEmptyT');
     const order = [roSort].concat(ROSORTS.map(function(x){ return x[0]; }).filter(function(k){ return k !== roSort; }));
     const label = (ROSORTS.filter(function(x){ return x[0] === roSort; })[0] || ROSORTS[0])[1];
-    const ft = document.getElementById('roFabT'); if (ft) ft.textContent = label + ' first';
-    const html = order.map(roBlock).join('');
+    const ft = document.getElementById('roFabT'); if (ft) ft.textContent = 'Sort';
+    const html = order.map(function(k){ const h = roBlock(k); return h ? h.replace('<section class="ro-sec">', '<section class="ro-sec" data-k="' + k + '" id="ro-' + k + '">') : ''; }).join('');
     const has = orderHist.length > 0 || later.length > 0 || lists.some(function(l){ return l.items.length; });
     g.innerHTML = html;
     note.textContent = 'Showing ' + label + ' first. Tap + to add an item to your cart.';
@@ -3739,6 +3810,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     et.textContent = 'Your earlier orders and lists will show here, saved only on your phone.';
     empty.style.display = has ? 'none' : 'block';
     try { shopSync(); } catch (e) {}
+    roStrip();
   }
   function renderFreq(){
     renderReorder();
