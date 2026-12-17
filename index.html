@@ -190,37 +190,6 @@
   .cg-tile.on{ color:var(--teal-deep); }
   .cg-n{ font-weight:500; color:#5F7878; font-size:calc(10.5px*var(--ts,1)); }
   .cg-sec{ font-family:'Poppins',sans-serif; font-size:calc(15px*var(--ts,1)); font-weight:700; margin:4px 2px 12px; }
-  @media (max-width: 699px){
-    #tabsBar{ position:fixed; top:var(--hdr-h,0px); bottom:var(--bn-h,0px); right:0; left:auto; width:70px; z-index:30; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; border-bottom:none; border-left:1px solid rgba(11,35,35,0.1); box-shadow:-3px 0 8px -5px rgba(11,35,35,0.25); }
-    #tabsBar::-webkit-scrollbar{ display:none; }
-    html[data-hand="left"] #tabsBar{ right:auto; left:0; border-left:none; border-right:1px solid rgba(11,35,35,0.1); box-shadow:3px 0 8px -5px rgba(11,35,35,0.25); }
-    #tabsBar .subtabs{ max-width:none; white-space:normal; overflow:visible; padding:8px 3px 12px; border-top:none; text-align:center; }
-    #tabsBar .chip{ display:flex; width:100%; min-width:0; margin:0 0 8px; padding:3px 1px; border-bottom:none; border-radius:10px; font-size:calc(9.5px*var(--ts,1)); white-space:normal; word-break:break-word; }
-    #tabsBar .chip:last-child{ margin-right:0; }
-    #tabsBar .chip .ci{ width:44px; height:44px; }
-    #tabsBar .chip.on{ background:rgba(15,139,141,0.12); }
-    #shop{ padding-right:76px; }
-    html[data-hand="left"] #shop{ padding-right:0; padding-left:76px; }
-    #tabsBar .allchip{ position:-webkit-sticky; position:sticky; top:auto; bottom:0; z-index:3; background:var(--white); border-radius:12px 12px 0 0; box-shadow:0 -4px 6px -5px rgba(11,35,35,0.35); }
-    .cat-more{ display:none; }
-    #tabsBar .allchip{ flex-direction:column; align-items:center; }
-    #tabsBar .allchip .ca{ display:flex; align-items:center; justify-content:center; width:34px; height:20px; margin:2px auto 0; border:1.5px solid var(--teal-deep); border-radius:999px; color:var(--teal-deep); }
-    #tabsBar .allchip .ca svg{ width:13px; height:13px; }
-    html[data-hand="right"] #tabsBar .allchip .ca svg{ transform:scaleX(-1); }
-    #tabsBar{ padding-bottom:64px; }
-    #tabsBar .cat-more{ display:block; position:sticky; bottom:68px; height:0; z-index:3; pointer-events:none; transition:opacity .2s ease; }
-    #tabsBar .cat-more::before{ content:''; position:absolute; left:0; right:0; bottom:0; height:30px; background:linear-gradient(rgba(255,255,255,0), var(--white)); }
-    #tabsBar .cat-more i{ position:absolute; left:50%; bottom:2px; width:22px; height:22px; margin-left:-11px; border-radius:50%; background:var(--teal-deep); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 5px rgba(11,35,35,0.35); animation:catBob 1.4s ease-in-out infinite; }
-    #tabsBar .cat-more i svg{ width:14px; height:14px; }
-    #tabsBar .cat-more.off{ opacity:0; }
-    @keyframes catBob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(3px); } }
-    @media (prefers-reduced-motion: reduce){ #tabsBar .cat-more i{ animation:none; } }
-    #tabsBar{ transition:transform .2s ease; }
-    body.cat-hide #tabsBar{ transform:translateX(56px); }
-    html[data-hand="left"] body.cat-hide #tabsBar{ transform:translateX(-56px); }
-    body.cat-hide #shop{ padding-right:16px; } html[data-hand="left"] body.cat-hide #shop{ padding-left:16px; padding-right:0; }
-    body:not(.srch) .fabs{ right:82px; } html[data-hand="left"] body:not(.srch) .fabs{ right:16px; }
-  }
   /* ---- Heart page: side column of tabs (same side as the category column), contents as cards ---- */
   #favPage .lp-body{ display:block; padding:10px 12px 96px; }
   #favContent{ min-width:0; }
@@ -1134,10 +1103,6 @@
   #cfGo{ width:100%; border:none; cursor:pointer; padding:0 12px; }
   #cfCard.cf-call #cfGo{ background:#2563B8; } #cfCard.cf-wa #cfGo{ background:#19874C; } #cfCard.cf-mail #cfGo{ background:#0B5B5D; } #cfCard.cf-rx #cfGo{ background:#C62828; }
   #cfCard.cf-call .pop-ic{ background:#DCEBFA; color:#164277; } #cfCard.cf-wa .pop-ic{ background:#DDF3E4; color:#0F5530; } #cfCard.cf-mail .pop-ic{ background:#E3F3F1; color:#0B5B5D; } #cfCard.cf-rx .pop-ic{ background:#FBE0E0; color:#9B1C1C; }
-  @media (max-width: 699px){
-    #tabsBar .chip.allchip{ margin-bottom:0; padding-bottom:10px; background:var(--white); box-shadow:0 -4px 6px -5px rgba(11,35,35,0.35), 0 8px 0 0 var(--white); }
-    #tabsBar .chip.allchip.on{ background:linear-gradient(rgba(15,139,141,0.12), rgba(15,139,141,0.12)), var(--white); }
-  }
   /* ---- My lists (Dec 12): name with Edit beside it, items in one sideways-scrolling row ---- */
   .lists-head .lh-l{ display:flex; align-items:center; min-width:0; }
   .list-card .lc-row .lc-name{ flex:1 1 auto; }
@@ -1163,6 +1128,45 @@
   .od-it span:last-child{ flex:0 0 auto; color:#4F6868; font-weight:600; }
   .od-act{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
   .od-act a.le-sec{ display:block; text-align:center; text-decoration:none; margin:0; }
+  /* ---- Category strip at the bottom (phones, Dec 18): sits above the bottom bar; hides on scroll down, returns on scroll up; swipe up on it opens All categories ---- */
+  .cat-grab{ display:none; }
+  @media (max-width: 699px){
+    #tabsBar{ position:fixed; top:auto; bottom:var(--bn-h,0px); left:0; right:0; width:auto; z-index:30; overflow:hidden; border-bottom:none; border-top:1px solid rgba(11,35,35,0.1); box-shadow:0 -3px 8px -5px rgba(11,35,35,0.25); touch-action:pan-x; transition:transform .26s ease, box-shadow .26s ease; will-change:transform; }
+    body.cat-hide #tabsBar{ transform:translateY(100%); box-shadow:none; }
+    .cat-grab{ display:block; width:100%; height:18px; margin:0; padding:0; border:none; background:none; cursor:pointer; }
+    .cat-grab span{ display:block; width:38px; height:4px; margin:8px auto 0; border-radius:4px; background:#B4C8C8; animation:catNudge 2.4s ease-in-out infinite; }
+    @keyframes catNudge{ 0%,70%,100%{ transform:translateY(0); } 80%{ transform:translateY(-3px); } 90%{ transform:translateY(0); } }
+    #tabsBar .subtabs{ max-width:none; margin:0; overflow-x:auto; overflow-y:hidden; white-space:nowrap; padding:0 8px 6px; border-top:none; text-align:center; overscroll-behavior-x:contain; touch-action:pan-x; }
+    #tabsBar .subtabs.on{ display:flex; align-items:flex-start; }
+    #tabsBar .chip{ flex:0 0 auto; width:68px; min-width:0; margin:0 2px; padding:2px 1px; border-bottom:none; border-radius:10px; font-size:calc(9.5px*var(--ts,1)); white-space:normal; word-break:break-word; }
+    #tabsBar .chip:last-child{ margin-right:2px; }
+    #tabsBar .chip .ci{ width:44px; height:44px; }
+    #tabsBar .chip.on{ background:rgba(15,139,141,0.12); }
+    .gridbar{ bottom:calc(var(--bn-h,0px) + var(--strip-h,0px) + 14px); transition:bottom .26s ease; }
+    body.cat-hide .gridbar{ bottom:calc(var(--bn-h,0px) + 14px); }
+    #shop{ padding-bottom:calc(var(--strip-h,0px) + 70px); }
+    body:not(.srch) .fabs{ bottom:calc(var(--bn-h,0px) + var(--strip-h,0px) + 16px); transition:bottom .26s ease; }
+    body:not(.srch).cat-hide .fabs{ bottom:calc(var(--bn-h,0px) + 16px); }
+  }
+  /* All categories panel slides up from the bottom and slides back down */
+  #catsPage.on{ animation:catUp .34s cubic-bezier(.2,.8,.2,1) both; }
+  #catsPage.out{ display:block; animation:catDown .22s ease-in both; pointer-events:none; }
+  @keyframes catUp{ from{ transform:translateY(100%); } to{ transform:none; } }
+  @keyframes catDown{ from{ transform:none; } to{ transform:translateY(100%); } }
+  #catsPage.on .cg-tile{ animation:cgIn .32s ease both; }
+  @keyframes cgIn{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+  #catsPage.on .cg-tile:nth-child(1){ animation-delay:0.08s; }
+  #catsPage.on .cg-tile:nth-child(2){ animation-delay:0.11s; }
+  #catsPage.on .cg-tile:nth-child(3){ animation-delay:0.15s; }
+  #catsPage.on .cg-tile:nth-child(4){ animation-delay:0.18s; }
+  #catsPage.on .cg-tile:nth-child(5){ animation-delay:0.22s; }
+  #catsPage.on .cg-tile:nth-child(6){ animation-delay:0.25s; }
+  #catsPage.on .cg-tile:nth-child(7){ animation-delay:0.29s; }
+  #catsPage.on .cg-tile:nth-child(8){ animation-delay:0.32s; }
+  #catsPage.on .cg-tile:nth-child(9){ animation-delay:0.36s; }
+  #catsPage.on .cg-tile:nth-child(10){ animation-delay:0.39s; }
+  #catsPage.on .cg-tile:nth-child(11){ animation-delay:0.42s; }
+  @media (prefers-reduced-motion: reduce){ #catsPage.on, #catsPage.out, #catsPage.on .cg-tile, .cat-grab span, #tabsBar, .gridbar, .fabs{ animation:none !important; transition:none !important; } }
 </style>
 <script>
 (function(){ try { var t = window.localStorage.getItem('huda_textsize_v1'); var m = { large: 1.15, xlarge: 1.3 }; if (m[t]) document.documentElement.style.setProperty('--ts', m[t]); } catch (e) {} })();
@@ -1252,8 +1256,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 </div>
 
 <div class="tabs" id="tabsBar">
+  <button type="button" class="cat-grab" onclick="openSub('cats')" aria-label="All categories: swipe up or tap"><span></span></button>
   <div class="subtabs" id="subTabs" role="group" aria-label="Categories"></div>
-  <div class="cat-more" id="catMore" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></i></div>
 </div>
 <div class="srt-ov" id="tcOv" onclick="closeTc()" aria-hidden="true">
   <div class="srt-sheet" role="dialog" aria-modal="true" aria-label="Terms and conditions" onclick="event.stopPropagation()" style="max-height:80vh;overflow-y:auto">
@@ -3236,7 +3240,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         + (c[0] ? '' : '<span class="ca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>') + '</button>';
     }).join('');
     const on = sub.querySelector('.chip.on'), tb = document.getElementById('tabsBar');
-    if (on) { if (sideCat()) tb.scrollTop = on.offsetTop - (tb.clientHeight - on.offsetHeight) / 2; else sub.scrollLeft = on.offsetLeft - (sub.clientWidth - on.offsetWidth) / 2; }
+    if (on) sub.scrollLeft = on.offsetLeft - (sub.clientWidth - on.offsetWidth) / 2;
     syncSubTabs();
     const freq = shopProducts.filter(p => p.freq);
     document.getElementById('freqWrap').style.display = freq.length ? 'block' : 'none';
@@ -3531,7 +3535,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (id === 'notif') { ntSetFresh(); ntTab('updates'); ntRender(); markNotifSeen(); }
     if (id === 'profile') renderProfile();
     if (id === 'cats') renderCatsPage();
-    const pg = document.getElementById(id + 'Page'); pg.classList.add('on'); pg.setAttribute('aria-hidden', 'false');
+    const pg = document.getElementById(id + 'Page'); pg.classList.remove('out'); pg.classList.add('on'); pg.setAttribute('aria-hidden', 'false');
     setBackground(true); pg.scrollTop = 0;
     try { history.pushState({ hudaSub: 1 }, ''); } catch (e) {}
     pg.querySelector('.lp-back').focus();
@@ -3540,6 +3544,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!subOpen) return;
     const pg = document.getElementById(subOpen + 'Page'), wasSub = subOpen; subOpen = null; subClosing = false;
     pg.classList.remove('on'); pg.setAttribute('aria-hidden', 'true'); setBackground(false);
+    if (wasSub === 'cats') { pg.classList.add('out'); setTimeout(function(){ pg.classList.remove('out'); }, 230); }
     if (subFocus && subFocus.focus) subFocus.focus();
     if (afterSubFn) { const f = afterSubFn; afterSubFn = null; setTimeout(f, 0); }
     else if (pfBack && wasSub !== 'profile') { pfBack = false; setTimeout(function(){ openSub('profile'); }, 0); }
@@ -4378,35 +4383,34 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function catPick(name){ afterSubFn = function(){ setShopCat(name); }; closeSub(); }
   if (window.matchMedia) { const mq = window.matchMedia('(max-width: 699px)'); const rb = function(){ if (typeof renderShop === 'function') renderShop(); }; if (mq.addEventListener) mq.addEventListener('change', rb); }
   function catAllTap(){ if (sideCat()) { openSub('cats'); } else setShopCat(''); }
-  (function(){   // column: swipe toward the screen centre opens All categories (or brings the column back); swipe toward its edge hides it
+  (function(){   // strip: swipe up on it opens All categories (with a slide-up animation)
     const b = document.getElementById('tabsBar'); let x0 = 0, y0 = 0;
     b.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     b.addEventListener('touchend', function(e){
       if (!sideCat()) return;
       const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
-      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      const toEdge = getHand() === 'left' ? dx < 0 : dx > 0, hid = document.body.classList.contains('cat-hide');
-      if (toEdge) document.body.classList.add('cat-hide');
-      else if (hid) document.body.classList.remove('cat-hide');
-      else openSub('cats');
+      if (dy < -28 && Math.abs(dy) > Math.abs(dx) * 1.2) openSub('cats');
     }, { passive: true });
-    b.addEventListener('click', function(e){ if (document.body.classList.contains('cat-hide')) { document.body.classList.remove('cat-hide'); e.stopPropagation(); e.preventDefault(); } }, true);
+    // the strip hides while the list scrolls down and comes back when it scrolls up
+    let last = window.pageYOffset || 0;
+    window.addEventListener('scroll', function(){
+      if (!sideCat()) return;
+      const y = window.pageYOffset || document.documentElement.scrollTop || 0, d = y - last;
+      if (y < 60) { document.body.classList.remove('cat-hide'); last = y; return; }
+      if (Math.abs(d) < 10) return;
+      document.body.classList.toggle('cat-hide', d > 0); last = y;
+    }, { passive: true });
     // swiping right on the product area opens the Quick order page
     const sh = document.getElementById('shop'); let sx = 0, sy = 0;
     sh.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
     sh.addEventListener('touchend', function(e){ const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (sideCat() && dx > 90 && dx > Math.abs(dy) * 2.2) openSub('reorder'); }, { passive: true });
   })();
-  (function(){   // scroll hint at the bottom of the category column: shows while there is more below, hides at the end
-    const b = document.getElementById('tabsBar'), mo = document.getElementById('catMore');
-    function upd(){
-      const a = b.querySelector('.allchip');
-      b.style.setProperty('--allh', a ? (a.offsetHeight + 2) + 'px' : '10px');
-      const more = sideCat() && (b.scrollHeight - b.clientHeight > 6) && (b.scrollTop + b.clientHeight < b.scrollHeight - 6);
-      mo.classList.toggle('off', !more);
-    }
-    b.addEventListener('scroll', upd, { passive: true });
+  (function(){   // keep --strip-h equal to the strip's height so the floating buttons and the list clear it
+    const b = document.getElementById('tabsBar');
+    function upd(){ const h = (sideCat() && b.style.display !== 'none' && !document.body.classList.contains('srch')) ? b.offsetHeight : 0; document.documentElement.style.setProperty('--strip-h', h + 'px'); }
+    if (window.ResizeObserver) new ResizeObserver(upd).observe(b);
     window.addEventListener('resize', upd);
-    if (window.MutationObserver) new MutationObserver(function(){ setTimeout(upd, 0); }).observe(document.getElementById('subTabs'), { childList: true });
+    if (window.MutationObserver) { new MutationObserver(upd).observe(document.body, { attributes: true, attributeFilter: ['class'] }); new MutationObserver(function(){ setTimeout(upd, 0); }).observe(document.getElementById('subTabs'), { childList: true }); }
     setTimeout(upd, 300); setTimeout(upd, 1500);
   })();
   // Hand: right (column on the right edge) or left. Saved in huda_hand_v1.
