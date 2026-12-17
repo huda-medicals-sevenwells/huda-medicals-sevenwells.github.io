@@ -3,6 +3,7 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 17: Removed the i button on the home page. Tapping the category button or Sort a second time now closes its list. The hand button in My profile is now a brain icon (left or right half shaded) and swaps more than the category column: the floating Sort/category buttons, the Quick order button and (right hand) the bottom bar order. Fix: the floating Sort/category buttons no longer show on top of other pages (profile, cart, search). Tested at 390 px, both hands.
 - Dec 17: Home page: the "All items (n)" heading, i and Sort buttons moved from the top to floating buttons above the bottom bar (Sort left, category name right, same style as the Quick order button); pop-ups open upwards. Send pop-up: Upload file button is now yellow (dark text so it stays readable). Tested at 390 and 1280 px.
 - Dec 17: Quick order: new Buy later group (same cards; + adds to cart, minus removes it from Buy later) and it is in the floating menu. "For you" is now called Suggested and also uses what the customer searched for (plus last order, lists, frequent items, Buy later, season). Tested in Chromium.
 - Dec 17: Home and Categories are now ONE bottom button, icon only. House icon on other pages (tap = home); grid icon at the home page (tap = All categories page). The All circle and arrow are gone from the phone category column; the categories page has a new "All items" tile first. Desktop keeps the All chip. Tested at 390 and 1280 px.

@@ -666,8 +666,14 @@
   .gridbar > *{ pointer-events:auto; }
   .gridbar .gsort{ order:-1; margin:0; height:38px; padding:0 14px; box-shadow:0 8px 18px -6px rgba(11,35,35,0.4); }
   .gridbar .ibtn{ order:0; margin:0 0 0 8px; width:34px; height:34px; margin-bottom:2px; box-shadow:0 8px 18px -6px rgba(11,35,35,0.4); }
-  .gridbar h3{ order:1; margin-left:auto; height:38px; box-sizing:border-box; padding:0 14px !important; border-radius:999px; background:var(--teal-deep); color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); box-shadow:0 8px 18px -6px rgba(11,35,35,0.5); }
+  .gridbar h3{ order:1; height:38px; box-sizing:border-box; padding:0 14px !important; border-radius:999px; background:var(--teal-deep); color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); box-shadow:0 8px 18px -6px rgba(11,35,35,0.5); }
   .shop{ padding-bottom:64px; }
+  .gridbar{ justify-content:flex-end; gap:8px; }
+  body.pg-open .gridbar, body.srch .gridbar{ display:none; }
+  html[data-hand="left"] .gridbar{ flex-direction:row-reverse; }
+  html[data-hand="left"] .ro-fab{ right:auto; left:14px; }
+  html[data-hand="left"] .ro-menu{ right:auto; left:14px; }
+  html[data-hand="right"] .navrow{ flex-direction:row-reverse; }
   .gsort{ margin-left:10px; display:inline-flex; align-items:center; gap:5px; border:1.5px solid var(--teal-deep); background:var(--white); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); padding:5px 11px; border-radius:999px; cursor:pointer; }
   .nav-btn span.nav-em{ display:block; }
   .nav-em{ font-size:calc(20px*var(--ts,1)); line-height:1; display:block; height:24px; }
@@ -1282,8 +1288,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="wrap">
   <section class="tabpanel on" id="panel-cat" role="region" aria-label="Categories and popular items">
   <div class="shop" id="shop">
-    <div class="gridbar" id="gridBar"><h3 id="gridTitle" role="button" tabindex="0" aria-haspopup="dialog" onclick="openCats(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCats(this);}">All items</h3><button type="button" class="ibtn" id="qaInfoBtn" aria-expanded="false" aria-controls="qaInfo" aria-label="About quick add" onclick="toggleQa()">i</button><button type="button" class="gsort" id="gridSort" aria-haspopup="dialog" onclick="openSortPop(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Sort</button></div>
-    <p class="shop-sub" id="qaInfo">Tap Add to put an item on your request list. We'll check availability and confirm your total bill on WhatsApp. Prices shown are our special prices.</p>
+    <div class="gridbar" id="gridBar"><h3 id="gridTitle" role="button" tabindex="0" aria-haspopup="dialog" onclick="openCats(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCats(this);}">All items</h3><button type="button" class="gsort" id="gridSort" aria-haspopup="dialog" onclick="openSortPop(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Sort</button></div>
+    
     <div class="pgrid" id="shopGrid"></div>
   </div>
   </section>
@@ -2559,6 +2565,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
   // open / close; the phone's Back button closes the page instead of leaving the site
   function setBackground(on){
+    document.body.classList.toggle('pg-open', !!on);
     Array.prototype.forEach.call(document.body.children, function(el){
       if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'ordersPage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'cfOv' || el.id === 'listSheet' || el.id === 'hrtSheet' || el.id === 'wlSheet' || el.id === 'ptSheet' || el.id === 'peSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
       if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
@@ -3021,7 +3028,12 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function setBn(){ const b = document.getElementById('botNav'); if (!b) return; document.documentElement.style.setProperty('--bn-h', (b.classList.contains('hide') ? 0 : b.offsetHeight) + 'px'); }
   window.addEventListener('resize', setBn);
   if (window.ResizeObserver) new ResizeObserver(setBn).observe(document.getElementById('botNav'));
+  let cpKind = '', cpShut = '', cpShutAt = 0;
+  function cpJustShut(k){ return cpShut === k && Date.now() - cpShutAt < 500; }
   function openCats(el){
+    if (cpJustShut('cats')) { cpShut = ''; return; }
+    if (document.getElementById('cpOv').classList.contains('on') && cpKind === 'cats') { closeCats(); return; }
+    cpKind = 'cats';
     const items = [['', ICON_ALL]].concat(SHOP_CATS);
     document.getElementById('cpBox').innerHTML = items.map(function(c){
       const on = shopCat === c[0], n = c[0] ? shopProducts.filter(function(p){ return p.cat === c[0]; }).length : shopProducts.length;
@@ -3035,6 +3047,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function openReorder(){ openSub('reorder'); return;
     openSub('fav'); setTimeout(function(){ const t = document.getElementById('lastOrderCard'); const pg = document.getElementById('favPage'); if (t && pg) pg.scrollTop = 0; }, 60); }
   function openSortPop(el){
+    if (cpJustShut('sort')) { cpShut = ''; return; }
+    if (document.getElementById('cpOv').classList.contains('on') && cpKind === 'sort') { closeCats(); return; }
+    cpKind = 'sort';
     const box = document.getElementById('cpBox');
     box.innerHTML = SORTS.map(function(x){ const on = x[0] === shopSort; return '<button type="button" class="srt-opt' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" onclick="pickSort(\'' + x[0] + '\')"><span>' + x[1] + '</span>' + (on ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join('');
     box.setAttribute('aria-label', 'Sort by'); box.classList.add('up'); box.style.maxHeight = '';
@@ -3047,7 +3062,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   (function(){ const o = document.getElementById('cpOv'); if (!o) return;
     ['touchmove', 'wheel', 'pointerdown'].forEach(function(t){ o.addEventListener(t, function(e){ if (e.target === o || t !== 'pointerdown') { if (!e.target.closest || !e.target.closest('.cp-box') || t !== 'touchmove') closeCats(); } }, { passive: true }); });
     window.addEventListener('scroll', function(){ if (o.classList.contains('on')) closeCats(); }, { passive: true }); })();
-  function closeCats(){ const o = document.getElementById('cpOv'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
+  function closeCats(){ if (cpKind) { cpShut = cpKind; cpShutAt = Date.now(); } cpKind = ''; const o = document.getElementById('cpOv'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
   function pickCat(el){ closeCats(); document.body.classList.remove('srch'); setShopCat(el.getAttribute('data-c') || ''); }
   // ---- Huda Medicals drop-down (from the name in the top bar) and the bell dot (shows until the offers page has been opened; bump NOTIF_VER for new offers) ----
   function wmSet(on){
@@ -4402,13 +4417,14 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.documentElement.setAttribute('data-hand', h);
     const b = document.getElementById('hdBtn');
     if (b) {
-      b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="' + (h === 'left' ? 'M9 4v16' : 'M15 4v16') + '"/></svg>';
-      const n = h === 'left' ? 'Left side: categories on the left' : 'Right side: categories on the right';
+      const L = 'M12 4.6C10.9 3.5 9.1 3.6 8 4.7 6.7 4.6 5.5 5.7 5.5 7c-1.2.6-1.8 1.8-1.5 3-.8.9-.8 2.3 0 3.2-.3 1.3.4 2.5 1.6 3 .2 1.3 1.3 2.2 2.6 2.1.9 1 2.4 1.2 3.8.7Z', sq = 'M8.3 9.6c1 0 1.6.7 1.6 1.6M8.6 14.3c1 .2 2-.3 2.5-1.2';
+      b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + L + '" fill="' + (h === 'left' ? 'currentColor' : 'none') + '" fill-opacity="0.35"/><path d="' + L + '" transform="matrix(-1 0 0 1 24 0)" fill="' + (h === 'right' ? 'currentColor' : 'none') + '" fill-opacity="0.35"/><path d="' + sq + '"/><path d="' + sq + '" transform="matrix(-1 0 0 1 24 0)"/></svg>';
+      const n = h === 'left' ? 'Left hand: buttons on the left' : 'Right hand: buttons on the right';
       b.setAttribute('aria-label', n + '. Tap to change.'); b.title = n;
     }
     if (window.syncSubTabs) syncSubTabs();
   }
-  function cycleHand(){ try { window.localStorage.setItem(HAND_KEY, getHand() === 'left' ? 'right' : 'left'); } catch (e) {} applyHand(); gbSoon(); toast(getHand() === 'left' ? 'Categories on the left' : 'Categories on the right'); }
+  function cycleHand(){ try { window.localStorage.setItem(HAND_KEY, getHand() === 'left' ? 'right' : 'left'); } catch (e) {} applyHand(); gbSoon(); toast(getHand() === 'left' ? 'Left hand: buttons on the left' : 'Right hand: buttons on the right'); }
   // Appearance: Light, Dark or Auto (follows the phone). Saved in huda_theme_v1.
   const TH_KEY = 'huda_theme_v1', TH_NAMES = { light: 'Light', dark: 'Dark', auto: 'Auto' };
   const TH_SVG = function(p){ return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
