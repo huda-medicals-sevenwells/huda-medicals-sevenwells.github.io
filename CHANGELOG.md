@@ -3,6 +3,7 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 17: Home page: the "All items (n)" heading, i and Sort buttons moved from the top to floating buttons above the bottom bar (Sort left, category name right, same style as the Quick order button); pop-ups open upwards. Send pop-up: Upload file button is now yellow (dark text so it stays readable). Tested at 390 and 1280 px.
 - Dec 17: Quick order: new Buy later group (same cards; + adds to cart, minus removes it from Buy later) and it is in the floating menu. "For you" is now called Suggested and also uses what the customer searched for (plus last order, lists, frequent items, Buy later, season). Tested in Chromium.
 - Dec 17: Home and Categories are now ONE bottom button, icon only. House icon on other pages (tap = home); grid icon at the home page (tap = All categories page). The All circle and arrow are gone from the phone category column; the categories page has a new "All items" tile first. Desktop keeps the All chip. Tested at 390 and 1280 px.
 - Dec 17: Shop cards with several forms (Dolo, Calpol, Gelusil, Electral, Zincovit): when a form other than the usual one has no photo of its own, the card shows a plain drawing of that form (syrup bottle, drops, powder sachet, tablet strip, tube, capsule, injection, inhaler) with a "Sample picture" tag. To use a real photo, add it to imgs in shop-products.json (e.g. "Syrup 60 ml": "dolo-syrup") and upload images/shop/dolo-syrup.jpg. Code: GEN_ART, genArtFor, shopFormIdx, shopGenArt, class .pform.
