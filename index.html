@@ -977,7 +977,7 @@
   .ro-tabs button{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 2px; border-radius:12px; border:1.5px solid #CFE3E3; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(10px*var(--ts,1)); line-height:1.2; cursor:pointer; }
   .ro-tabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#fff; }
 
-  /* Look and feel pass 1 (Dec 10): Quick order tabs use the same icon-in-circle look as the cart tabs; one primary and one secondary button style */
+  /* Look and feel pass 1 (Dec 10): Insta order tabs use the same icon-in-circle look as the cart tabs; one primary and one secondary button style */
   .ro-tabs button{ border-color:#D5E5E5; background:var(--paper); padding:6px 2px 5px; }
   .ro-tabs button[data-t="last"] .ct-ic{ background:#FDEBC8; color:#8A5600; }
   .ro-tabs button[data-t="lists"] .ct-ic{ background:#E1ECFB; color:#1F55A8; }
@@ -1174,7 +1174,7 @@
   body.scr-down .gridbar > h3{ opacity:1; pointer-events:auto; transform:none; }
   body.wm-on .gridbar{ visibility:hidden; }
   #shop{ padding-top:52px; }
-  /* ---- Dec 18: Quick order page: Sort top right, section drop-down top left (scroll down only), section strip above the bottom bar ---- */
+  /* ---- Dec 18: Insta order page: Sort top right, section drop-down top left (scroll down only), section strip above the bottom bar ---- */
   #reorderPage{ --rt:70px; }
   .ro-fab, html[data-hand="left"] .ro-fab{ top:var(--rt); bottom:auto; right:14px; left:auto; }
   .ro-menu, html[data-hand="left"] .ro-menu{ top:calc(var(--rt) + 46px); bottom:auto; right:14px; left:auto; max-height:calc(100vh - var(--rt) - var(--bn-h,0px) - 70px); overflow-y:auto; }
@@ -1190,7 +1190,7 @@
   .ro-chip.on{ background:rgba(15,139,141,0.12); color:var(--teal-deep); }
   .ro-chip.on .ci{ box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); }
   @media (prefers-reduced-motion: reduce){ .ro-dd, .ro-strip{ transition:none; } }
-  /* ---- Dec 18 (2): Quick order bar in the cart's style; home strip smaller ---- */
+  /* ---- Dec 18 (2): Insta order bar in the cart's style; home strip smaller ---- */
   .ro-dd{ display:none !important; }
   .ro-strip{ gap:6px; padding:6px 10px 5px; }
   .ro-chip{ flex:1 1 0; min-width:68px; margin:0; padding:6px 2px 5px; gap:3px; border-radius:12px; border:1.5px solid #D5E5E5; background:var(--paper); color:#0B5B5D; font-size:calc(11px*var(--ts,1)); white-space:nowrap; }
@@ -1207,6 +1207,23 @@
     #tabsBar .chip{ width:58px; margin:0 1px; padding:1px; gap:2px; font-size:calc(9px*var(--ts,1)); }
     #tabsBar .chip .ci{ width:36px; height:36px; margin:3px 3px 1px; box-shadow:0 0 0 1.5px var(--white), 0 0 0 3.5px #E4A12B; }
     #tabsBar .chip.on .ci{ box-shadow:0 0 0 1.5px var(--white), 0 0 0 3.5px var(--teal-deep); }
+  }
+  /* ---- Dec 18 (3): small bouncing arrow above the home category strip ---- */
+  @media (max-width: 699px){
+    .cat-grab{ height:22px; }
+    .cat-grab span{ width:9px; height:9px; margin:11px auto 0; border-radius:0; background:none; border-left:3px solid var(--teal-deep); border-top:3px solid var(--teal-deep); border-bottom:none; border-right:none; transform:rotate(45deg); animation:catBounce 1.1s ease-in-out infinite; }
+    @keyframes catBounce{ 0%,100%{ transform:translateY(2px) rotate(45deg); } 50%{ transform:translateY(-4px) rotate(45deg); } }
+  }
+  /* ---- Dec 18 (4): one row at the bottom of the card image: heart, Buy now, + ---- */
+  .pbar{ position:absolute; left:5px; right:5px; bottom:5px; z-index:3; display:flex; align-items:center; gap:4px; pointer-events:none; }
+  .pbar > *{ pointer-events:auto; }
+  .pbar .pheart, .pbar .pplus{ position:static; flex:0 0 auto; }
+  .pbar .pplus{ margin-left:0; }
+  .pbuy{ flex:1 1 0; min-width:0; height:30px; padding:0 4px; border:none; border-radius:9px; background:#E4A12B; color:#0B2323; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(11px*var(--ts,1)); white-space:nowrap; overflow:hidden; cursor:pointer; box-shadow:0 1px 5px rgba(11,35,35,0.25); }
+  .pbuy:active{ transform:scale(0.97); }
+  @media (max-width: 699px){
+    .pbar{ left:4px; right:4px; bottom:4px; gap:3px; }
+    .pbuy{ height:26px; font-size:calc(10px*var(--ts,1)); border-radius:8px; }
   }
 </style>
 <script>
@@ -1377,7 +1394,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="botnav" id="botNav">
   <div class="navrow">
     <button type="button" class="nav-btn home" id="homeBtn" onclick="homeTap()" aria-label="Home"><svg class="hb-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><svg class="hb-cats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></button>
-    <button type="button" class="nav-btn" id="reorderNavBtn" onclick="navGo(openReorder)" aria-haspopup="dialog" aria-label="Quick order: my ordered items and lists"><i class="fav-dot" id="favDot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h8l-1 8 10-12h-8z"/></svg><span>Quick order</span></button>
+    <button type="button" class="nav-btn" id="reorderNavBtn" onclick="navGo(openReorder)" aria-haspopup="dialog" aria-label="Insta order: my ordered items and lists"><i class="fav-dot" id="favDot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.7" fill="currentColor"/></svg><span>Insta order</span></button>
     <button type="button" class="nav-btn" id="sendBtn" onclick="navGo(openContact)" aria-label="Contact the shop: call, message, email, location, upload a file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Send</span></button>
     <button type="button" class="nav-btn" id="searchNavBtn" onclick="navGo(focusSearch)" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
     <button type="button" class="nav-btn" id="profNavBtn" onclick="navGo(function(){ openSub('profile'); })" aria-label="My profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profile</span></button>
@@ -1426,8 +1443,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">All categories</h2></div>
   <div class="lp-body"><div class="cg-sec">Shop by category</div><div class="cg-grid" id="catsGrid"></div></div>
 </div>
-<div class="locpage" id="reorderPage" role="dialog" aria-modal="true" aria-label="Quick order: items you ordered before" aria-hidden="true">
-  <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Quick order</h2></div>
+<div class="locpage" id="reorderPage" role="dialog" aria-modal="true" aria-label="Insta order: items you ordered before" aria-hidden="true">
+  <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Insta order</h2></div>
   <div class="lp-body"><p class="freq-note" id="roNote"></p><div id="reorderGrid"></div><div class="add-card" id="roEmpty" style="display:none"><p class="empty-note" id="roEmptyT">Your earlier orders will show here, saved only on your phone.</p></div></div>
   <div id="roScrim" onclick="roMenu(false); roSecMenu(false)"></div>
   <div class="ro-strip" id="roStrip" role="group" aria-label="Sections"></div>
@@ -2936,9 +2953,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function shopCard(p){
     return '<div class="pcard">'
       + '<div class="pimg"><div class="ph" aria-hidden="true">' + shopEmoji(p.cat) + '</div>'
-      + '<button type="button" class="pheart" data-h="' + escapeHTML(p.id) + '" aria-pressed="false" aria-label="Save ' + escapeHTML(p.name) + ' to my Wishlist" onclick="shopHeart(\'' + escapeHTML(p.id) + '\')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>'
-      + '<button type="button" class="pplus" data-pl="' + escapeHTML(p.id) + '"></button>'
-      + '<img src="images/shop/' + escapeHTML(p.id) + '.jpg" data-id="' + escapeHTML(p.id) + '" alt="' + escapeHTML(p.name) + '" loading="lazy" onerror="shopImgFail(this)"></div>'
+      + '<img src="images/shop/' + escapeHTML(p.id) + '.jpg" data-id="' + escapeHTML(p.id) + '" alt="' + escapeHTML(p.name) + '" loading="lazy" onerror="shopImgFail(this)">'
+      + '<div class="pbar"><button type="button" class="pheart" data-h="' + escapeHTML(p.id) + '" aria-pressed="false" aria-label="Save ' + escapeHTML(p.name) + ' to my Wishlist" onclick="shopHeart(\'' + escapeHTML(p.id) + '\')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>'
+      + '<button type="button" class="pbuy" aria-label="Buy ' + escapeHTML(p.name) + ' now" onclick="shopBuy(\'' + escapeHTML(p.id) + '\')">Buy now</button>'
+      + '<button type="button" class="pplus" data-pl="' + escapeHTML(p.id) + '"></button></div></div>'
       + '<div class="pname" role="button" tabindex="0" onclick="pcompTog(this)" onkeydown="if(event.key===\'Enter\')pcompTog(this)">' + escapeHTML(p.name) + ((p.rx || p._r) ? RX_MARK : '') + '</div>'
       + (p._bill && SP_BY_ID[p._bill] && SP_BY_ID[p._bill].pk ? '<div class="ppack">' + escapeHTML(SP_BY_ID[p._bill].pk) + '</div>' : '')
       + ((p._bill ? (SP_BY_ID[p._bill] || {}).c : p._c) ? '<div class="pcomp">' + escapeHTML(p._bill ? SP_BY_ID[p._bill].c : p._c) + '</div>' : '')
@@ -3346,6 +3364,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         if (it) { pl.className = 'pplus has'; pl.innerHTML = '<i role="button" aria-label="One less" onclick="event.stopPropagation();shopQty(' + q + ',-1)">&minus;</i><b>' + (it.qty || 1) + '</b><i role="button" aria-label="One more" onclick="event.stopPropagation();shopQty(' + q + ',1)">+</i>'; pl.removeAttribute('onclick'); pl.setAttribute('aria-label', 'In your list'); }
         else { pl.className = 'pplus'; pl.textContent = '+'; pl.setAttribute('onclick', 'shopQty(' + q + ',1)'); pl.setAttribute('aria-label', 'Add ' + p.name); }
       }
+      const bb = els[k].closest('.pcard') && els[k].closest('.pcard').querySelector('.pbuy');
+      if (bb) bb.setAttribute('onclick', 'shopBuy(' + q + ')');
       const sc = els[k].querySelector('.psz'), keep = sc ? sc.scrollLeft : 0;
       els[k].innerHTML = h;
       if (p && p.forms) shopGenArt(p, sz, els[k].closest('.pcard') && els[k].closest('.pcard').querySelector('.pimg'));
@@ -3422,7 +3442,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (p._p && isDef) it.p = p._p;
     return it;
   }
-  // Heart on a shop card: saves the shown size to the default Wishlist (the first list on the Quick order page > Lists) and shows a pop-up
+  // Heart on a shop card: saves the shown size to the default Wishlist (the first list on the Insta order page > Lists) and shows a pop-up
   // where the customer can move it to another list or remove it. The heart is red while the item is in any list.
   function listWith(k){ return lists.find(l => l.items.some(x => itemKey(x) === k)); }
   function paintHearts(){
@@ -3535,6 +3555,12 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   // ---- Cart page: the request list lives here; the phone's Back button closes it ----
   let cartOpen = false, cartClosing = false, cartFocus = null;
+  // Buy now: puts the item in the cart (if it is not there yet) and opens the cart
+  function shopBuy(id){
+    const p = shopProducts.find(x => x.id === id); if (!p) return;
+    if (shopFind(id, shopSize(p)) < 0) { shopQty(id, 1); if (genPend) return; }
+    navGo(openCart);
+  }
   function openCart(){
     if (cartOpen || locOpen) return;
     cartFocus = document.activeElement; cartOpen = true;
@@ -3702,7 +3728,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (on) m.innerHTML = ROSORTS.map(function(x){ const sel = x[0] === roSort; return '<button type="button" role="menuitemradio" aria-checked="' + sel + '" class="' + (sel ? 'on' : '') + '" onclick="roPick(\'' + x[0] + '\')"><span>' + x[1] + '</span>' + (sel ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join('');
     m.classList.toggle('on', on); sc.classList.toggle('on', on); f.setAttribute('aria-expanded', on ? 'true' : 'false');
   }
-  // ---- Quick order: section strip (bottom), section drop-down (top left, shown on scroll down), scroll tracking ----
+  // ---- Insta order: section strip (bottom), section drop-down (top left, shown on scroll down), scroll tracking ----
   const RO_IC = { freq: '\uD83D\uDD01', last: '\uD83E\uDDFE', lists: '\uD83D\uDCCB', later: '\uD83D\uDD16', sug: '\u2728' };
   function roSecs(){ return Array.prototype.slice.call(document.querySelectorAll('#reorderGrid .ro-sec[data-k]')).map(function(e){ return { k: e.getAttribute('data-k'), el: e }; }); }
   function roName(k){ const x = ROSORTS.filter(function(y){ return y[0] === k; })[0]; return x ? x[1] : k; }
@@ -3765,8 +3791,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       ? '<button type="button" class="pplus has" aria-label="In your list"><i role="button" aria-label="One less" onclick="event.stopPropagation();' + fn + '(' + i + ',-1)">&minus;</i><b>' + q + '</b><i role="button" aria-label="One more" onclick="event.stopPropagation();' + fn + '(' + i + ',1)">+</i></button>'
       : '<button type="button" class="pplus" aria-label="Add ' + escapeHTML(x.name) + '" onclick="' + fn + '(' + i + ',1)">+</button>';
     const sid = x.shopId ? escapeHTML(x.shopId) : '';
-    return '<div class="pcard"><div class="pimg"><div class="ph" aria-hidden="true">\uD83D\uDC8A</div>' + pl
-      + (sid ? '<img src="images/shop/' + sid + '.jpg" data-id="' + sid + '" alt="' + escapeHTML(x.name) + '" loading="lazy" onerror="shopImgFail(this)">' : '') + '</div>'
+    const by = '<button type="button" class="pbuy" aria-label="Buy ' + escapeHTML(x.name) + ' now" onclick="' + (j >= 0 ? '' : fn + '(' + i + ',1);') + 'navGo(openCart)">Buy now</button>';
+    return '<div class="pcard"><div class="pimg"><div class="ph" aria-hidden="true">\uD83D\uDC8A</div>'
+      + (sid ? '<img src="images/shop/' + sid + '.jpg" data-id="' + sid + '" alt="' + escapeHTML(x.name) + '" loading="lazy" onerror="shopImgFail(this)">' : '') + '<div class="pbar">' + by + pl + '</div></div>'
       + '<div class="pname">' + escapeHTML(x.name) + (x.rx ? RX_MARK : '') + '</div>'
       + (x.pack ? '<div class="ppack">' + escapeHTML(x.pack) + '</div>' : '')
       + '<div class="ppack">' + sub + '</div></div>';
@@ -4020,7 +4047,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       ? '<button type="button" class="pplus has" aria-label="In your list"><i role="button" aria-label="One less" onclick="favQty(' + sq + ',' + i + ',-1)">&minus;</i><b>' + (items[j].qty || 1) + '</b><i role="button" aria-label="One more" onclick="favQty(' + sq + ',' + i + ',1)">+</i></button>'
       : '<button type="button" class="pplus" aria-label="Add ' + escapeHTML(it.name) + '" onclick="favQty(' + sq + ',' + i + ',1)">+</button>';
     return '<div class="pcard"><div class="pimg"><div class="ph" aria-hidden="true">\uD83D\uDC8A</div>'
-      + '<button type="button" class="pminus" aria-label="Remove ' + escapeHTML(it.name) + '" onclick="favRm(' + sq + ',' + i + ')">&minus;</button>' + img + ctl + '</div>'
+      + '<button type="button" class="pminus" aria-label="Remove ' + escapeHTML(it.name) + '" onclick="favRm(' + sq + ',' + i + ')">&minus;</button>' + img + '<div class="pbar"><button type="button" class="pbuy" aria-label="Buy ' + escapeHTML(it.name) + ' now" onclick="' + (j >= 0 ? '' : 'favQty(' + sq + ',' + i + ',1);') + 'navGo(openCart)">Buy now</button>' + ctl + '</div></div>'
       + '<div class="pname">' + escapeHTML(it.name) + (it.rx ? RX_MARK : '') + '</div>'
       + (it.pack ? '<div class="ppack2">' + escapeHTML(it.pack) + '</div>' : '') + '</div>';
   }
@@ -4490,7 +4517,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       if (Math.abs(d) < 10) return;
       document.body.classList.toggle('scr-down', d > 0); if (sideCat()) document.body.classList.toggle('cat-hide', d > 0); last = y;
     }, { passive: true });
-    // swiping right on the product area opens the Quick order page
+    // swiping right on the product area opens the Insta order page
     const sh = document.getElementById('shop'); let sx = 0, sy = 0;
     sh.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
     sh.addEventListener('touchend', function(e){ const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (sideCat() && dx > 90 && dx > Math.abs(dy) * 2.2) openSub('reorder'); }, { passive: true });
