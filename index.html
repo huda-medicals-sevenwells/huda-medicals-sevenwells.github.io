@@ -978,7 +978,7 @@
   .ro-tabs button{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 2px; border-radius:12px; border:1.5px solid #CFE3E3; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(10px*var(--ts,1)); line-height:1.2; cursor:pointer; }
   .ro-tabs button.on{ background:#0B5B5D; border-color:#0B5B5D; color:#fff; }
 
-  /* Look and feel pass 1 (Dec 10): Insta order tabs use the same icon-in-circle look as the cart tabs; one primary and one secondary button style */
+  /* Look and feel pass 1 (Dec 10): Quick order tabs use the same icon-in-circle look as the cart tabs; one primary and one secondary button style */
   .ro-tabs button{ border-color:#D5E5E5; background:var(--paper); padding:6px 2px 5px; }
   .ro-tabs button[data-t="last"] .ct-ic{ background:#FDEBC8; color:#8A5600; }
   .ro-tabs button[data-t="lists"] .ct-ic{ background:#E1ECFB; color:#1F55A8; }
@@ -1133,7 +1133,7 @@
   .cat-grab{ display:none; }
   @media (max-width: 699px){
     #tabsBar{ position:fixed; top:auto; bottom:var(--bn-h,0px); left:0; right:0; width:auto; z-index:30; overflow:hidden; border-bottom:none; border-top:1px solid rgba(11,35,35,0.1); box-shadow:0 -3px 8px -5px rgba(11,35,35,0.25); touch-action:pan-x; transition:transform .26s ease, box-shadow .26s ease; will-change:transform; }
-    body.cat-hide #tabsBar{ transform:translateY(100%); box-shadow:none; }
+    body.cat-hide #tabsBar{ transform:translateY(calc(100% + var(--bn-h,0px))); box-shadow:none; }
     .cat-grab{ display:block; width:100%; height:18px; margin:0; padding:0; border:none; background:none; cursor:pointer; }
     .cat-grab span{ display:block; width:38px; height:4px; margin:8px auto 0; border-radius:4px; background:#B4C8C8; animation:catNudge 2.4s ease-in-out infinite; }
     @keyframes catNudge{ 0%,70%,100%{ transform:translateY(0); } 80%{ transform:translateY(-3px); } 90%{ transform:translateY(0); } }
@@ -1175,7 +1175,7 @@
   body.scr-down .gridbar > h3{ opacity:1; pointer-events:auto; transform:none; }
   body.wm-on .gridbar{ visibility:hidden; }
   #shop{ padding-top:52px; }
-  /* ---- Dec 18: Insta order page: Sort top right, section drop-down top left (scroll down only), section strip above the bottom bar ---- */
+  /* ---- Dec 18: Quick order page: Sort top right, section drop-down top left (scroll down only), section strip above the bottom bar ---- */
   #reorderPage{ --rt:70px; }
   .ro-fab, html[data-hand="left"] .ro-fab{ top:var(--rt); bottom:auto; right:14px; left:auto; }
   .ro-menu, html[data-hand="left"] .ro-menu{ top:calc(var(--rt) + 46px); bottom:auto; right:14px; left:auto; max-height:calc(100vh - var(--rt) - var(--bn-h,0px) - 70px); overflow-y:auto; }
@@ -1191,7 +1191,7 @@
   .ro-chip.on{ background:rgba(15,139,141,0.12); color:var(--teal-deep); }
   .ro-chip.on .ci{ box-shadow:0 0 0 2px var(--white), 0 0 0 4px var(--teal-deep); }
   @media (prefers-reduced-motion: reduce){ .ro-dd, .ro-strip{ transition:none; } }
-  /* ---- Dec 18 (2): Insta order bar in the cart's style; home strip smaller ---- */
+  /* ---- Dec 18 (2): Quick order bar in the cart's style; home strip smaller ---- */
   .ro-dd{ display:none !important; }
   .ro-strip{ gap:6px; padding:6px 10px 5px; }
   .ro-chip{ flex:1 1 0; min-width:68px; margin:0; padding:6px 2px 5px; gap:3px; border-radius:12px; border:1.5px solid #D5E5E5; background:var(--paper); color:#0B5B5D; font-size:calc(11px*var(--ts,1)); white-space:nowrap; }
@@ -1313,6 +1313,62 @@
   .cf-btns{ display:flex; gap:10px; margin-top:14px; }
   .cf-btns .stp-b{ flex:0 0 auto; min-width:90px; }
   .cf-btns .stp-n{ flex:1 1 auto; }
+  /* ---- Dec 18 (7): 3 compact cards per row, new bottom bar, floating buttons, top search bar ---- */
+  .top-srch{ display:none; position:fixed; top:calc(var(--hdr-h,0px) + 8px); left:12px; right:12px; z-index:104; height:40px; align-items:center; gap:2px; padding:0 6px 0 12px; background:var(--white); border:1.5px solid var(--teal-deep); border-radius:999px; box-shadow:0 6px 16px -6px rgba(11,35,35,0.4); transition:top .22s ease; }
+  body.scr-down:not(.srch):not(.pg-open) .top-srch{ display:flex; animation:tsIn .22s ease both; }
+  @keyframes tsIn{ from{ opacity:0; transform:translateY(-8px); } to{ opacity:1; transform:none; } }
+  .ts-main{ flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:8px; height:100%; padding:0; border:none; background:none; color:#5F7878; font-family:'Poppins',sans-serif; font-weight:500; font-size:calc(13px*var(--ts,1)); text-align:left; cursor:pointer; }
+  .ts-main svg{ flex:0 0 auto; color:var(--teal-deep); }
+  .ts-i{ flex:0 0 auto; width:34px; height:34px; padding:0; border:none; border-radius:50%; background:none; color:var(--teal-deep); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .gridbar h3{ opacity:1; pointer-events:auto; transform:none; }
+  body.scr-down:not(.srch) .gridbar{ top:calc(var(--hdr-h,0px) + 56px); }
+  .botnav{ transition:transform .26s ease; }
+  body.cat-hide .botnav{ transform:translateY(100%); }
+  .fab-col{ position:fixed; right:10px; bottom:calc(var(--bn-h,0px) + var(--strip-h,0px) + 12px); z-index:106; display:flex; flex-direction:column; align-items:center; gap:7px; transition:bottom .26s ease; }
+  body.cat-hide .fab-col{ bottom:12px; }
+  body.ro-open .fab-col{ bottom:calc(var(--bn-h,0px) + 72px); }
+  body.srch .fab-col, body.pg-open:not(.ro-open) .fab-col{ display:none; }
+  .fab-t{ width:34px; height:34px; padding:0; border:none; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#FFFFFF; text-decoration:none; cursor:pointer; box-shadow:0 3px 8px rgba(11,35,35,0.3); }
+  .fab-t svg{ width:17px; height:17px; }
+  .fab-call{ background:#2F6FDE; } .fab-wa{ background:#19874C; } .fab-mail{ background:#C9552B; } .fab-up{ background:#7A4FD0; }
+  .fab-cart{ position:relative; width:48px; height:48px; padding:0; border:none; border-radius:50%; background:var(--teal-deep); color:#FFFFFF; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 5px 12px rgba(11,35,35,0.4); }
+  .fab-cart .cart-badge{ border-color:#FFFFFF; top:-4px; right:-4px; }
+  @media (max-width: 699px){
+    .pgrid{ gap:6px; }
+    .pgrid .pcard{ width:calc((100% - 12px) / 3); }
+    .pcard{ padding:4px; border-radius:9px; }
+    .pimg{ margin-bottom:4px; border-radius:7px; }
+    .pname{ font-size:calc(10px*var(--ts,1)); min-height:24px; line-height:1.2; }
+    .pcomp{ display:none; }
+    .psz-l{ font-size:calc(8.5px*var(--ts,1)); margin-bottom:2px; }
+    .psz{ margin:0 -4px 5px 0; gap:3px; }
+    .psz button{ min-width:26px; padding:3px 4px; font-size:calc(9px*var(--ts,1)); border-radius:6px; }
+    .psz button.on{ padding:2px 3px; }
+    .psz .psel{ padding:4px 12px 4px 4px; font-size:calc(9.5px*var(--ts,1)); border-radius:6px; }
+    .pprice{ font-size:calc(9.5px*var(--ts,1)); margin-top:2px; }
+    .pbar{ left:3px; right:3px; bottom:3px; gap:2px; }
+    .pbar .pheart, .pbar .pplus{ min-width:22px; height:22px; }
+    .pbar .pheart{ width:22px; } .pbar .pheart svg{ width:12px; height:12px; }
+    .pbar .pplus{ font-size:calc(15px*var(--ts,1)); } .pbar .pplus.has i{ width:15px; height:20px; font-size:calc(14px*var(--ts,1)); } .pbar .pplus.has b{ min-width:12px; font-size:calc(10px*var(--ts,1)); }
+    .pbuy{ height:22px; padding:0 1px; font-size:calc(8.5px*var(--ts,1)); border-radius:6px; }
+    .pbar:has(.pplus.has) .pbuy{ display:none; }
+    .pbar:has(.pplus.has){ justify-content:space-between; }
+  }
+  /* ---- Dec 18 (8): one Send button opens the four tiny contact buttons ---- */
+  .fab-more{ display:flex; flex-direction:column; align-items:center; gap:7px; max-height:0; opacity:0; overflow:hidden; padding:0 4px; pointer-events:none; transform:translateY(10px); transition:max-height .26s ease, opacity .2s ease, transform .26s ease; }
+  .fab-col.open .fab-more{ max-height:200px; opacity:1; padding:4px; pointer-events:auto; transform:none; }
+  .fab-send{ width:40px; height:40px; padding:0; border-radius:50%; border:2px solid var(--teal-deep); background:var(--white); color:var(--teal-deep); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 3px 8px rgba(11,35,35,0.3); }
+  .fab-col.open .fab-send{ background:var(--teal-deep); color:#FFFFFF; }
+  @media (prefers-reduced-motion: reduce){ .fab-more{ transition:none; } }
+  /* ---- Dec 18 (9): Send + Cart in the middle of the right edge; Send in red and white ---- */
+  .fab-col, body.cat-hide .fab-col, body.ro-open .fab-col{ top:50%; bottom:auto; transform:translateY(-50%); transition:none; }
+  .fab-sw{ position:relative; display:flex; justify-content:center; }
+  .fab-more{ position:absolute; left:50%; bottom:calc(100% + 4px); transform:translate(-50%,10px); }
+  .fab-col.open .fab-more{ transform:translate(-50%,0); }
+  .fab-send{ background:var(--red); border:2px solid #FFFFFF; color:#FFFFFF; box-shadow:0 0 0 1.5px var(--red), 0 4px 10px rgba(11,35,35,0.35); }
+  .fab-col.open .fab-send{ background:#FFFFFF; border-color:var(--red); color:var(--red); }
+  /* ---- Dec 18 (10): Cart button yellow with black icon ---- */
+  .fab-cart{ background:#FFC928; color:#111111; box-shadow:0 5px 12px rgba(11,35,35,0.4), 0 0 0 2px #FFFFFF; }
 </style>
 <script>
 (function(){ try { var t = window.localStorage.getItem('huda_textsize_v1'); var m = { large: 1.15, xlarge: 1.3 }; if (m[t]) document.documentElement.style.setProperty('--ts', m[t]); } catch (e) {} })();
@@ -1382,8 +1438,26 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="hdr-search" id="hdrSearch"></div>
   <div class="hdr-right">
 
-    <button type="button" class="profile-btn cart-top" id="cartBtn" aria-haspopup="dialog" onclick="openCart()" aria-label="Cart, empty"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-badge" id="cartBadge" style="display:none">0</span></button>
+    <button type="button" class="profile-btn" id="hdrProfBtn" onclick="openSub('profile')" aria-haspopup="dialog" aria-label="My profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
   </div>
+</div>
+
+<div class="top-srch" id="topSrch">
+  <button type="button" class="ts-main" onclick="focusSearch()" aria-label="Search products"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search medicines</span></button>
+  <button type="button" class="ts-i" onclick="focusSearch(); startVoice()" aria-label="Search by voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  <button type="button" class="ts-i" onclick="openPhotoChat()" aria-label="Send a photo of a prescription or product"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+</div>
+<div class="fab-col" id="fabCol">
+  <div class="fab-sw">
+  <div class="fab-more" id="fabMore">
+    <a class="fab-t fab-call" href="tel:+919962269992" onclick="return cfAsk('call')" aria-label="Call the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+    <a class="fab-t fab-wa" href="https://wa.me/919962269992?text=Hi%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener" onclick="return cfAsk('wa')" aria-label="Message the shop on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+    <a class="fab-t fab-mail" href="mailto:hudamedicals.sevenwells@gmail.com?subject=Huda%20Medicals%20enquiry" onclick="return cfAsk('mail')" aria-label="Email the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    <button type="button" class="fab-t fab-up" onclick="cfAsk('rx')" aria-label="Upload a file or prescription"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></button>
+  </div>
+  <button type="button" class="fab-send" id="fabSend" onclick="fabToggle()" aria-expanded="false" aria-controls="fabMore" aria-label="Contact the shop: call, message, email, upload"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg></button>
+  </div>
+  <button type="button" class="fab-cart" id="cartBtn" aria-haspopup="dialog" onclick="openCart()" aria-label="Cart, empty"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-badge" id="cartBadge" style="display:none">0</span></button>
 </div>
 
 <div class="wrap" id="searchTop">
@@ -1482,10 +1556,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="botnav" id="botNav">
   <div class="navrow">
     <button type="button" class="nav-btn home" id="homeBtn" onclick="homeTap()" aria-label="Home"><svg class="hb-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><svg class="hb-cats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></button>
-    <button type="button" class="nav-btn" id="reorderNavBtn" onclick="navGo(openReorder)" aria-haspopup="dialog" aria-label="Insta order: my ordered items and lists"><i class="fav-dot" id="favDot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.7" fill="currentColor"/></svg><span>Insta order</span></button>
-    <button type="button" class="nav-btn" id="sendBtn" onclick="navGo(openContact)" aria-label="Contact the shop: call, message, email, location, upload a file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Send</span></button>
+    <button type="button" class="nav-btn" id="lastNavBtn" onclick="navGo(function(){ openRoMode('last'); })" aria-label="Last order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>Last order</span></button>
     <button type="button" class="nav-btn" id="searchNavBtn" onclick="navGo(focusSearch)" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
-    <button type="button" class="nav-btn" id="profNavBtn" onclick="navGo(function(){ openSub('profile'); })" aria-label="My profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profile</span></button>
+    <button type="button" class="nav-btn" id="forNavBtn" onclick="navGo(function(){ openRoMode('foryou'); })" aria-label="For you: frequent items and suggestions"><i class="fav-dot" id="favDot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/><path d="M19 17v4M17 19h4"/></svg><span>For you</span></button>
+    <button type="button" class="nav-btn" id="listNavBtn" onclick="navGo(function(){ openRoMode('lists'); })" aria-label="Lists: my lists and Buy later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Lists</span></button>
   </div>
 </div>
 <div class="srt-ov" id="ctOv" onclick="closeContact()" aria-hidden="true">
@@ -1531,8 +1605,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">All categories</h2></div>
   <div class="lp-body"><div class="cg-sec">Shop by category</div><div class="cg-grid" id="catsGrid"></div></div>
 </div>
-<div class="locpage" id="reorderPage" role="dialog" aria-modal="true" aria-label="Insta order: items you ordered before" aria-hidden="true">
-  <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Insta order</h2></div>
+<div class="locpage" id="reorderPage" role="dialog" aria-modal="true" aria-label="Quick order: items you ordered before" aria-hidden="true">
+  <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title" id="roTitle">For you</h2></div>
   <div class="lp-body"><p class="freq-note" id="roNote"></p><div id="reorderGrid"></div><div class="add-card" id="roEmpty" style="display:none"><p class="empty-note" id="roEmptyT">Your earlier orders will show here, saved only on your phone.</p></div></div>
   <div id="roScrim" onclick="roMenu(false); roSecMenu(false)"></div>
   <div class="ro-strip" id="roStrip" role="group" aria-label="Sections"></div>
@@ -2747,8 +2821,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // open / close; the phone's Back button closes the page instead of leaving the site
   function setBackground(on){
     document.body.classList.toggle('pg-open', !!on);
+    if (on) { document.body.classList.remove('cat-hide', 'scr-down'); try { fabClose(); } catch (e) {} }
     Array.prototype.forEach.call(document.body.children, function(el){
-      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'ordersPage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'cfOv' || el.id === 'cfSheet' || el.id === 'listSheet' || el.id === 'hrtSheet' || el.id === 'wlSheet' || el.id === 'ptSheet' || el.id === 'peSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'ordersPage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'cfOv' || el.id === 'cfSheet' || el.id === 'fabCol' || el.id === 'topSrch' || el.id === 'listSheet' || el.id === 'hrtSheet' || el.id === 'wlSheet' || el.id === 'ptSheet' || el.id === 'peSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
       if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
     });
     document.body.style.overflow = on ? 'hidden' : '';
@@ -3389,6 +3464,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function closeContact(){ const o = document.getElementById('ctOv'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
   function focusSearch(){ document.body.classList.add('srch'); window.scrollTo(0, 0); setTimeout(function(){ try { document.getElementById('prodName').focus(); } catch (e) {} }, 50); }
   function closeSearch(){ document.body.classList.remove('srch'); try { clearSearch(); } catch (e) {} try { document.getElementById('prodName').blur(); } catch (e) {} }
+  // ---- Floating Send button: opens / closes the tiny call, WhatsApp, email and upload buttons ----
+  function fabClose(){ const c = document.getElementById('fabCol'); if (!c || !c.classList.contains('open')) return; c.classList.remove('open'); document.getElementById('fabSend').setAttribute('aria-expanded', 'false'); }
+  function fabToggle(){ const c = document.getElementById('fabCol'), on = !c.classList.contains('open'); c.classList.toggle('open', on); document.getElementById('fabSend').setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  document.addEventListener('click', function(e){ const c = document.getElementById('fabCol'); if (c && c.classList.contains('open') && !c.contains(e.target)) fabClose(); });
+  document.getElementById('fabMore').addEventListener('click', function(e){ if (e.target.closest('.fab-t')) setTimeout(fabClose, 0); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fabClose(); });
+  window.addEventListener('scroll', fabClose, { passive: true });
   // One bottom button: a house on other pages (goes home); a grid at the home page (opens All categories)
   function atHome(){ return !subOpen && !cartOpen && !locOpen && !document.body.classList.contains('srch') && !document.getElementById('prodName').value; }
   function homeTap(){ if (atHome()) openSub('cats'); else navGo(goHome); }
@@ -3396,7 +3478,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const b = document.getElementById('homeBtn'); if (!b) return;
     const c = atHome();
     if (b.classList.contains('cats') !== c) { b.classList.toggle('cats', c); b.setAttribute('aria-label', c ? 'Categories' : 'Home'); }
-    const srch = document.body.classList.contains('srch'), ct = document.getElementById('ctOv'), want = { homeBtn: (c && !(ct && ct.classList.contains('on'))) || (subOpen === 'cats' && !cartOpen), reorderNavBtn: subOpen === 'reorder', sendBtn: !!(ct && ct.classList.contains('on')), searchNavBtn: srch, profNavBtn: subOpen === 'profile' };
+    const srch = document.body.classList.contains('srch'), ct = document.getElementById('ctOv'), want = { homeBtn: (c && !(ct && ct.classList.contains('on'))) || (subOpen === 'cats' && !cartOpen), lastNavBtn: subOpen === 'reorder' && roMode === 'last', forNavBtn: subOpen === 'reorder' && roMode === 'foryou', listNavBtn: subOpen === 'reorder' && roMode === 'lists', searchNavBtn: srch };
     Object.keys(want).forEach(function(id){ const e = document.getElementById(id); if (e && e.classList.contains('sel') !== !!want[id]) { e.classList.toggle('sel', !!want[id]); if (want[id]) e.setAttribute('aria-current', 'page'); else e.removeAttribute('aria-current'); } });
   }
   setInterval(paintHomeBtn, 250);
@@ -3576,7 +3658,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (p._p && isDef) it.p = p._p;
     return it;
   }
-  // Heart on a shop card: saves the shown size to the default Wishlist (the first list on the Insta order page > Lists) and shows a pop-up
+  // Heart on a shop card: saves the shown size to the default Wishlist (the first list on the Quick order page > Lists) and shows a pop-up
   // where the customer can move it to another list or remove it. The heart is red while the item is in any list.
   function listWith(k){ return lists.find(l => l.items.some(x => itemKey(x) === k)); }
   function paintHearts(){
@@ -3811,6 +3893,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (id === 'cats') renderCatsPage();
     const pg = document.getElementById(id + 'Page'); pg.classList.remove('out'); pg.classList.add('on'); pg.setAttribute('aria-hidden', 'false');
     setBackground(true); pg.scrollTop = 0;
+    document.body.classList.toggle('ro-open', id === 'reorder');
     if (id === 'reorder') { pg.classList.remove('scr-down'); roTrack(); }
     try { history.pushState({ hudaSub: 1 }, ''); } catch (e) {}
     pg.querySelector('.lp-back').focus();
@@ -3818,7 +3901,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function hideSub(){
     if (!subOpen) return;
     const pg = document.getElementById(subOpen + 'Page'), wasSub = subOpen; subOpen = null; subClosing = false;
-    pg.classList.remove('on'); pg.setAttribute('aria-hidden', 'true'); setBackground(false);
+    pg.classList.remove('on'); pg.setAttribute('aria-hidden', 'true'); setBackground(false); document.body.classList.remove('ro-open');
     if (wasSub === 'cats') { pg.classList.add('out'); setTimeout(function(){ pg.classList.remove('out'); }, 230); }
     if (subFocus && subFocus.focus) subFocus.focus();
     if (afterSubFn) { const f = afterSubFn; afterSubFn = null; setTimeout(f, 0); }
@@ -3911,6 +3994,14 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // ---- Favorites page: one grid, sorted by Frequently ordered / Last ordered / Saved lists / Most searched (key huda_rosort_v1). Searches are logged only on this phone (huda_searches_v1). ----
   const ROSORTS = [['freq', 'Frequent items'], ['last', 'Last order'], ['lists', 'My lists'], ['later', 'Buy later'], ['sug', 'Suggested']];
   const ROSORT_KEY = 'huda_rosort_v1', SRCH_KEY = 'huda_searches_v1', MAX_SRCH = 60;
+  // Bottom bar pages: Last order, For you (Frequent items + Suggested), Lists (My lists + Buy later)
+  const RO_MODES = {
+    last:   { t: 'Last order', s: ['last'], e: 'Your last order will show here after you send your first request, saved only on your phone.' },
+    foryou: { t: 'For you', s: ['freq', 'sug'], e: 'Your frequent items and suggestions will show here, saved only on your phone.' },
+    lists:  { t: 'Lists', s: ['lists', 'later'], e: 'Your saved lists and Buy later items will show here, saved only on your phone.' }
+  };
+  let roMode = 'foryou';
+  function openRoMode(m){ roMode = RO_MODES[m] ? m : 'foryou'; openSub('reorder'); }
   let roSort = 'freq', searchLog = [];
   try { const v = window.localStorage.getItem(ROSORT_KEY); if (ROSORTS.some(function(x){ return x[0] === v; })) roSort = v; } catch (e) {}   // an old 'searched' choice falls back to Frequent
   try { const d = JSON.parse(window.localStorage.getItem(SRCH_KEY) || '[]'); if (Array.isArray(d)) searchLog = d.filter(function(x){ return x && typeof x.name === 'string' && x.name; }).slice(0, MAX_SRCH); } catch (e) {}
@@ -3936,7 +4027,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (on) m.innerHTML = ROSORTS.map(function(x){ const sel = x[0] === roSort; return '<button type="button" role="menuitemradio" aria-checked="' + sel + '" class="' + (sel ? 'on' : '') + '" onclick="roPick(\'' + x[0] + '\')"><span>' + x[1] + '</span>' + (sel ? '<span class="tick" aria-hidden="true">\u2713</span>' : '') + '</button>'; }).join('');
     m.classList.toggle('on', on); sc.classList.toggle('on', on); f.setAttribute('aria-expanded', on ? 'true' : 'false');
   }
-  // ---- Insta order: section strip (bottom), section drop-down (top left, shown on scroll down), scroll tracking ----
+  // ---- Quick order: section strip (bottom), section drop-down (top left, shown on scroll down), scroll tracking ----
   const RO_IC = { freq: '\uD83D\uDD01', last: '\uD83E\uDDFE', lists: '\uD83D\uDCCB', later: '\uD83D\uDD16', sug: '\u2728' };
   function roSecs(){ return Array.prototype.slice.call(document.querySelectorAll('#reorderGrid .ro-sec[data-k]')).map(function(e){ return { k: e.getAttribute('data-k'), el: e }; }); }
   function roName(k){ const x = ROSORTS.filter(function(y){ return y[0] === k; })[0]; return x ? x[1] : k; }
@@ -3944,7 +4035,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const st = document.getElementById('roStrip'); if (!st) return;
     const l = roSecs();
     st.innerHTML = l.map(function(x){ return '<button type="button" class="ro-chip" data-k="' + x.k + '" onclick="roGo(\'' + x.k + '\')"><span class="ci" aria-hidden="true">' + (RO_IC[x.k] || '') + '</span><span>' + escapeHTML(roName(x.k)) + '</span></button>'; }).join('');
-    st.classList.toggle('on', l.length > 0);
+    st.classList.toggle('on', l.length > 1);
     const pg = document.getElementById('reorderPage'); if (pg) { pg.classList.remove('scr-down'); roTrack(); }
   }
   function roGo(k){
@@ -4046,16 +4137,15 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function renderReorder(){
     const g = document.getElementById('reorderGrid'); if (!g) return;
     const empty = document.getElementById('roEmpty'), note = document.getElementById('roNote'), et = document.getElementById('roEmptyT');
-    const order = [roSort].concat(ROSORTS.map(function(x){ return x[0]; }).filter(function(k){ return k !== roSort; }));
-    const label = (ROSORTS.filter(function(x){ return x[0] === roSort; })[0] || ROSORTS[0])[1];
-    const ft = document.getElementById('roFabT'); if (ft) ft.textContent = 'Sort';
-    const html = order.map(function(k){ const h = roBlock(k); return h ? h.replace('<section class="ro-sec">', '<section class="ro-sec" data-k="' + k + '" id="ro-' + k + '">') : ''; }).join('');
-    const has = orderHist.length > 0 || later.length > 0 || lists.some(function(l){ return l.items.length; });
+    const md = RO_MODES[roMode] || RO_MODES.foryou;
+    const tt = document.getElementById('roTitle'); if (tt) tt.textContent = md.t;
+    const pgx = document.getElementById('reorderPage'); if (pgx) pgx.setAttribute('aria-label', md.t);
+    const html = md.s.map(function(k){ const h = roBlock(k); return h ? h.replace('<section class="ro-sec">', '<section class="ro-sec" data-k="' + k + '" id="ro-' + k + '">') : ''; }).join('');
     g.innerHTML = html;
     note.textContent = 'Tap + to add an item to your cart.';
     note.style.display = html ? '' : 'none';
-    et.textContent = 'Your earlier orders and lists will show here, saved only on your phone.';
-    empty.style.display = has ? 'none' : 'block';
+    et.textContent = md.e;
+    empty.style.display = html ? 'none' : 'block';
     try { shopSync(); } catch (e) {}
     roStrip();
   }
@@ -4749,7 +4839,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       if (Math.abs(d) < 10) return;
       document.body.classList.toggle('scr-down', d > 0); if (sideCat()) document.body.classList.toggle('cat-hide', d > 0); last = y;
     }, { passive: true });
-    // swiping right on the product area opens the Insta order page
+    // swiping right on the product area opens the Quick order page
     const sh = document.getElementById('shop'); let sx = 0, sy = 0;
     sh.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
     sh.addEventListener('touchend', function(e){ const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (sideCat() && dx > 90 && dx > Math.abs(dy) * 2.2) openSub('reorder'); }, { passive: true });
