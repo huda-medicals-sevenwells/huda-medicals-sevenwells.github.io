@@ -1299,6 +1299,20 @@
   .btr .qty button{ width:28px; height:28px; padding:0; border-radius:50%; border:1.5px solid var(--teal-deep); background:var(--white); color:var(--teal-deep); font-size:calc(16px*var(--ts,1)); font-weight:700; cursor:pointer; }
   .btr .qty span{ min-width:20px; text-align:center; font-weight:700; font-size:calc(13px*var(--ts,1)); }
   .btr .rname{ font-weight:600; }
+  /* ---- Dec 18 (6): Review step: edit quantities / delete; read-only "Check before sending" pop-up ---- */
+  .rv-row.rv-wide{ flex-wrap:wrap; }
+  .rv-wide .rv-k{ flex:1 1 100%; padding-top:0; }
+  .rv-wide .rv-v{ flex:1 1 100%; }
+  .rv-its{ display:flex; flex-direction:column; gap:8px; }
+  .rv-it{ display:flex; align-items:center; gap:8px; }
+  .rv-nm{ flex:1 1 auto; min-width:0; font-weight:600; }
+  .rv-q{ display:flex; align-items:center; gap:3px; flex:0 0 auto; }
+  .rv-q button{ width:28px; height:28px; padding:0; border-radius:50%; border:1.5px solid var(--teal-deep); background:var(--white); color:var(--teal-deep); font-size:calc(16px*var(--ts,1)); font-weight:700; cursor:pointer; }
+  .rv-q span{ min-width:20px; text-align:center; font-weight:700; font-size:calc(13px*var(--ts,1)); }
+  .rv-del{ flex:0 0 auto; width:30px; height:30px; padding:0; border:none; border-radius:8px; background:#FBE9E9; color:#B3261E; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .cf-btns{ display:flex; gap:10px; margin-top:14px; }
+  .cf-btns .stp-b{ flex:0 0 auto; min-width:90px; }
+  .cf-btns .stp-n{ flex:1 1 auto; }
 </style>
 <script>
 (function(){ try { var t = window.localStorage.getItem('huda_textsize_v1'); var m = { large: 1.15, xlarge: 1.3 }; if (m[t]) document.documentElement.style.setProperty('--ts', m[t]); } catch (e) {} })();
@@ -1709,6 +1723,15 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       <div id="cartStrip" aria-live="polite"></div>
       <div id="cartDock"><div id="cartTabs" role="tablist" aria-label="Cart extras"><button type="button" role="tab" data-t="del" onclick="cartTab('del')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg></span><span class="ct-l">Deleted</span><i class="ct-n" data-n="del"></i></button><button type="button" role="tab" data-t="list" onclick="cartTab('list')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="ct-l">Lists</span><i class="ct-n" data-n="list"></i></button><button type="button" role="tab" data-t="later" onclick="cartTab('later')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ct-l">Buy later</span><i class="ct-n" data-n="later"></i></button></div></div>
     </div>
+  </div>
+</div>
+
+<div class="sheet-bg" id="cfSheet" aria-hidden="true">
+  <div class="sheet" id="cfBox" role="dialog" aria-modal="true" aria-labelledby="cfTitle" tabindex="-1">
+    <h2 class="sh-h" id="cfTitle">Check before sending</h2>
+    <p class="sh-sub">This is what the shop will receive on WhatsApp. Nothing can be changed here.</p>
+    <div class="rv-card" id="cfBody"></div>
+    <div class="cf-btns"><button type="button" class="stp-b" onclick="closeConfirm()">Edit</button><button type="button" class="stp-n send" onclick="cfSend()">Confirm &amp; send</button></div>
   </div>
 </div>
 
@@ -2725,7 +2748,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function setBackground(on){
     document.body.classList.toggle('pg-open', !!on);
     Array.prototype.forEach.call(document.body.children, function(el){
-      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'ordersPage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'cfOv' || el.id === 'listSheet' || el.id === 'hrtSheet' || el.id === 'wlSheet' || el.id === 'ptSheet' || el.id === 'peSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'ordersPage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'cfOv' || el.id === 'cfSheet' || el.id === 'listSheet' || el.id === 'hrtSheet' || el.id === 'wlSheet' || el.id === 'ptSheet' || el.id === 'peSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
       if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
     });
     document.body.style.overflow = on ? 'hidden' : '';
@@ -2975,7 +2998,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function sendRequest(){
     if (!items.length) return;
     const pr = stepProblem(); if (pr) { goProblem(pr); return; }   // patient, address and prescription consent are checked first
-    if (!askOK('Send your list to the shop on WhatsApp?')) return;
+    if (!cfOK) { openConfirm(); return; }
+    cfOK = false;
     // WhatsApp formatting: *bold* for medicines and labels, _italic_ for notes (WhatsApp has no underline)
     const wa = v => String(v).replace(/[*_~`]/g, '').trim();
     const out = [];
@@ -4564,7 +4588,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function paintSteps(){
     const pg = document.getElementById('cartPage'); if (!pg) return;
     const l = stepList();
-    if (l.indexOf(cartStep) < 0) cartStep = 1;
+    if (l.indexOf(cartStep) < 0 || !items.length) cartStep = 1;
     const has = items.length > 0, i = l.indexOf(cartStep);
     pg.setAttribute('data-step', String(cartStep)); pg.setAttribute('data-has', has ? '1' : '0');
     document.getElementById('stpBar').innerHTML = l.map(function(n, k){
@@ -4629,19 +4653,43 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function cartSendTap(){ if (!items.length) return; const pr = stepProblem(); if (pr) goProblem(pr); else if (cartStep !== 4) { const l = stepList(); let i = l.indexOf(cartStep); while (i < l.length - 1) { i++; setStep(l[i], true); } } else sendRequest(); }
   function rxPick(v){ rxHow = v; const e = document.getElementById('rxErr'); if (e) e.style.display = 'none'; paintReview(); }
-  function paintReview(){
-    const body = document.getElementById('rvBody'), box = document.getElementById('rxBox'); if (!body) return;
+  // Review rows. ro = true gives the read-only version used in the "Check before sending" pop-up
+  function reviewHTML(ro){
     const pk = getFulfil() === 'pickup', rx = cartHasRx(), oi = getInfo(), sp = selPerson(), dest = chosenAddr();
-    const row = function(k, v, go){ return '<div class="rv-row"><span class="rv-k">' + k + '</span><span class="rv-v">' + v + '</span>' + (go ? '<button type="button" class="rv-ch" onclick="' + go + '">Change</button>' : '') + '</div>'; };
-    const names = items.slice(0, 5).map(function(it){ return escapeHTML(it.name) + ' ×' + (it.qty || 1); });
-    let h = row('Medicines', names.join('<br>') + (items.length > 5 ? '<br><small>+ ' + (items.length - 5) + ' more</small>' : ''), 'setStep(1,false)');
+    const row = function(k, v, go){ return '<div class="rv-row"><span class="rv-k">' + k + '</span><span class="rv-v">' + v + '</span>' + (go && !ro ? '<button type="button" class="rv-ch" onclick="' + go + '">Change</button>' : '') + '</div>'; };
+    let h;
+    if (ro) h = row('Medicines', items.map(function(it, i){ return (i + 1) + '. ' + escapeHTML(it.name) + (isRxItem(it) ? RX_MARK : '') + ' \u00d7' + (it.qty || 1); }).join('<br>'));
+    else h = '<div class="rv-row rv-wide"><span class="rv-k">Medicines</span><div class="rv-v rv-its">' + items.map(function(it, i){
+      return '<div class="rv-it"><span class="rv-nm">' + escapeHTML(it.name) + (isRxItem(it) ? RX_MARK : '') + '</span>'
+        + '<span class="rv-q"><button type="button" onclick="changeQty(' + i + ',-1)" aria-label="Decrease quantity of ' + escapeHTML(it.name) + '">&minus;</button><span>' + (it.qty || 1) + '</span><button type="button" onclick="changeQty(' + i + ',1)" aria-label="Increase quantity of ' + escapeHTML(it.name) + '">+</button></span>'
+        + '<button type="button" class="rv-del" onclick="rvDel(' + i + ')" aria-label="Delete ' + escapeHTML(it.name) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg></button></div>';
+    }).join('') + '</div></div>';
+    if (ro && profile.name) h += row('Name', escapeHTML(profile.name));
+    if (ro && profile.phone) h += row('Phone', escapeHTML(profile.phone));
     if (sp || rx) h += row('Patient', sp ? escapeHTML(sp.name) + '<small>' + escapeHTML(personSub(sp)) + '</small>' : '<small>Not chosen</small>', 'ptOpen()');
     if (rx) h += row('Doctor', oi.doc ? escapeHTML(oi.doc) : '<small>Not given</small>', 'setStep(2,false)');
+    if (ro && rx) h += row('Prescription', rxHow === 'store' ? 'I will show it at the shop' : 'I will send a photo on WhatsApp');
     h += row('Order', pk ? 'Pick up at shop' : 'Home delivery', 'setStep(3,false)');
     if (!pk) h += row('Deliver to', dest ? escapeHTML(dest.label) + '<small>' + escapeHTML(oneLine(dest.text)) + '</small>' : (useGps && capturedLocation ? 'Your current location' : '<small>No address yet</small>'));
     if (document.getElementById('cartRemind').checked) h += row('Refill', 'Remind me every month');
     const nt = oneLine(document.getElementById('cartNote').value || ''); if (nt) h += row('Note', escapeHTML(nt));
-    body.innerHTML = h;
+    return h;
+  }
+  function rvDel(i){ if (items[i]) cartDelItems([items[i]]); }
+  // "Check before sending": the whole review, read only, before the WhatsApp message is made
+  let cfOK = false;
+  function openConfirm(){
+    document.getElementById('cfBody').innerHTML = reviewHTML(true);
+    const o = document.getElementById('cfSheet'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false');
+    try { document.getElementById('cfBox').focus(); } catch (e) {}
+  }
+  function closeConfirm(){ const o = document.getElementById('cfSheet'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
+  function cfSend(){ cfOK = true; closeConfirm(); sendRequest(); }
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.getElementById('cfSheet').classList.contains('on')) { e.stopImmediatePropagation(); closeConfirm(); } }, true);
+  function paintReview(){
+    const body = document.getElementById('rvBody'), box = document.getElementById('rxBox'); if (!body) return;
+    const pk = getFulfil() === 'pickup', rx = cartHasRx();
+    body.innerHTML = reviewHTML(false);
     if (!rx) { box.style.display = 'none'; return; }
     box.style.display = '';
     box.innerHTML = '<h4>Prescription needed</h4><p>Your cart has Rx medicines. We can give them only against a valid prescription, and our pharmacist will check it.</p>'
