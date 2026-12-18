@@ -94,3 +94,4 @@ Upload index.html (logo-mark.png must already sit next to it; if the logo button
 - Dec 17: Quick order has a Buy later group; "For you" renamed Suggested (now also uses searches).
 - Dec 17: Floating Sort and category buttons at the bottom of the home page; yellow Upload file button.
 - Dec 17: No i button; category/Sort pop-ups close on second tap; brain hand button mirrors floating buttons, Quick order button and bottom bar.
+- Dec 18: Cart 1/2/3 + Buy now tabs, tick-and-tap and long-press drag to move items, minus at 1 deletes with Undo, new cart header location chip. Check drag on a real phone.
