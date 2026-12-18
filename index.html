@@ -1240,13 +1240,29 @@
   .dd-ghost{ position:fixed; z-index:400; pointer-events:none; background:var(--white); border:2px solid #0B5B5D; border-radius:12px; padding:10px 14px; box-shadow:0 14px 28px -8px rgba(11,35,35,0.5); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(14px*var(--ts,1)); color:var(--ink); transform:scale(1.04); max-width:80vw; }
   .dd-ghost b{ display:inline-block; margin-left:8px; padding:1px 8px; border-radius:10px; background:#C1272D; color:#fff; font-size:calc(11px*var(--ts,1)); }
   body.dd-on #listWrap .ctr.dd-src{ opacity:0.35; }
-  body.dd-on .cm-t:not(.dd-self), body.dd-on #cartTabs button:not([data-t="need"]){ animation:ddPulse 1s ease-in-out infinite; }
+  body.dd-on .cm-t:not(.dd-self), body.dd-on #cartTabs button, body.sel-on .cm-t:not(.on), body.sel-on #cartTabs button{ animation:ddPulse 1s ease-in-out infinite; }
   body.dd-on .dd-over{ animation:none !important; transform:scale(1.07); box-shadow:0 0 0 3px #E4A12B, 0 8px 18px -6px rgba(11,35,35,0.4); }
-  body.dd-on .cm-t.dd-self, body.dd-on #cartTabs button[data-t="need"]{ opacity:0.4; }
+  body.dd-on .cm-t.dd-self{ opacity:0.4; }
   @keyframes ddPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(228,161,43,0); } 50%{ box-shadow:0 0 0 4px rgba(228,161,43,0.7); } }
   .selact{ display:flex; align-items:center; gap:10px; padding:8px 12px; background:#FFF6E0; border:1.5px solid #E4A12B; border-radius:12px; margin-bottom:8px; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12.5px*var(--ts,1)); color:#0B2323; }
   .selact span{ flex:1 1 auto; }
   .selact button{ flex:0 0 auto; height:32px; padding:0 12px; border-radius:10px; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font:inherit; cursor:pointer; }
+  /* Suggested sheet on the Review step: top picks in front, swipe up for more */
+  #sgSheet{ display:none; flex:0 0 auto; background:var(--white); border-top:1px solid rgba(11,35,35,0.12); border-radius:18px 18px 0 0; box-shadow:0 -10px 24px -12px rgba(11,35,35,0.35); }
+  #cartPage[data-step="4"] #sgSheet.has{ display:flex; flex-direction:column; }
+  .sg-h{ padding:8px 14px 4px; cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none; }
+  .sg-grip{ width:40px; height:5px; border-radius:3px; background:#B7CACA; margin:0 auto 6px; }
+  .sg-t{ display:flex; justify-content:space-between; align-items:center; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(13px*var(--ts,1)); color:var(--ink); }
+  .sg-t small{ font-family:'Inter',sans-serif; font-weight:500; font-size:calc(11.5px*var(--ts,1)); color:#5F7878; }
+  .sg-b{ display:flex; gap:10px; overflow-x:auto; overflow-y:hidden; padding:4px 14px 12px; scroll-snap-type:x mandatory; overscroll-behavior:contain; }
+  #sgSheet.open .sg-b{ flex-wrap:wrap; overflow-x:hidden; overflow-y:auto; max-height:44vh; scroll-snap-type:none; }
+  .sg-c{ position:relative; flex:0 0 108px; scroll-snap-align:start; background:var(--paper); border:1px solid rgba(11,35,35,0.1); border-radius:14px; padding:8px 8px 10px; }
+  #sgSheet.open .sg-c{ flex:0 0 calc((100% - 22px)/3); }
+  .sg-i{ height:70px; display:flex; align-items:center; justify-content:center; background:var(--white); border-radius:10px; overflow:hidden; }
+  .sg-i img{ max-width:100%; max-height:100%; object-fit:contain; }
+  .sg-n{ margin-top:6px; font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(12px*var(--ts,1)); line-height:1.25; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:30px; }
+  .sg-w{ font-size:calc(10.5px*var(--ts,1)); color:#5F7878; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sg-a{ position:absolute; right:6px; top:50px; width:32px; height:32px; border-radius:50%; border:2px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-size:calc(20px*var(--ts,1)); line-height:1; cursor:pointer; }
   .dnd-tip{ display:flex; align-items:center; gap:10px; padding:8px 12px; background:#E8F4F3; border-radius:12px; margin-bottom:8px; font-size:calc(12.5px*var(--ts,1)); color:#0B2323; }
   .dnd-tip .dh{ font-size:calc(20px*var(--ts,1)); animation:ddHand 1.6s ease-in-out infinite; }
   @keyframes ddHand{ 0%,100%{ transform:translateY(4px); } 50%{ transform:translateY(-6px); } }
@@ -1688,9 +1704,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       
       <button type="button" class="tc-link" data-step="4" onclick="openTc()">Terms and conditions</button>
       </div>
+      <div id="sgSheet" aria-label="Suggested items"><div class="sg-h" id="sgH"><div class="sg-grip"></div><div class="sg-t"><span>Suggested for you</span><small id="sgHint">Swipe up for more</small></div></div><div class="sg-b" id="sgB"></div></div>
       <div id="stpFoot"><button type="button" class="stp-b" id="stpBack" onclick="stepBack()">Back</button><button type="button" class="stp-n" id="stpNext" onclick="stepNext()">Continue</button></div>
       <div id="cartStrip" aria-live="polite"></div>
-      <div id="cartDock"><div id="cartTabs" role="tablist" aria-label="Cart extras"><button type="button" role="tab" data-t="del" onclick="cartTab('del')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg></span><span class="ct-l">Deleted</span><i class="ct-n" data-n="del"></i></button><button type="button" role="tab" data-t="list" onclick="cartTab('list')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="ct-l">Lists</span><i class="ct-n" data-n="list"></i></button><button type="button" role="tab" data-t="later" onclick="cartTab('later')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ct-l">Buy later</span><i class="ct-n" data-n="later"></i></button><button type="button" role="tab" data-t="need" onclick="cartTab('need')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="ct-l">Suggested</span><i class="ct-n" data-n="need"></i></button></div></div>
+      <div id="cartDock"><div id="cartTabs" role="tablist" aria-label="Cart extras"><button type="button" role="tab" data-t="del" onclick="cartTab('del')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg></span><span class="ct-l">Deleted</span><i class="ct-n" data-n="del"></i></button><button type="button" role="tab" data-t="list" onclick="cartTab('list')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="ct-l">Lists</span><i class="ct-n" data-n="list"></i></button><button type="button" role="tab" data-t="later" onclick="cartTab('later')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ct-l">Buy later</span><i class="ct-n" data-n="later"></i></button></div></div>
     </div>
   </div>
 </div>
@@ -2759,6 +2776,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function paintSelAct(){
     const el = document.getElementById('cartSelAct'); if (!el) return;
     const n = items.length ? cartSel.size : 0;
+    document.body.classList.toggle('sel-on', n > 0 && cartOpen);
     let tip = false; try { tip = !window.localStorage.getItem(TIP_KEY); } catch (e) {}
     el.innerHTML = n ? '<div class="selact"><span>' + n + (n === 1 ? ' item' : ' items') + ' ticked. Tap a tab above or below to move ' + (n === 1 ? 'it' : 'them') + '.</span><button type="button" onclick="cartSelClear()">Clear</button></div>'
       : (items.length && tip ? '<div class="dnd-tip"><span class="dh" aria-hidden="true">\u261D\uFE0F</span><span>Tip: press and hold an item, then drag it onto a tab to move it. Or tick items and tap a tab.</span><button type="button" aria-label="Hide tip" onclick="dndTipHide()">&times;</button></div>' : '');
@@ -2951,6 +2969,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     renderFreq();
     renderRel();
     try { paintBuy(); } catch (e) {}
+    try { paintSgSheet(); } catch (e) {}
   }
 
   function sendRequest(){
@@ -3736,6 +3755,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!cartOpen) return;
     cartOpen = false; cartClosing = false; cartViewPop = false; if (cartT !== 'cart') cartTab('cart'); closeSheets(); cartStep = 1; stepPushed = 0; paintSteps();
     try { clClose(); } catch (e) {}
+    document.body.classList.remove('sel-on');
     if (curCont === 'buy') { cartSel.clear(); setCartMode(lastCart); }
     const pg = document.getElementById('cartPage'); pg.classList.remove('on'); pg.setAttribute('aria-hidden', 'true');
     setBackground(false);
@@ -5501,6 +5521,38 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   loadPeople();
   loadLists(); loadOrders();
 
+
+  // ---- Suggested sheet on the Review step (Dec 18) ----
+  function paintSgSheet(){
+    const sh = document.getElementById('sgSheet'), b = document.getElementById('sgB'); if (!sh || !b) return;
+    const l = (shopProducts.length && items.length) ? sugBuild([{ label: 'your cart', items: items }], sugOwned(false), 14) : [];
+    sh.classList.toggle('has', l.length > 0);
+    if (!l.length) { sh.classList.remove('open'); b.innerHTML = ''; return; }
+    const kx = b.scrollLeft, ky = b.scrollTop;
+    b.innerHTML = l.map(function(r){
+      const p = r.p, sz = shopSize(p);
+      return '<div class="sg-c"><div class="sg-i"><img src="images/shop/' + escapeHTML(p.id) + '.jpg" data-id="' + escapeHTML(p.id) + '" alt="" onerror="shopImgFail(this)"></div>'
+        + '<div class="sg-n">' + escapeHTML(p.name) + (sz ? ' ' + escapeHTML(sz) : '') + '</div><div class="sg-w">' + escapeHTML(r.why || '') + '</div>'
+        + '<button type="button" class="sg-a" aria-label="Add ' + escapeHTML(p.name) + '" onclick="shopQty(\'' + escapeHTML(p.id) + '\',1)">+</button></div>';
+    }).join('');
+    b.scrollLeft = kx; b.scrollTop = ky;
+  }
+  function sgOpen(on){
+    const sh = document.getElementById('sgSheet'); if (!sh) return;
+    sh.classList.toggle('open', !!on);
+    const h = document.getElementById('sgHint'); if (h) h.textContent = on ? 'Swipe down to close' : 'Swipe up for more';
+  }
+  (function(){
+    const h = document.getElementById('sgH'); if (!h) return;
+    let y0 = null;
+    h.addEventListener('pointerdown', function(e){ y0 = e.clientY; try { h.setPointerCapture(e.pointerId); } catch (x) {} });
+    h.addEventListener('pointerup', function(e){
+      if (y0 === null) return; const dy = e.clientY - y0; y0 = null;
+      const sh = document.getElementById('sgSheet');
+      if (dy < -24) sgOpen(true); else if (dy > 24) sgOpen(false); else sgOpen(!sh.classList.contains('open'));
+    });
+    h.addEventListener('pointercancel', function(){ y0 = null; });
+  })();
   // ---- Cart header location chip with a small list of saved places (Dec 18) ----
   function clClose(){ const m = document.getElementById('clMenu'), b = document.getElementById('clBtn'); if (m) m.classList.remove('on'); if (b) b.setAttribute('aria-expanded', 'false'); }
   function clToggle(){
