@@ -1386,6 +1386,14 @@
   #cartPage .cart-srch{ margin-left:auto; margin-right:6px; }
   #cartPage .cart-srch + .cl-wrap{ margin-left:0; }
   #cartPage .cl-t{ max-width:84px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  /* ---- Dec 18 (13): Upload top left, bell top right, Profile in the bar, plain Send, no notification tabs ---- */
+  #sendNavBtn{ color:inherit; }
+  .fab-more{ flex-direction:column; gap:10px; padding:10px 8px; border-radius:999px; bottom:calc(var(--bn-h,0px) + 8px); }
+  .fab-more.open{ padding:10px 8px; }
+  .nt-follow{ position:sticky; bottom:0; padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px)); background:var(--paper); border-top:1px solid rgba(11,35,35,0.1); text-align:center; }
+  .nt-follow a{ display:inline-flex; align-items:center; gap:8px; color:#19874C; font-weight:700; font-size:calc(13.5px*var(--ts,1)); text-decoration:none; }
+  .nt-follow a{ white-space:nowrap; font-size:calc(12.5px*var(--ts,1)); gap:6px; }
+  .nt-follow a svg{ flex:0 0 auto; width:17px; height:17px; }
 </style>
 <script>
 (function(){ try { var t = window.localStorage.getItem('huda_textsize_v1'); var m = { large: 1.15, xlarge: 1.3 }; if (m[t]) document.documentElement.style.setProperty('--ts', m[t]); } catch (e) {} })();
@@ -1423,7 +1431,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="header" id="hdr">
   <h1 class="sr-only">Huda Medicals: Request a Product</h1>
   <button type="button" class="locstrip" id="locStrip" aria-haspopup="dialog" onclick="openLoc()" aria-label="Choose delivery location"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="ls-t" id="locStripT"><b>Add your delivery location</b></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-  <button type="button" class="profile-btn" id="notifBtn" aria-haspopup="dialog" onclick="openSub('notif')" aria-label="Updates and notifications"><i class="fav-dot" id="notifDot"></i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+  <button type="button" class="profile-btn" id="hdrUpBtn" onclick="cfAsk('rx')" aria-label="Upload a file or prescription"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></button>
   <a class="wordmark" href="#" id="wmBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="wmMenu" aria-label="Huda Medicals: menu" onclick="return toggleWm(event)"><span class="w1">Huda</span> <span class="w2">Medicals</span><span class="wm-c" aria-hidden="true"></span></a>
   <div class="wm-menu" id="wmMenu" role="menu" aria-label="Huda Medicals">
     <div class="wm-hd" id="wmHd"><button type="button" onclick="wmRow('')" aria-label="Back to menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span id="wmHdT"></span></div>
@@ -1455,7 +1463,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="hdr-search" id="hdrSearch"></div>
   <div class="hdr-right">
 
-    <button type="button" class="profile-btn" id="hdrProfBtn" onclick="openSub('profile')" aria-haspopup="dialog" aria-label="My profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
+<button type="button" class="profile-btn" id="notifBtn" aria-haspopup="dialog" onclick="openSub('notif')" aria-label="Updates and notifications"><i class="fav-dot" id="notifDot"></i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
   </div>
 </div>
 
@@ -1468,7 +1476,6 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <a class="fab-t fab-call" href="tel:+919962269992" onclick="return cfAsk('call')" aria-label="Call the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
   <a class="fab-t fab-wa" href="https://wa.me/919962269992?text=Hi%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener" onclick="return cfAsk('wa')" aria-label="Message the shop on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
   <a class="fab-t fab-mail" href="mailto:hudamedicals.sevenwells@gmail.com?subject=Huda%20Medicals%20enquiry" onclick="return cfAsk('mail')" aria-label="Email the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-  <button type="button" class="fab-t fab-up" onclick="cfAsk('rx')" aria-label="Upload a file or prescription"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></button>
 </div>
 
 <div class="fab-col" id="fabCol">
@@ -1575,6 +1582,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     <button type="button" class="nav-btn" id="sendNavBtn" onclick="fabToggle()" aria-expanded="false" aria-controls="fabMore" aria-label="Contact the shop: call, message, email, upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Send</span></button>
     <button type="button" class="nav-btn" id="forNavBtn" onclick="navGo(function(){ openRoMode('foryou'); })" aria-label="For you: frequent items and suggestions"><i class="fav-dot" id="favDot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/><path d="M19 17v4M17 19h4"/></svg><span>For you</span></button>
     <button type="button" class="nav-btn" id="listNavBtn" onclick="navGo(function(){ openRoMode('lists'); })" aria-label="Lists: my lists and Buy later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Lists</span></button>
+    <button type="button" class="nav-btn" id="profNavBtn" onclick="navGo(function(){ openSub('profile'); })" aria-haspopup="dialog" aria-label="My profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profile</span></button>
   </div>
 </div>
 <div class="srt-ov" id="ctOv" onclick="closeContact()" aria-hidden="true">
@@ -1590,12 +1598,12 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="locpage" id="notifPage" role="dialog" aria-modal="true" aria-label="Updates and notifications" aria-hidden="true">
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Updates &amp; notifications</h2></div>
   <div class="lp-body">
-    <div class="nt-tabs" id="ntTabs" role="tablist" aria-label="Updates and notifications"><button type="button" role="tab" data-t="updates" onclick="ntTab('updates')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span>Updates</span></button><button type="button" role="tab" data-t="offers" onclick="ntTab('offers')"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span>Offers</span></button><button type="button" role="tab" data-t="wa" aria-haspopup="dialog" onclick="openWaPop()"><span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span>WhatsApp Channel</span></button></div>
     <div id="ntP-updates" role="tabpanel"><div class="nt-upd" id="ntUpd"></div></div>
-    <div id="ntP-offers" role="tabpanel" style="display:none">
+    <div id="ntP-offers" role="tabpanel">
     <img class="nt-poster" src="offer-poster.webp" alt="Huda Medicals Grand Opening Offer. Flat 10% off on all branded medicines, up to 45% off on genuine generic alternatives, plus 5% cashback. The 5% cashback is given on your bill and is valid for 30 days." loading="lazy" onerror="this.style.display='none'">
     <button type="button" class="nt-go" onclick="closeSub()">Start ordering</button>
     </div>
+    <div class="nt-follow"><a href="https://whatsapp.com/channel/0029VbDvf8f2phHOg4wji82i" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Follow WhatsApp Channel for quick updates</a></div>
   </div>
 </div>
 <div class="pop-ov" id="waPop" onclick="closeWaPop()" aria-hidden="true">
@@ -3440,9 +3448,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function openWaPop(){ const o = document.getElementById('waPop'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false'); const g = o.querySelector('.pop-go'); if (g) g.focus(); }
   function closeWaPop(){ const o = document.getElementById('waPop'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
   function ntTab(t){
-    ['updates', 'offers'].forEach(k => { const e = document.getElementById('ntP-' + k); if (e) e.style.display = k === t ? '' : 'none'; });
-    document.querySelectorAll('#ntTabs button').forEach(b => { const on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
-    const pg = document.getElementById('notifPage'); if (pg) pg.scrollTop = 0;
+    ['updates', 'offers'].forEach(k => { const e = document.getElementById('ntP-' + k); if (e) e.style.display = ''; });
+    const pg = document.getElementById('notifPage'), e = document.getElementById('ntP-' + t);
+    if (pg) pg.scrollTop = (t === 'offers' && e) ? Math.max(0, e.offsetTop - 70) : 0;
   }
   // ---- Ask first (Dec 12): Call, Message, Email and Upload file show a small confirm pop-up before leaving the page ----
   const CF = {
@@ -3481,7 +3489,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function closeSearch(){ document.body.classList.remove('srch'); try { clearSearch(); } catch (e) {} try { document.getElementById('prodName').blur(); } catch (e) {} }
   // ---- Floating Send button: opens / closes the tiny call, WhatsApp, email and upload buttons ----
   function fabClose(){ const m = document.getElementById('fabMore'); if (!m || !m.classList.contains('open')) return; m.classList.remove('open'); document.getElementById('sendNavBtn').setAttribute('aria-expanded', 'false'); }
-  function fabToggle(){ const m = document.getElementById('fabMore'), on = !m.classList.contains('open'); m.classList.toggle('open', on); document.getElementById('sendNavBtn').setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  function fabToggle(){ const m = document.getElementById('fabMore'), on = !m.classList.contains('open'); if (on) { const r = document.getElementById('sendNavBtn').getBoundingClientRect(); m.style.left = Math.round(r.left + r.width / 2) + 'px'; } m.classList.toggle('open', on); document.getElementById('sendNavBtn').setAttribute('aria-expanded', on ? 'true' : 'false'); }
   document.addEventListener('click', function(e){ const m = document.getElementById('fabMore'); if (m && m.classList.contains('open') && !m.contains(e.target) && !e.target.closest('#sendNavBtn')) fabClose(); });
   document.getElementById('fabMore').addEventListener('click', function(e){ if (e.target.closest('.fab-t')) setTimeout(fabClose, 0); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fabClose(); });
@@ -3493,7 +3501,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const b = document.getElementById('homeBtn'); if (!b) return;
     const c = atHome();
     if (b.classList.contains('cats') !== c) { b.classList.toggle('cats', c); b.setAttribute('aria-label', c ? 'Categories' : 'Home'); }
-    const srch = document.body.classList.contains('srch'), ct = document.getElementById('ctOv'), want = { homeBtn: (c && !(document.getElementById('fabMore') && document.getElementById('fabMore').classList.contains('open'))) || (subOpen === 'cats' && !cartOpen), lastNavBtn: subOpen === 'reorder' && roMode === 'last', forNavBtn: subOpen === 'reorder' && roMode === 'foryou', listNavBtn: subOpen === 'reorder' && roMode === 'lists', sendNavBtn: !!(document.getElementById('fabMore') && document.getElementById('fabMore').classList.contains('open')) };
+    const srch = document.body.classList.contains('srch'), ct = document.getElementById('ctOv'), want = { homeBtn: (c && !(document.getElementById('fabMore') && document.getElementById('fabMore').classList.contains('open'))) || (subOpen === 'cats' && !cartOpen), lastNavBtn: subOpen === 'reorder' && roMode === 'last', forNavBtn: subOpen === 'reorder' && roMode === 'foryou', listNavBtn: subOpen === 'reorder' && roMode === 'lists', profNavBtn: subOpen === 'profile', sendNavBtn: !!(document.getElementById('fabMore') && document.getElementById('fabMore').classList.contains('open')) };
     Object.keys(want).forEach(function(id){ const e = document.getElementById(id); if (e && e.classList.contains('sel') !== !!want[id]) { e.classList.toggle('sel', !!want[id]); if (want[id]) e.setAttribute('aria-current', 'page'); else e.removeAttribute('aria-current'); } });
   }
   setInterval(paintHomeBtn, 250);
