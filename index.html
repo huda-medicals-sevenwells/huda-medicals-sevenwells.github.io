@@ -1315,13 +1315,13 @@
   .cf-btns .stp-n{ flex:1 1 auto; }
   /* ---- Dec 18 (7): 3 compact cards per row, new bottom bar, floating buttons, top search bar ---- */
   .top-srch{ display:none; position:fixed; top:calc(var(--hdr-h,0px) + 8px); left:12px; right:12px; z-index:104; height:40px; align-items:center; gap:2px; padding:0 6px 0 12px; background:var(--white); border:1.5px solid var(--teal-deep); border-radius:999px; box-shadow:0 6px 16px -6px rgba(11,35,35,0.4); transition:top .22s ease; }
-  body.scr-down:not(.srch):not(.pg-open) .top-srch{ display:flex; animation:tsIn .22s ease both; }
+  body:not(.srch):not(.pg-open) .top-srch{ display:flex; }
   @keyframes tsIn{ from{ opacity:0; transform:translateY(-8px); } to{ opacity:1; transform:none; } }
   .ts-main{ flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:8px; height:100%; padding:0; border:none; background:none; color:#5F7878; font-family:'Poppins',sans-serif; font-weight:500; font-size:calc(13px*var(--ts,1)); text-align:left; cursor:pointer; }
   .ts-main svg{ flex:0 0 auto; color:var(--teal-deep); }
   .ts-i{ flex:0 0 auto; width:34px; height:34px; padding:0; border:none; border-radius:50%; background:none; color:var(--teal-deep); display:flex; align-items:center; justify-content:center; cursor:pointer; }
   .gridbar h3{ opacity:1; pointer-events:auto; transform:none; }
-  body.scr-down:not(.srch) .gridbar{ top:calc(var(--hdr-h,0px) + 56px); }
+  .gridbar{ top:calc(var(--hdr-h,0px) + 56px); }
   .botnav{ transition:transform .26s ease; }
   body.cat-hide .botnav{ transform:translateY(100%); }
   .fab-col{ position:fixed; right:10px; bottom:calc(var(--bn-h,0px) + var(--strip-h,0px) + 12px); z-index:106; display:flex; flex-direction:column; align-items:center; gap:7px; transition:bottom .26s ease; }
@@ -1369,6 +1369,23 @@
   .fab-col.open .fab-send{ background:#FFFFFF; border-color:var(--red); color:var(--red); }
   /* ---- Dec 18 (10): Cart button yellow with black icon ---- */
   .fab-cart{ background:#FFC928; color:#111111; box-shadow:0 5px 12px rgba(11,35,35,0.4), 0 0 0 2px #FFFFFF; }
+  /* ---- Dec 18 (11): Last order / For you: plain card lists, no headings or tabs ---- */
+  #reorderPage.bare .lp-body{ padding-bottom:24px; }
+  .ro-bare .ro-sec{ margin-top:0; }
+  .ro-bare .ro-sec + .ro-sec .pgrid{ margin-top:6px; }
+  /* ---- Dec 18 (12): Send in the bottom bar, search always on top, no cart button on the cart page ---- */
+  #shop{ padding-top:106px; }
+  .fab-more{ position:fixed; left:50%; bottom:calc(var(--bn-h,0px) + 10px); z-index:130; display:flex; flex-direction:row; align-items:center; gap:12px; max-height:none; padding:8px 14px; overflow:visible; background:var(--white); border-radius:999px; box-shadow:0 6px 18px rgba(11,35,35,0.35); opacity:0; pointer-events:none; transform:translate(-50%,12px); transition:opacity .2s ease, transform .22s ease; }
+  .fab-more.open{ opacity:1; pointer-events:auto; transform:translate(-50%,0); padding:8px 14px; max-height:none; }
+  body.cat-hide .fab-more{ bottom:10px; }
+  #sendNavBtn{ color:var(--red); }
+  body.cart-open .fab-col{ display:none !important; }
+  .cart-srch{ flex:0 0 auto; width:36px; height:36px; margin-right:6px; padding:0; border-radius:50%; border:1.5px solid var(--teal-deep); background:var(--white); color:var(--teal-deep); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  #cartPage .lp-bar .lp-title{ white-space:nowrap; flex:0 1 auto; font-size:calc(17px*var(--ts,1)); }
+  #cartPage .lp-bar .cl-wrap{ margin-left:auto; min-width:0; }
+  #cartPage .cart-srch{ margin-left:auto; margin-right:6px; }
+  #cartPage .cart-srch + .cl-wrap{ margin-left:0; }
+  #cartPage .cl-t{ max-width:84px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 </style>
 <script>
 (function(){ try { var t = window.localStorage.getItem('huda_textsize_v1'); var m = { large: 1.15, xlarge: 1.3 }; if (m[t]) document.documentElement.style.setProperty('--ts', m[t]); } catch (e) {} })();
@@ -1447,16 +1464,14 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <button type="button" class="ts-i" onclick="focusSearch(); startVoice()" aria-label="Search by voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
   <button type="button" class="ts-i" onclick="openPhotoChat()" aria-label="Send a photo of a prescription or product"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
 </div>
+<div class="fab-more" id="fabMore">
+  <a class="fab-t fab-call" href="tel:+919962269992" onclick="return cfAsk('call')" aria-label="Call the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  <a class="fab-t fab-wa" href="https://wa.me/919962269992?text=Hi%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener" onclick="return cfAsk('wa')" aria-label="Message the shop on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+  <a class="fab-t fab-mail" href="mailto:hudamedicals.sevenwells@gmail.com?subject=Huda%20Medicals%20enquiry" onclick="return cfAsk('mail')" aria-label="Email the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+  <button type="button" class="fab-t fab-up" onclick="cfAsk('rx')" aria-label="Upload a file or prescription"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></button>
+</div>
+
 <div class="fab-col" id="fabCol">
-  <div class="fab-sw">
-  <div class="fab-more" id="fabMore">
-    <a class="fab-t fab-call" href="tel:+919962269992" onclick="return cfAsk('call')" aria-label="Call the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
-    <a class="fab-t fab-wa" href="https://wa.me/919962269992?text=Hi%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener" onclick="return cfAsk('wa')" aria-label="Message the shop on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
-    <a class="fab-t fab-mail" href="mailto:hudamedicals.sevenwells@gmail.com?subject=Huda%20Medicals%20enquiry" onclick="return cfAsk('mail')" aria-label="Email the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-    <button type="button" class="fab-t fab-up" onclick="cfAsk('rx')" aria-label="Upload a file or prescription"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></button>
-  </div>
-  <button type="button" class="fab-send" id="fabSend" onclick="fabToggle()" aria-expanded="false" aria-controls="fabMore" aria-label="Contact the shop: call, message, email, upload"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg></button>
-  </div>
   <button type="button" class="fab-cart" id="cartBtn" aria-haspopup="dialog" onclick="openCart()" aria-label="Cart, empty"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-badge" id="cartBadge" style="display:none">0</span></button>
 </div>
 
@@ -1557,7 +1572,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="navrow">
     <button type="button" class="nav-btn home" id="homeBtn" onclick="homeTap()" aria-label="Home"><svg class="hb-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><svg class="hb-cats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></button>
     <button type="button" class="nav-btn" id="lastNavBtn" onclick="navGo(function(){ openRoMode('last'); })" aria-label="Last order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>Last order</span></button>
-    <button type="button" class="nav-btn" id="searchNavBtn" onclick="navGo(focusSearch)" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
+    <button type="button" class="nav-btn" id="sendNavBtn" onclick="fabToggle()" aria-expanded="false" aria-controls="fabMore" aria-label="Contact the shop: call, message, email, upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Send</span></button>
     <button type="button" class="nav-btn" id="forNavBtn" onclick="navGo(function(){ openRoMode('foryou'); })" aria-label="For you: frequent items and suggestions"><i class="fav-dot" id="favDot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/><path d="M19 17v4M17 19h4"/></svg><span>For you</span></button>
     <button type="button" class="nav-btn" id="listNavBtn" onclick="navGo(function(){ openRoMode('lists'); })" aria-label="Lists: my lists and Buy later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Lists</span></button>
   </div>
@@ -1753,7 +1768,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="locpage" id="cartPage" role="dialog" aria-modal="true" aria-label="Your Cart" aria-hidden="true">
   <div class="lp-view on">
-    <div class="lp-bar"><button type="button" class="lp-back" onclick="cartBack()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2><div class="cl-wrap"><button type="button" class="cl-btn" id="clBtn" onclick="clToggle()" aria-haspopup="true" aria-expanded="false" aria-label="Delivery location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="cl-t" id="clT">Add location</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="clMenu" role="menu"></div></div></div>
+    <div class="lp-bar"><button type="button" class="lp-back" onclick="cartBack()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2><button type="button" class="cart-srch" onclick="navGo(focusSearch)" aria-label="Search to add more items"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><div class="cl-wrap"><button type="button" class="cl-btn" id="clBtn" onclick="clToggle()" aria-haspopup="true" aria-expanded="false" aria-label="Delivery location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="cl-t" id="clT">Add location</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="clMenu" role="menu"></div></div></div>
     <div class="cm-tabs" id="cmTabs" role="tablist" aria-label="Carts and Buy now"><button type="button" role="tab" class="cm-t cart on" data-c="c1" aria-selected="true" onclick="cmTap('c1')">Cart 1<i class="cm-n"></i></button><button type="button" role="tab" class="cm-t cart" data-c="c2" aria-selected="false" onclick="cmTap('c2')">Cart 2<i class="cm-n"></i></button><button type="button" role="tab" class="cm-t cart" data-c="c3" aria-selected="false" onclick="cmTap('c3')">Cart 3<i class="cm-n"></i></button><button type="button" role="tab" class="cm-t buy" data-c="buy" aria-selected="false" onclick="cmTap('buy')">Buy now<i class="cm-n"></i></button></div>
     <div class="stp" id="stpBar" role="list" aria-label="Order steps"></div>
     <div class="lp-body">
@@ -2823,7 +2838,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.body.classList.toggle('pg-open', !!on);
     if (on) { document.body.classList.remove('cat-hide', 'scr-down'); try { fabClose(); } catch (e) {} }
     Array.prototype.forEach.call(document.body.children, function(el){
-      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'ordersPage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'cfOv' || el.id === 'cfSheet' || el.id === 'fabCol' || el.id === 'topSrch' || el.id === 'listSheet' || el.id === 'hrtSheet' || el.id === 'wlSheet' || el.id === 'ptSheet' || el.id === 'peSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'ordersPage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'cfOv' || el.id === 'cfSheet' || el.id === 'fabCol' || el.id === 'fabMore' || el.id === 'topSrch' || el.id === 'listSheet' || el.id === 'hrtSheet' || el.id === 'wlSheet' || el.id === 'ptSheet' || el.id === 'peSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
       if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
     });
     document.body.style.overflow = on ? 'hidden' : '';
@@ -3465,9 +3480,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function focusSearch(){ document.body.classList.add('srch'); window.scrollTo(0, 0); setTimeout(function(){ try { document.getElementById('prodName').focus(); } catch (e) {} }, 50); }
   function closeSearch(){ document.body.classList.remove('srch'); try { clearSearch(); } catch (e) {} try { document.getElementById('prodName').blur(); } catch (e) {} }
   // ---- Floating Send button: opens / closes the tiny call, WhatsApp, email and upload buttons ----
-  function fabClose(){ const c = document.getElementById('fabCol'); if (!c || !c.classList.contains('open')) return; c.classList.remove('open'); document.getElementById('fabSend').setAttribute('aria-expanded', 'false'); }
-  function fabToggle(){ const c = document.getElementById('fabCol'), on = !c.classList.contains('open'); c.classList.toggle('open', on); document.getElementById('fabSend').setAttribute('aria-expanded', on ? 'true' : 'false'); }
-  document.addEventListener('click', function(e){ const c = document.getElementById('fabCol'); if (c && c.classList.contains('open') && !c.contains(e.target)) fabClose(); });
+  function fabClose(){ const m = document.getElementById('fabMore'); if (!m || !m.classList.contains('open')) return; m.classList.remove('open'); document.getElementById('sendNavBtn').setAttribute('aria-expanded', 'false'); }
+  function fabToggle(){ const m = document.getElementById('fabMore'), on = !m.classList.contains('open'); m.classList.toggle('open', on); document.getElementById('sendNavBtn').setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  document.addEventListener('click', function(e){ const m = document.getElementById('fabMore'); if (m && m.classList.contains('open') && !m.contains(e.target) && !e.target.closest('#sendNavBtn')) fabClose(); });
   document.getElementById('fabMore').addEventListener('click', function(e){ if (e.target.closest('.fab-t')) setTimeout(fabClose, 0); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fabClose(); });
   window.addEventListener('scroll', fabClose, { passive: true });
@@ -3478,7 +3493,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const b = document.getElementById('homeBtn'); if (!b) return;
     const c = atHome();
     if (b.classList.contains('cats') !== c) { b.classList.toggle('cats', c); b.setAttribute('aria-label', c ? 'Categories' : 'Home'); }
-    const srch = document.body.classList.contains('srch'), ct = document.getElementById('ctOv'), want = { homeBtn: (c && !(ct && ct.classList.contains('on'))) || (subOpen === 'cats' && !cartOpen), lastNavBtn: subOpen === 'reorder' && roMode === 'last', forNavBtn: subOpen === 'reorder' && roMode === 'foryou', listNavBtn: subOpen === 'reorder' && roMode === 'lists', searchNavBtn: srch };
+    const srch = document.body.classList.contains('srch'), ct = document.getElementById('ctOv'), want = { homeBtn: (c && !(document.getElementById('fabMore') && document.getElementById('fabMore').classList.contains('open'))) || (subOpen === 'cats' && !cartOpen), lastNavBtn: subOpen === 'reorder' && roMode === 'last', forNavBtn: subOpen === 'reorder' && roMode === 'foryou', listNavBtn: subOpen === 'reorder' && roMode === 'lists', sendNavBtn: !!(document.getElementById('fabMore') && document.getElementById('fabMore').classList.contains('open')) };
     Object.keys(want).forEach(function(id){ const e = document.getElementById(id); if (e && e.classList.contains('sel') !== !!want[id]) { e.classList.toggle('sel', !!want[id]); if (want[id]) e.setAttribute('aria-current', 'page'); else e.removeAttribute('aria-current'); } });
   }
   setInterval(paintHomeBtn, 250);
@@ -3849,7 +3864,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function openCart(){
     if (cartOpen || locOpen) return;
-    cartFocus = document.activeElement; cartOpen = true;
+    cartFocus = document.activeElement; cartOpen = true; document.body.classList.add('cart-open');
     const pg = document.getElementById('cartPage'); pg.classList.add('on'); pg.setAttribute('aria-hidden', 'false');
     setBackground(true); pg.scrollTop = 0; document.getElementById('cartMain').scrollTop = 0; cartTab('cart'); cartStep = 1; stepPushed = 0; paintSteps();
     try { history.pushState({ hudaCart: 1 }, ''); } catch (e) {}
@@ -3859,7 +3874,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function hideCart(){
     if (!cartOpen) return;
-    cartOpen = false; cartClosing = false; cartViewPop = false; if (cartT !== 'cart') cartTab('cart'); closeSheets(); cartStep = 1; stepPushed = 0; paintSteps();
+    cartOpen = false; document.body.classList.remove('cart-open'); cartClosing = false; cartViewPop = false; if (cartT !== 'cart') cartTab('cart'); closeSheets(); cartStep = 1; stepPushed = 0; paintSteps();
     try { clClose(); } catch (e) {}
     document.body.classList.remove('sel-on');
     if (curCont === 'buy') { cartSel.clear(); setCartMode(lastCart); }
@@ -3996,7 +4011,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   const ROSORT_KEY = 'huda_rosort_v1', SRCH_KEY = 'huda_searches_v1', MAX_SRCH = 60;
   // Bottom bar pages: Last order, For you (Frequent items + Suggested), Lists (My lists + Buy later)
   const RO_MODES = {
-    last:   { t: 'Last order', s: ['last'], e: 'Your last order will show here after you send your first request, saved only on your phone.' },
+    last:   { t: 'Last order', s: ['last'], e: 'Everything you order will show here after your first request, saved only on your phone.' },
     foryou: { t: 'For you', s: ['freq', 'sug'], e: 'Your frequent items and suggestions will show here, saved only on your phone.' },
     lists:  { t: 'Lists', s: ['lists', 'later'], e: 'Your saved lists and Buy later items will show here, saved only on your phone.' }
   };
@@ -4035,7 +4050,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const st = document.getElementById('roStrip'); if (!st) return;
     const l = roSecs();
     st.innerHTML = l.map(function(x){ return '<button type="button" class="ro-chip" data-k="' + x.k + '" onclick="roGo(\'' + x.k + '\')"><span class="ci" aria-hidden="true">' + (RO_IC[x.k] || '') + '</span><span>' + escapeHTML(roName(x.k)) + '</span></button>'; }).join('');
-    st.classList.toggle('on', l.length > 1);
+    st.classList.toggle('on', l.length > 1 && !roBare);
     const pg = document.getElementById('reorderPage'); if (pg) { pg.classList.remove('scr-down'); roTrack(); }
   }
   function roGo(k){
@@ -4097,17 +4112,15 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       + (x.pack ? '<div class="ppack">' + escapeHTML(x.pack) + '</div>' : '')
       + '<div class="ppack">' + sub + '</div></div>';
   }
-  function roSec(title, sub, body){ return '<section class="ro-sec"><h3 class="ro-h">' + title + '</h3>' + (sub ? '<p class="ro-sub">' + sub + '</p>' : '') + body + '</section>'; }
+  let roBare = false;
+  function roSec(title, sub, body){ if (roBare) return '<section class="ro-sec">' + body + '</section>'; return '<section class="ro-sec"><h3 class="ro-h">' + title + '</h3>' + (sub ? '<p class="ro-sub">' + sub + '</p>' : '') + body + '</section>'; }
   function roBlock(k){
     if (k === 'freq' || k === 'last') {
       if (!orderHist.length) return '';
       let rows = orderHist.map(function(x, i){ return { x: x, i: i }; });
       if (k === 'last') {
-        const lo = lastOrder(), keys = {};
-        (lo ? lo.list : []).forEach(function(y){ keys[itemKey(y)] = 1; });
-        rows = rows.filter(function(r){ return keys[itemKey(r.x)]; }).sort(function(a, b){ return (b.x.t || 0) - (a.x.t || 0); });
-        if (!rows.length) return '';
-        return roSec('Last order', 'What you ordered most recently.', '<div class="pgrid">' + rows.map(function(r){ return roCard(r.x, 'freqQty', r.i, 'Ordered ' + (r.x.t ? new Date(r.x.t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '')); }).join('') + '</div>');
+        rows.sort(function(a, b){ return (b.x.t || 0) - (a.x.t || 0); });
+        return roSec('Last order', 'Everything you ordered before, newest first.', '<div class="pgrid">' + rows.map(function(r){ return roCard(r.x, 'freqQty', r.i, 'Ordered ' + (r.x.t ? new Date(r.x.t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: '2-digit' }) : '')); }).join('') + '</div>');
       }
       rows.sort(function(a, b){ return (b.x.n - a.x.n) || ((b.x.t || 0) - (a.x.t || 0)); });
       return roSec('Frequent items', 'The ones you order most.', '<div class="pgrid">' + rows.map(function(r){ return roCard(r.x, 'freqQty', r.i, 'Ordered ' + r.x.n + (r.x.n === 1 ? ' time' : ' times')); }).join('') + '</div>');
@@ -4134,10 +4147,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     return '';
   }
   // One page: the group chosen with the floating button comes first, the others follow
+  function pgx0(){ return document.getElementById('reorderPage'); }
   function renderReorder(){
     const g = document.getElementById('reorderGrid'); if (!g) return;
     const empty = document.getElementById('roEmpty'), note = document.getElementById('roNote'), et = document.getElementById('roEmptyT');
     const md = RO_MODES[roMode] || RO_MODES.foryou;
+    roBare = roMode !== 'lists';
+    g.classList.toggle('ro-bare', roBare); if (pgx0()) pgx0().classList.toggle('bare', roBare);
     const tt = document.getElementById('roTitle'); if (tt) tt.textContent = md.t;
     const pgx = document.getElementById('reorderPage'); if (pgx) pgx.setAttribute('aria-label', md.t);
     const html = md.s.map(function(k){ const h = roBlock(k); return h ? h.replace('<section class="ro-sec">', '<section class="ro-sec" data-k="' + k + '" id="ro-' + k + '">') : ''; }).join('');
