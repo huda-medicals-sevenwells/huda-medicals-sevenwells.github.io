@@ -1245,6 +1245,15 @@
   #cartPage .stp-bk{ flex:0 0 40px; border:1.5px solid var(--teal-deep); color:var(--teal-deep); }
   #cartPage .stp-row .stp-n{ flex:0 0 auto; min-height:40px; padding:0 16px; font-size:calc(14px*var(--ts,1)); }
   #cartPage .stp-row .stp-n:disabled{ background:#DCE3E3; color:#7A8C8C; box-shadow:none; cursor:default; }
+
+  /* Dec 20 (2): cart name pill in the header (only after step 1, where the tabs are hidden) and the i note under the tick-all row */
+  .cart-name{ flex:0 0 auto; margin-left:8px; padding:3px 10px; border-radius:12px; background:#0B5B5D; color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(12px*var(--ts,1)); white-space:nowrap; }
+  .cart-name.buy{ background:#E4A12B; color:#0B2323; }
+  #cartPage[data-step="1"] .cart-name, .cart-name:empty{ display:none; }
+  .cart-i{ display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; margin-left:8px; padding:0; border-radius:50%; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:700; font-style:italic; font-size:calc(12px*var(--ts,1)); line-height:1; cursor:pointer; vertical-align:middle; }
+  .ci-note{ padding:10px 12px; background:var(--paper); border-top:1px solid rgba(11,35,35,0.08); color:var(--ink); font-size:calc(12.5px*var(--ts,1)); line-height:1.5; font-weight:500; }
+  .ci-note b{ font-weight:700; }
+  html[data-theme="dark"] .cart-i{ color:#7FD6D4; border-color:#7FD6D4; }
   .add-more{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:46px; margin:10px 0 0; border:1.5px dashed var(--teal-deep); border-radius:12px; background:var(--white); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(14px*var(--ts,1)); cursor:pointer; }
   html[data-theme="dark"] .add-more{ color:#7FD6D4; border-color:#7FD6D4; }
   html[data-theme="dark"] #cartPage .stp-bk{ color:#7FD6D4; border-color:#7FD6D4; }
@@ -1821,7 +1830,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="locpage" id="cartPage" role="dialog" aria-modal="true" aria-label="Your Cart" aria-hidden="true">
   <div class="lp-view on">
-    <div class="cart-hd"><div class="lp-bar"><h2 class="lp-title">Your Cart</h2><div class="cl-wrap"><button type="button" class="cl-btn" id="clBtn" onclick="clToggle()" aria-haspopup="true" aria-expanded="false" aria-label="Delivery location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="cl-t" id="clT">Add location</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="clMenu" role="menu"></div></div></div>
+    <div class="cart-hd"><div class="lp-bar"><h2 class="lp-title">Your Cart</h2><span class="cart-name" id="cartName"></span><div class="cl-wrap"><button type="button" class="cl-btn" id="clBtn" onclick="clToggle()" aria-haspopup="true" aria-expanded="false" aria-label="Delivery location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="cl-t" id="clT">Add location</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="clMenu" role="menu"></div></div></div>
     <div class="cm-tabs" id="cmTabs" role="tablist" aria-label="Carts and Buy now"><button type="button" role="tab" class="cm-t cart on" data-c="c1" aria-selected="true" onclick="cmTap('c1')">Cart 1<i class="cm-n"></i></button><button type="button" role="tab" class="cm-t cart" data-c="c2" aria-selected="false" onclick="cmTap('c2')">Cart 2<i class="cm-n"></i></button><button type="button" role="tab" class="cm-t cart" data-c="c3" aria-selected="false" onclick="cmTap('c3')">Cart 3<i class="cm-n"></i></button><button type="button" role="tab" class="cm-t buy" data-c="buy" aria-selected="false" onclick="cmTap('buy')">Buy now<i class="cm-n"></i></button></div>
     <div class="stp-row" id="stpRow"><button type="button" class="lp-back stp-bk" id="stpBack" onclick="cartBack()" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><div class="stp" id="stpBar" role="list" aria-label="Order steps"></div><button type="button" class="stp-n" id="stpNext" onclick="stepNext()">Next</button></div></div>
     <div class="lp-body">
@@ -2937,6 +2946,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function cartToggle(i){ const it = items[i]; if (!it) return; if (cartSel.has(it)) cartSel.delete(it); else cartSel.add(it); render(); }
   function cartAll(){ if (cartSel.size === items.length) cartSel.clear(); else items.forEach(x => cartSel.add(x)); render(); }
   function cartSelClear(){ cartSel.clear(); render(); }
+  let cartInfoOn = false;
+  function cartInfoTog(){ cartInfoOn = !cartInfoOn; render(); }
   const TIP_KEY = 'huda_dndtip_v1';
   function dndTipHide(){ try { window.localStorage.setItem(TIP_KEY, '1'); } catch (e) {} paintSelAct(); }
   function paintSelAct(){
@@ -2945,7 +2956,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.body.classList.toggle('sel-on', n > 0 && cartOpen);
     let tip = false; try { tip = !window.localStorage.getItem(TIP_KEY); } catch (e) {}
     el.innerHTML = n ? '<div class="selact"><span>' + n + (n === 1 ? ' item' : ' items') + ' ticked. Tap a tab above or below to move ' + (n === 1 ? 'it' : 'them') + '.</span><button type="button" onclick="cartSelClear()">Clear</button></div>'
-      : (items.length && tip ? '<div class="dnd-tip"><span class="dh" aria-hidden="true">\u261D\uFE0F</span><span>Tip: press and hold an item, then drag it onto a tab to move it. Or tick items and tap a tab.</span><button type="button" aria-label="Hide tip" onclick="dndTipHide()">&times;</button></div>' : '');
+      : '';
   }
   // Deleted items are kept on this phone so they can be restored
   const DEL_KEY = 'huda_deleted_v1', MAX_DEL = 30;
@@ -3100,7 +3111,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     } else {
       cartSel.forEach(x => { if (items.indexOf(x) < 0) cartSel.delete(x); });
       const all = cartSel.size === items.length;
-      wrap.innerHTML = '<div class="ctab"><div class="ctr cth"><label class="ck"><input type="checkbox" ' + (all ? 'checked' : '') + ' onchange="cartAll()" aria-label="Select all items"></label><span>Items</span><span style="text-align:right">Qty</span></div>'
+      wrap.innerHTML = '<div class="ctab"><div class="ctr cth"><label class="ck"><input type="checkbox" ' + (all ? 'checked' : '') + ' onchange="cartAll()" aria-label="Select all items"></label><span>Items<button type="button" class="cart-i" onclick="cartInfoTog()" aria-expanded="' + (cartInfoOn ? 'true' : 'false') + '" aria-label="How to select and move items">i</button></span><span style="text-align:right">Qty</span></div>'
+        + (cartInfoOn ? '<div class="ci-note"><b>Tick the top box</b> to select all items.<br><b>Tick items</b>, then tap Cart 1, Cart 2, Cart 3, Buy now or a bottom tab (Deleted, Lists, Buy later) to move them.<br><b>Or press and hold</b> an item and drag it onto a tab.</div>' : '')
         + items.map((it, i) => `
         <div class="ctr" data-i="${i}">
           <label class="ck"><input type="checkbox" ${cartSel.has(it) ? 'checked' : ''} onchange="cartToggle(${i})" aria-label="Select ${escapeHTML(it.name)}"></label>
@@ -3876,6 +3888,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.querySelectorAll('#cmTabs button').forEach(function(b){
       const id = b.getAttribute('data-c'), on = id === curCont, n = stores[id].length, c = b.querySelector('.cm-n');
       b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) { const cn = document.getElementById('cartName'); if (cn) { cn.textContent = CONT_NAME[id]; cn.className = 'cart-name ' + (id === 'buy' ? 'buy' : 'cart'); } }
       b.classList.toggle('empty', id !== 'c1' && n === 0); b.classList.toggle('lock', id === 'c3' && !stores.c2.length);
       if (id !== 'c1' && n === 0 && !on) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
       if (c) { c.textContent = n > 99 ? '99+' : n; c.style.display = n ? '' : 'none'; }
