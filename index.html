@@ -1235,6 +1235,21 @@
   .cm-t.cart{ border-color:#0B5B5D; color:#0B5B5D; } .cm-t.cart.on{ background:#0B5B5D; color:#FFFFFF; }
   .cm-t.buy{ border-color:#E4A12B; color:#8A5A00; } .cm-t.buy.on{ background:#E4A12B; color:#0B2323; }
   #cartPage:not([data-step="1"]) #cmTabs{ display:none; }
+
+  /* Dec 20: cart header = title row + Cart 1/2/3/Buy now + steps with Back (left) and Next / Submit (right) */
+  #cartPage .cart-hd{ flex:0 0 auto; background:var(--white); border-bottom:1px solid rgba(11,35,35,0.1); }
+  #cartPage .cart-hd .lp-bar{ border-bottom:none; padding:8px 12px 2px; }
+  #cartPage .stp-row{ display:flex; align-items:center; gap:6px; padding:6px 10px 8px; }
+  #cartPage .stp-row .stp{ display:flex; flex:1 1 auto; min-width:0; padding:0; border:none; background:transparent; }
+  #cartPage .stp-row .stp-l{ font-size:calc(11px*var(--ts,1)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #cartPage .stp-bk{ flex:0 0 40px; border:1.5px solid var(--teal-deep); color:var(--teal-deep); }
+  #cartPage .stp-row .stp-n{ flex:0 0 auto; min-height:40px; padding:0 16px; font-size:calc(14px*var(--ts,1)); }
+  #cartPage .stp-row .stp-n:disabled{ background:#DCE3E3; color:#7A8C8C; box-shadow:none; cursor:default; }
+  .add-more{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:46px; margin:10px 0 0; border:1.5px dashed var(--teal-deep); border-radius:12px; background:var(--white); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(14px*var(--ts,1)); cursor:pointer; }
+  html[data-theme="dark"] .add-more{ color:#7FD6D4; border-color:#7FD6D4; }
+  html[data-theme="dark"] #cartPage .stp-bk{ color:#7FD6D4; border-color:#7FD6D4; }
+  .cm-t.empty:not(.on){ border-color:#C5D3D3; color:#7F9393; background:#F1F5F5; }
+  body.sel-on .cm-t.lock:not(.on), body.dd-on .cm-t.lock:not(.dd-self){ animation:none; }
   /* Dec 18: move items by tick + tap, or long-press + drag */
   #listWrap .ctr:not(.cth){ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
   .dd-ghost{ position:fixed; z-index:400; pointer-events:none; background:var(--white); border:2px solid #0B5B5D; border-radius:12px; padding:10px 14px; box-shadow:0 14px 28px -8px rgba(11,35,35,0.5); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(14px*var(--ts,1)); color:var(--ink); transform:scale(1.04); max-width:80vw; }
@@ -1806,14 +1821,15 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="locpage" id="cartPage" role="dialog" aria-modal="true" aria-label="Your Cart" aria-hidden="true">
   <div class="lp-view on">
-    <div class="lp-bar"><button type="button" class="lp-back" onclick="cartBack()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Your Cart</h2><button type="button" class="cart-srch" onclick="navGo(focusSearch)" aria-label="Search to add more items"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><div class="cl-wrap"><button type="button" class="cl-btn" id="clBtn" onclick="clToggle()" aria-haspopup="true" aria-expanded="false" aria-label="Delivery location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="cl-t" id="clT">Add location</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="clMenu" role="menu"></div></div></div>
+    <div class="cart-hd"><div class="lp-bar"><h2 class="lp-title">Your Cart</h2><div class="cl-wrap"><button type="button" class="cl-btn" id="clBtn" onclick="clToggle()" aria-haspopup="true" aria-expanded="false" aria-label="Delivery location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="cl-t" id="clT">Add location</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="clMenu" role="menu"></div></div></div>
     <div class="cm-tabs" id="cmTabs" role="tablist" aria-label="Carts and Buy now"><button type="button" role="tab" class="cm-t cart on" data-c="c1" aria-selected="true" onclick="cmTap('c1')">Cart 1<i class="cm-n"></i></button><button type="button" role="tab" class="cm-t cart" data-c="c2" aria-selected="false" onclick="cmTap('c2')">Cart 2<i class="cm-n"></i></button><button type="button" role="tab" class="cm-t cart" data-c="c3" aria-selected="false" onclick="cmTap('c3')">Cart 3<i class="cm-n"></i></button><button type="button" role="tab" class="cm-t buy" data-c="buy" aria-selected="false" onclick="cmTap('buy')">Buy now<i class="cm-n"></i></button></div>
-    <div class="stp" id="stpBar" role="list" aria-label="Order steps"></div>
+    <div class="stp-row" id="stpRow"><button type="button" class="lp-back stp-bk" id="stpBack" onclick="cartBack()" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><div class="stp" id="stpBar" role="list" aria-label="Order steps"></div><button type="button" class="stp-n" id="stpNext" onclick="stepNext()">Next</button></div></div>
     <div class="lp-body">
       <div id="cartMain">
       <div id="cartSelAct" data-step="1"></div>
       
       <div id="listWrap" data-step="1"><p class="empty-note">Nothing added yet.</p></div>
+      <button type="button" class="add-more" data-step="1" onclick="navGo(focusSearch)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Add more items</button>
       <div class="cart-note" id="cartFulfil" data-step="3" style="display:none">
         <label class="fm-lbl" style="margin-top:0">How do you want it?</label>
         <div class="fm-chips ts-chips" role="group" aria-label="Home delivery or pick up"><button type="button" class="fm-chip" id="fu-delivery" onclick="setFulfil('delivery')" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Home delivery</button><button type="button" class="fm-chip" id="fu-pickup" onclick="setFulfil('pickup')" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Pick up at shop</button></div>
@@ -1846,7 +1862,6 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       <button type="button" class="tc-link" data-step="4" onclick="openTc()">Terms and conditions</button>
       </div>
       <div id="sgSheet" aria-label="Suggested items"><div class="sg-h" id="sgH"><div class="sg-grip"></div><div class="sg-t"><span>Suggested for you</span><small id="sgHint">Swipe up for more</small></div></div><div class="sg-b" id="sgB"></div></div>
-      <div id="stpFoot"><button type="button" class="stp-b" id="stpBack" onclick="stepBack()">Back</button><button type="button" class="stp-n" id="stpNext" onclick="stepNext()">Continue</button></div>
       <div id="cartStrip" aria-live="polite"></div>
       <div id="cartDock"><div id="cartTabs" role="tablist" aria-label="Cart extras"><button type="button" role="tab" data-t="del" onclick="cartTab('del')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg></span><span class="ct-l">Deleted</span><i class="ct-n" data-n="del"></i></button><button type="button" role="tab" data-t="list" onclick="cartTab('list')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="ct-l">Lists</span><i class="ct-n" data-n="list"></i></button><button type="button" role="tab" data-t="later" onclick="cartTab('later')"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ct-l">Buy later</span><i class="ct-n" data-n="later"></i></button></div></div>
     </div>
@@ -1858,7 +1873,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     <h2 class="sh-h" id="cfTitle">Check before sending</h2>
     <p class="sh-sub">This is what the shop will receive on WhatsApp. Nothing can be changed here.</p>
     <div class="rv-card" id="cfBody"></div>
-    <div class="cf-btns"><button type="button" class="stp-b" onclick="closeConfirm()">Edit</button><button type="button" class="stp-n send" onclick="cfSend()">Confirm &amp; send</button></div>
+    <div class="cf-btns"><button type="button" class="stp-b" onclick="closeConfirm()">Edit</button><button type="button" class="stp-n send" onclick="cfSend()"><svg width="17" height="17" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.32A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> Send to WhatsApp</button></div>
   </div>
 </div>
 
@@ -3861,6 +3876,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.querySelectorAll('#cmTabs button').forEach(function(b){
       const id = b.getAttribute('data-c'), on = id === curCont, n = stores[id].length, c = b.querySelector('.cm-n');
       b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.classList.toggle('empty', id !== 'c1' && n === 0); b.classList.toggle('lock', id === 'c3' && !stores.c2.length);
+      if (id !== 'c1' && n === 0 && !on) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
       if (c) { c.textContent = n > 99 ? '99+' : n; c.style.display = n ? '' : 'none'; }
     });
   }
@@ -3877,10 +3894,14 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function cmTap(id){
     const sel = items.filter(function(x){ return cartSel.has(x); });
     if (sel.length && id !== curCont) { moveToCont(sel, id); return; }
-    if (id !== curCont) setCartMode(id);
+    if (id !== curCont) {
+      if (id !== 'c1' && !stores[id].length) { toast(id === 'c3' && !stores.c2.length ? 'Add items to Cart 2 first' : CONT_NAME[id] + ' is empty'); return; }
+      setCartMode(id);
+    }
   }
   function moveToCont(sel, id){
     if (!sel.length || id === curCont || !stores[id]) return;
+    if (id === 'c3' && !stores.c2.length) { toast('Add items to Cart 2 first'); return; }
     const dst = stores[id], undo = [];
     sel.forEach(function(it){
       const k = itemKey(it), j = dst.findIndex(function(y){ return itemKey(y) === k; }), at = items.indexOf(it);
@@ -4745,10 +4766,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.getElementById('stpBar').innerHTML = l.map(function(n, k){
       return '<div class="stp-i s' + n + (k < i ? ' done' : '') + (k === i ? ' on' : '') + '" role="listitem"' + (k === i ? ' aria-current="step"' : '') + '><span class="stp-c">' + (k < i ? '✓' : (k + 1)) + '</span><span class="stp-l">' + STEP_NAME[n] + '</span></div>';
     }).join('');
-    const last = cartStep === 4, nx = document.getElementById('stpNext');
+    const last = i === l.length - 1, nx = document.getElementById('stpNext');
+    nx.classList.toggle('send', last); nx.disabled = !has;
     document.getElementById('stpBack').style.display = i > 0 ? '' : 'none';
-    nx.classList.toggle('send', last);
-    nx.innerHTML = last ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.32A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> Send via WhatsApp' : 'Continue';
+    nx.textContent = last ? 'Submit' : 'Next';
     if (!cartHasRx()) rxHow = '';
     paintPatient(); paintRxNote();
     if (cartStep === 4) paintReview();

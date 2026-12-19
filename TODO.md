@@ -96,3 +96,4 @@ Upload index.html (logo-mark.png must already sit next to it; if the logo button
 - Dec 17: No i button; category/Sort pop-ups close on second tap; brain hand button mirrors floating buttons, Quick order button and bottom bar.
 - Dec 18: Cart 1/2/3 + Buy now tabs, tick-and-tap and long-press drag to move items, minus at 1 deletes with Undo, new cart header location chip. Check drag on a real phone.
 - Dec 18: tick highlights movable tabs; Suggested sheet on the Review step (swipe up for more).
+- Dec 20: Cart header: tabs + steps in the header, Back left, Next/Submit right, pop-up says Send to WhatsApp; empty Cart 2/3/Buy now grey; no move to Cart 3 until Cart 2 has items. Check on phone, also with big text size and Rx cart (4 steps).
