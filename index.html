@@ -1251,8 +1251,8 @@
   .cart-name.buy{ background:#E4A12B; color:#0B2323; }
   #cartPage[data-step="1"] .cart-name, .cart-name:empty{ display:none; }
   .cart-i{ display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; margin-left:8px; padding:0; border-radius:50%; border:1.5px solid #0B5B5D; background:var(--white); color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:700; font-style:italic; font-size:calc(12px*var(--ts,1)); line-height:1; cursor:pointer; vertical-align:middle; }
-  .ci-note{ padding:10px 12px; background:var(--paper); border-top:1px solid rgba(11,35,35,0.08); color:var(--ink); font-size:calc(12.5px*var(--ts,1)); line-height:1.5; font-weight:500; }
-  .ci-note b{ font-weight:700; }
+  #ciPop{ position:absolute; z-index:30; display:none; padding:10px 12px; background:var(--white); border:1.5px solid #0B5B5D; border-radius:12px; box-shadow:0 12px 26px -8px rgba(11,35,35,0.45); color:var(--ink); font-size:calc(12.5px*var(--ts,1)); line-height:1.5; font-weight:500; }
+  #ciPop b{ font-weight:700; }
   html[data-theme="dark"] .cart-i{ color:#7FD6D4; border-color:#7FD6D4; }
   .add-more{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:46px; margin:10px 0 0; border:1.5px dashed var(--teal-deep); border-radius:12px; background:var(--white); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:600; font-size:calc(14px*var(--ts,1)); cursor:pointer; }
   html[data-theme="dark"] .add-more{ color:#7FD6D4; border-color:#7FD6D4; }
@@ -2946,8 +2946,25 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function cartToggle(i){ const it = items[i]; if (!it) return; if (cartSel.has(it)) cartSel.delete(it); else cartSel.add(it); render(); }
   function cartAll(){ if (cartSel.size === items.length) cartSel.clear(); else items.forEach(x => cartSel.add(x)); render(); }
   function cartSelClear(){ cartSel.clear(); render(); }
+  // i button: small popup under the button; any tap elsewhere closes it
   let cartInfoOn = false;
-  function cartInfoTog(){ cartInfoOn = !cartInfoOn; render(); }
+  function ciClose(){ cartInfoOn = false; const p = document.getElementById('ciPop'); if (p) p.style.display = 'none'; const b = document.querySelector('#listWrap .cart-i'); if (b) b.setAttribute('aria-expanded', 'false'); }
+  function cartInfoTog(e){
+    if (e) e.stopPropagation();
+    if (cartInfoOn) { ciClose(); return; }
+    const pg = document.getElementById('cartPage'); let p = document.getElementById('ciPop');
+    if (!p) {
+      p = document.createElement('div'); p.id = 'ciPop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'How to select and move items');
+      p.innerHTML = '<b>Tick the top box</b> to select all items.<br><b>Tick items</b>, then tap Cart 1, Cart 2, Cart 3, Buy now or a bottom tab (Deleted, Lists, Buy later) to move them.<br><b>Or press and hold</b> an item and drag it onto a tab.';
+      pg.appendChild(p);
+    }
+    const b = (e && e.currentTarget) || document.querySelector('#listWrap .cart-i'); if (!b) return;
+    const r = b.getBoundingClientRect(), pr = pg.getBoundingClientRect(), w = Math.min(300, pr.width - 24);
+    p.style.display = 'block'; p.style.width = w + 'px';
+    p.style.left = Math.max(12, Math.min(r.left - pr.left - 10, pr.width - w - 12)) + 'px'; p.style.top = (r.bottom - pr.top + 8) + 'px';
+    cartInfoOn = true; b.setAttribute('aria-expanded', 'true');
+  }
+  document.addEventListener('pointerdown', function(e){ if (cartInfoOn && !e.target.closest('#ciPop') && !e.target.closest('.cart-i')) ciClose(); }, true);
   const TIP_KEY = 'huda_dndtip_v1';
   function dndTipHide(){ try { window.localStorage.setItem(TIP_KEY, '1'); } catch (e) {} paintSelAct(); }
   function paintSelAct(){
@@ -3111,8 +3128,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     } else {
       cartSel.forEach(x => { if (items.indexOf(x) < 0) cartSel.delete(x); });
       const all = cartSel.size === items.length;
-      wrap.innerHTML = '<div class="ctab"><div class="ctr cth"><label class="ck"><input type="checkbox" ' + (all ? 'checked' : '') + ' onchange="cartAll()" aria-label="Select all items"></label><span>Items<button type="button" class="cart-i" onclick="cartInfoTog()" aria-expanded="' + (cartInfoOn ? 'true' : 'false') + '" aria-label="How to select and move items">i</button></span><span style="text-align:right">Qty</span></div>'
-        + (cartInfoOn ? '<div class="ci-note"><b>Tick the top box</b> to select all items.<br><b>Tick items</b>, then tap Cart 1, Cart 2, Cart 3, Buy now or a bottom tab (Deleted, Lists, Buy later) to move them.<br><b>Or press and hold</b> an item and drag it onto a tab.</div>' : '')
+      wrap.innerHTML = '<div class="ctab"><div class="ctr cth"><label class="ck"><input type="checkbox" ' + (all ? 'checked' : '') + ' onchange="cartAll()" aria-label="Select all items"></label><span>Items<button type="button" class="cart-i" onclick="cartInfoTog(event)" aria-expanded="' + (cartInfoOn ? 'true' : 'false') + '" aria-label="How to select and move items">i</button></span><span style="text-align:right">Qty</span></div>'
         + items.map((it, i) => `
         <div class="ctr" data-i="${i}">
           <label class="ck"><input type="checkbox" ${cartSel.has(it) ? 'checked' : ''} onchange="cartToggle(${i})" aria-label="Select ${escapeHTML(it.name)}"></label>
@@ -3953,6 +3969,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function hideCart(){
     if (!cartOpen) return;
+    ciClose();
     cartOpen = false; document.body.classList.remove('cart-open'); cartClosing = false; cartViewPop = false; if (cartT !== 'cart') cartTab('cart'); closeSheets(); cartStep = 1; stepPushed = 0; paintSteps();
     try { clClose(); } catch (e) {}
     document.body.classList.remove('sel-on');
