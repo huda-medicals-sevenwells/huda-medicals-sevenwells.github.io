@@ -40,6 +40,7 @@ Static website for Huda Medicals pharmacy, Seven Wells, George Town, Chennai. Gi
 - Messages sent to the shop (WhatsApp text, tracking text, backup text) always stay English. Never read translated DOM text in logic: use i18nEn(el).
 
 ## Screen sizes
+Every update must work on phone AND PC (owner rule, Dec 21): test at 390, 800 and 1400+ px. On 700 px+ the fixed #topBar (search) sits under #hdr, so #tabsBar gets margin-top and sticky top of var(--tb-h) (set in setVar). Floating .fab-col is 16 px from the edge on phones and sits just outside the 1100 px page on wide screens.
 One page for all screens. Phones (below 700 px) are the main design: 3 product cards per row (compact @media max-width 699px block). Two @media blocks at the end of <style>: 700 px+ (3 per row, 760 px page) and 1000 px+ (1100 px page and header, 5 per row, inner pages 600 px). Change product-card widths only there.
 
 ## Design tokens

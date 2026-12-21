@@ -1443,6 +1443,14 @@
   .pop-poster{ padding:14px 14px 12px; max-height:calc(100dvh - 24px); overflow-y:auto; }
   .pop-poster .nt-poster{ margin:0 auto 12px; max-height:calc(100dvh - 210px); border-radius:12px; }
   .pop-poster .pop-go{ display:block; width:100%; box-sizing:border-box; text-align:center; }
+
+  /* Dec 21: wide screens (700 px+): the category bar sat under the fixed search bar (chips cut off). It now starts below it (--tb-h = search bar height, set by script). Send and Cart floating buttons come in off the screen edge: phones 16 px, wide screens just outside the 1100 px page. */
+  .fab-col{ right:16px; }
+  @media (min-width:700px){
+    #tabsBar{ margin-top:var(--tb-h,56px); top:calc(var(--hdr-h,0px) + var(--tb-h,56px)); }
+    #shop{ padding-top:16px; }
+    .fab-col{ right:max(20px, calc((100vw - 1100px) / 2 - 68px)); }
+  }
 </style>
 <script>
 (function(){ try { var t = window.localStorage.getItem('huda_textsize_v1'); var m = { large: 1.15, xlarge: 1.3 }; if (m[t]) document.documentElement.style.setProperty('--ts', m[t]); } catch (e) {} })();
@@ -3101,7 +3109,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!hdr || !top || !slot) return;
     const box = top.querySelector('.sbar-wrap'); if (!box) return;
     let compact = false, topY = 0, topH = 0, hdrH = 0;
-    function setVar(){ document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px'); }
+    function setVar(){ document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px'); const tb = document.getElementById('topBar'); if (tb) document.documentElement.style.setProperty('--tb-h', tb.offsetHeight + 'px'); }
     function measure(){ if (compact) return; topY = top.offsetTop; topH = top.offsetHeight; hdrH = hdr.offsetHeight; }
     function setCompact(on){
       if (on) return;

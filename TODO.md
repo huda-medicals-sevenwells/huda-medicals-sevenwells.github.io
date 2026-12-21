@@ -98,3 +98,4 @@ Upload index.html (logo-mark.png must already sit next to it; if the logo button
 - Dec 18: tick highlights movable tabs; Suggested sheet on the Review step (swipe up for more).
 - Dec 20: Cart header: tabs + steps in the header, Back left, Next/Submit right, pop-up says Send to WhatsApp; empty Cart 2/3/Buy now grey; no move to Cart 3 until Cart 2 has items. Check on phone, also with big text size and Rx cart (4 steps).
 - Dec 20 (2): Cart name pill in header on steps 2-3; i button by tick-all box replaces the tip bar. Check on phone.
+- Dec 21: PC view: category icons no longer hidden under search bar; Send and Cart buttons off the edge (phone and PC). Check on phone and a computer.
