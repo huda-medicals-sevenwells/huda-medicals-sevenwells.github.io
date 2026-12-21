@@ -3,6 +3,7 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 21 (2): PC view (700 px and up): search bar is now as wide as the product area (722 px on tablets, 1050 px on PC), centered. The All items and Sort buttons moved to the right margin, stacked above Send and Cart; their pop-ups now open to the left of the button. Phones unchanged. Tested in headless Chrome at 390, 800, 1100, 1400 and 1888 px. Built, NOT live: upload index.html.
 - Dec 21: Wide screens (700 px and up): the category bar was hidden under the fixed search bar (icons cut off); it now starts below it (--tb-h = search bar height, set in setVar). Extra empty space under it removed. Floating Send and Cart buttons moved in from the screen edge: 16 px on phones, just outside the 1100 px page on wide screens. Tested in headless Chrome at 390, 800, 1400 and 1888 px. Built, NOT live: upload index.html.
 - Dec 20 (3): The i button beside the tick-all box now opens a small popup under it (not a note inside the list); tapping anywhere else closes it. Tested in headless Chrome. Built, NOT live: upload index.html.
 - Dec 20 (2): Cart name pill (Cart 1/2/3 or Buy now) shows in the header on steps 2 and 3, where the tabs are hidden, so it is clear what is being sent. The temporary tip above the items is gone; an i button beside the tick-all box opens a short note on tick-all, tick and tap a tab, and press-hold-drag. Tested in headless Chrome at 390 px. Built, NOT live: upload index.html.
