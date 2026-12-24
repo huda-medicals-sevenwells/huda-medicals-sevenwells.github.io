@@ -90,6 +90,8 @@ Upload index.html (logo-mark.png must already sit next to it; if the logo button
 - Skipped because they need a server: pill reminders by push, live order tracking, doctor or lab booking.
 
 ## Built, check on phone
+- PC view: right category column, Send and Cart in the search bar, Sort bottom-left (Dec 24)
+- PC view: round All button opens the full categories page (Dec 24)
 - Dec 17: Home and Categories are one bottom button (house icon on other pages, grid icon at home opens All categories; All items tile added; no All circle on phones).
 - Dec 17: Quick order has a Buy later group; "For you" renamed Suggested (now also uses searches).
 - Dec 17: Floating Sort and category buttons at the bottom of the home page; yellow Upload file button.
