@@ -90,6 +90,7 @@ Upload index.html (logo-mark.png must already sit next to it; if the logo button
 - Skipped because they need a server: pill reminders by push, live order tracking, doctor or lab booking.
 
 ## Built, check on phone
+- PC view: one top row (+ Send, search, title, bell, cart); All items on top and round All at bottom of the column (Dec 26)
 - PC view: Send/Cart always visible, column scrolls separately, buttons hug the products (Dec 25)
 - PC view: right category column, Send and Cart in the search bar, Sort bottom-left (Dec 24)
 - PC view: round All button opens the full categories page (Dec 24)
