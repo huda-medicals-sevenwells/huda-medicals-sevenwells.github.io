@@ -1449,19 +1449,20 @@
      Sort floats at the bottom left above the bottom bar. Phones are not changed. */
   .fab-col{ right:16px; }
   @media (min-width:700px){
-    :root{ --rc-w:112px; --pw:760px; --sw:722px; --rc-r:var(--hp); --hp:max(24px, calc((100% - var(--pw)) / 2)); --hs:36px; --rowh:53px; --wmw:calc(220px * var(--ts,1)); --ssw:clamp(160px, calc(min(100vw - 48px, var(--pw)) - 450px), 340px); }   /* --pw page width, --rc-r column gap from screen edge, --hp side space, --hs how far the header slides up on scroll (only the location strip goes), --rowh header height after it slid, --wmw width of the Huda Medicals title */
+    :root{ --rc-w:112px; --pw:760px; --sw:722px; --rc-r:var(--hp); --hp:max(24px, calc((100% - var(--pw)) / 2)); --hs:89px; --rowh:56px; --wmw:calc(220px * var(--ts,1)); --ssw:clamp(160px, calc(min(100vw - 48px, var(--pw)) - 240px), 340px); }   /* --pw page width, --rc-r column gap from screen edge, --hp side space, --hs how far the header slides up on scroll (only the location strip goes), --rowh header height after it slid, --wmw width of the Huda Medicals title */
     /* Dec 26: ONE top row: + Send [search bar] Huda Medicals bell Cart. Only the location strip slides away on scroll; the row stays. */
-    #hdr{ padding-left:var(--hp); padding-right:calc(var(--hp) + 56px); }
-    #hdr.hdr-hide{ transform:translateY(calc(-1 * var(--hs))); }
+    #hdr{ padding-left:var(--hp); padding-right:var(--hp); padding-bottom:66px; transition:top .22s ease; }   /* upper bar: location, +, shop name. Lower 56 px bar: Send, search, bell, Cart */
+    #hdr.hdr-hide{ transform:none; top:calc(-1 * var(--hs)); }   /* on scroll down the upper bars slide away, the lower bar stays */
+    #hdr .hdr-right{ position:absolute; right:calc(var(--hp) + 56px); bottom:8px; }
+    #hdr::after{ content:''; flex:0 0 40px; }
     html.hdr-gone{ --hdr-h:var(--rowh) !important; }
     .wordmark{ flex:0 0 auto; width:var(--wmw); margin:0 auto; }   /* title sits in the middle of the free space right of the search bar */
-    #hdrUpBtn{ margin-right:calc(var(--ssw) + 70px); }
     .top-bar .ts-main span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }   /* room for Send + the search bar */
     .locstrip{ left:var(--hp); right:var(--hp); }   /* delivery line stays inside the page width */
     .top-bar{ padding:0; height:0; background:none; box-shadow:none; pointer-events:none; z-index:60; }
-    .top-bar .top-srch{ position:fixed; pointer-events:auto; top:calc(var(--hdr-h,0px) - 51px); left:calc(var(--hp) + 98px); width:var(--ssw); right:auto; height:40px; max-width:none; margin:0; z-index:104; transition:top .22s ease; }
+    .top-bar .top-srch{ position:fixed; pointer-events:auto; top:calc(var(--hdr-h,0px) - 48px); left:calc(50% - var(--ssw) / 2); width:var(--ssw); right:auto; height:40px; max-width:none; margin:0; z-index:104; transition:top .22s ease; }
     #shop{ padding-top:50px; padding-right:106px; }   /* room for Sort at the top left and the category column at the right, both inside the page width */
-    .fab-col, body.cat-hide .fab-col{ top:calc(var(--hdr-h,0px) - 55px); bottom:auto; left:calc(var(--hp) + 48px); right:var(--hp); height:48px; transform:none; flex-direction:row; justify-content:space-between; align-items:center; gap:0; pointer-events:none; transition:top .22s ease; }
+    .fab-col, body.cat-hide .fab-col{ top:calc(var(--hdr-h,0px) - 52px); bottom:auto; left:var(--hp); right:var(--hp); height:48px; transform:none; flex-direction:row; justify-content:space-between; align-items:center; gap:0; pointer-events:none; transition:top .22s ease; }
     .fab-col > button{ pointer-events:auto; }
     body.ro-open .fab-col{ top:auto; left:auto; right:14px; height:auto; bottom:calc(var(--bn-h,0px) + 72px); flex-direction:column; justify-content:flex-start; gap:7px; }
     #tabsBar{ position:fixed; margin-top:0; top:var(--hdr-h,0px); bottom:var(--bn-h,0px); left:auto; right:var(--rc-r); width:var(--rc-w); z-index:30; display:flex; flex-direction:column; border-top:none; border-bottom:none; border-left:1px solid rgba(11,35,35,0.1); border-right:1px solid rgba(11,35,35,0.1); box-shadow:-3px 0 8px -5px rgba(11,35,35,0.25); }

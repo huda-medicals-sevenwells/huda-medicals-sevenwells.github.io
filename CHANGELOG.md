@@ -3,6 +3,7 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 26 (4): PC view: the header is now two bars. Upper bar = delivery location, + and the Huda Medicals name (slides away when you scroll down, comes back on scroll up). Lower bar = Send at the left, the search bar in the middle, bell and Cart at the right (always stays). The header slides by changing its sticky top (--hs 89 px), not by transform, so the bell can live inside it. Tested at 800 and 1508 px, top, scrolled and scrolled back up. Not pushed yet.
 - Dec 26 (3): PC view: Sort is now a dark pill at the top left (same look as All items), and the category column and Sort stay inside the page width (the column takes its own space, so cards are about 100 px narrower). Page width is the same as the header row (--pw, --hp). Not pushed yet.
 - Dec 26 (2): PC view: search bar is shorter (max 340 px), the Huda Medicals title sits in the middle of the space after it, and the delivery-location line at the very top now stays inside the page width like the products. Not pushed yet.
 - Dec 26: PC view: one top row. + and Send at the left, search bar next, then Huda Medicals, bell and Cart at the right. The row stays when you scroll (only the delivery-location strip slides away). In the category column the All items drop-down is now at the top and the round All button at the bottom. Tested in headless Chrome at 800, 1230, 1888 px. Not pushed yet.
