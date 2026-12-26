@@ -3,6 +3,7 @@ One entry per change: date, what changed, how it was tested, and whether it is l
 
 ## Dec 2026
 
+- Dec 26 (3): PC view: Sort is now a dark pill at the top left (same look as All items), and the category column and Sort stay inside the page width (the column takes its own space, so cards are about 100 px narrower). Page width is the same as the header row (--pw, --hp). Not pushed yet.
 - Dec 26 (2): PC view: search bar is shorter (max 340 px), the Huda Medicals title sits in the middle of the space after it, and the delivery-location line at the very top now stays inside the page width like the products. Not pushed yet.
 - Dec 26: PC view: one top row. + and Send at the left, search bar next, then Huda Medicals, bell and Cart at the right. The row stays when you scroll (only the delivery-location strip slides away). In the category column the All items drop-down is now at the top and the round All button at the bottom. Tested in headless Chrome at 800, 1230, 1888 px. Not pushed yet.
 - Dec 25: PC view fixes. Send and Cart were half cut off when scrolling down (a leftover sideways shift of the buttons): fixed. The category column now scrolls on its own and no longer pulls the page with it (overscroll-behavior). Send, Cart, the category column and Sort now sit right beside the search bar and product area instead of at the screen edges (vars --pw, --sw, --rc-r, --fx). The sticky round All chip got a solid background so icons no longer show through. Tested in headless Chrome at 800, 1000, 1400, 1888 px after scrolling. Not pushed yet.
