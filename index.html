@@ -1449,14 +1449,17 @@
      Sort floats at the bottom left above the bottom bar. Phones are not changed. */
   .fab-col{ right:16px; }
   @media (min-width:700px){
-    :root{ --rc-w:112px; --pw:760px; --sw:722px; --rc-r:max(0px, calc((100vw - var(--pw)) / 2 + 18px - var(--rc-w))); --hp:max(24px, calc((100% - 1100px) / 2)); --hs:36px; --rowh:53px; --wmw:calc(220px * var(--ts,1)); }   /* --pw page width, --rc-r column gap from screen edge, --hp side space, --hs how far the header slides up on scroll (only the location strip goes), --rowh header height after it slid, --wmw width of the Huda Medicals title */
+    :root{ --rc-w:112px; --pw:760px; --sw:722px; --rc-r:max(0px, calc((100vw - var(--pw)) / 2 + 18px - var(--rc-w))); --hp:max(24px, calc((100% - 1100px) / 2)); --hs:36px; --rowh:53px; --wmw:calc(220px * var(--ts,1)); --ssw:clamp(160px, calc(100vw - 520px), 340px); }   /* --pw page width, --rc-r column gap from screen edge, --hp side space, --hs how far the header slides up on scroll (only the location strip goes), --rowh header height after it slid, --wmw width of the Huda Medicals title */
     /* Dec 26: ONE top row: + Send [search bar] Huda Medicals bell Cart. Only the location strip slides away on scroll; the row stays. */
     #hdr{ padding-right:calc(var(--hp) + 56px); }
     #hdr.hdr-hide{ transform:translateY(calc(-1 * var(--hs))); }
     html.hdr-gone{ --hdr-h:var(--rowh) !important; }
-    .wordmark{ flex:0 0 auto; width:var(--wmw); margin-left:auto; }
+    .wordmark{ flex:0 0 auto; width:var(--wmw); margin:0 auto; }   /* title sits in the middle of the free space right of the search bar */
+    #hdrUpBtn{ margin-right:calc(var(--ssw) + 70px); }
+    .top-bar .ts-main span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }   /* room for Send + the search bar */
+    .locstrip{ left:var(--hp); right:var(--hp); }   /* delivery line stays inside the page width */
     .top-bar{ padding:0; height:0; background:none; box-shadow:none; pointer-events:none; z-index:60; }
-    .top-bar .top-srch{ position:fixed; pointer-events:auto; top:calc(var(--hdr-h,0px) - 51px); left:calc(var(--hp) + 98px); right:calc(var(--hp) + 56px + 40px + 12px + var(--wmw) + 12px); height:40px; max-width:none; margin:0; z-index:104; transition:top .22s ease; }
+    .top-bar .top-srch{ position:fixed; pointer-events:auto; top:calc(var(--hdr-h,0px) - 51px); left:calc(var(--hp) + 98px); width:var(--ssw); right:auto; height:40px; max-width:none; margin:0; z-index:104; transition:top .22s ease; }
     #shop{ padding-top:16px; }
     .fab-col, body.cat-hide .fab-col{ top:calc(var(--hdr-h,0px) - 55px); bottom:auto; left:calc(var(--hp) + 48px); right:var(--hp); height:48px; transform:none; flex-direction:row; justify-content:space-between; align-items:center; gap:0; pointer-events:none; transition:top .22s ease; }
     .fab-col > button{ pointer-events:auto; }
